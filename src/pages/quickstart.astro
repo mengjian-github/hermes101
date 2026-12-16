@@ -16,7 +16,7 @@ const schema = {
       "description": description,
       "image": ["https://hermes101.dev/images/hero.webp"],
       "datePublished": "2026-07-01",
-      "dateModified": "2026-07-09",
+      "dateModified": "2026-07-10",
       "mainEntityOfPage": "https://hermes101.dev/quickstart/",
       "author": { "@type": "Organization", "name": "hermes101.dev", "url": "https://hermes101.dev" },
       "publisher": { "@type": "Organization", "name": "hermes101.dev", "url": "https://hermes101.dev", "logo": { "@type": "ImageObject", "url": "https://hermes101.dev/favicon.svg" } },
@@ -59,7 +59,13 @@ const pageContent = readFileSync(path.resolve(process.cwd(), 'src/content', 'qui
 <Layout lang="en" canonicalPath="/quickstart/" title={title} description={description} schema={schema}>
   <Nav lang="en" />
   <main class="pt-28 pb-24 min-h-screen">
+    <div class="max-w-[800px] mx-auto px-6 mb-12">
+      <p class="text-sm text-[#bacbbe] leading-relaxed">This Hermes agent quickstart is the shortest path from zero to a working setup: install Hermes, run <code class="text-[#18E299]">hermes setup --portal</code> (guided) or <code class="text-[#18E299]">hermes model</code> (manual), then verify one plain chat. For the full hermes setup walkthrough, use the <a href="/setup/" class="text-[#51ffb4] underline" data-track-event="start_install_click">Hermes setup guide</a>.</p>
+    </div>
     <Fragment set:html={pageContent} />
+    <div class="max-w-[800px] mx-auto px-6 mt-12">
+      <p class="text-[#bacbbe] text-sm">Next: after your first chat works, <a href="/7-days/" class="text-[#51ffb4] underline" data-track-event="start_7days_click">learn Hermes in 7 days</a>, or follow the step-by-step <a href="/setup/" class="text-[#51ffb4] underline" data-track-event="start_install_click">hermes setup guide</a>.</p>
+    </div>
   </main>
   <Footer lang="en" />
 </Layout>

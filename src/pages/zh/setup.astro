@@ -10,7 +10,7 @@ const description = "Hermes Agent 中文安装指南，覆盖 Linux、macOS、Wi
 const schema = {
   "@context": "https://schema.org",
   "@graph": [
-    {"@type": "HowTo", "name": "Hermes Agent 安装教程 — hermes101", "description": "60 秒完成 Hermes Agent 安装。支持 Linux / macOS / Windows WSL2 / Termux，官方一键脚本。", "dateModified": "2026-07-09"},
+    {"@type": "HowTo", "name": "Hermes Agent 安装教程 — hermes101", "description": "60 秒完成 Hermes Agent 安装。支持 Linux / macOS / Windows WSL2 / Termux，官方一键脚本。", "dateModified": "2026-07-10"},
     {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Hermes Agent 教程", "item": "https://hermes101.dev/zh/"}, {"@type": "ListItem", "position": 2, "name": "安装教程", "item": "https://hermes101.dev/zh/setup/"}]}
   ]
 };
@@ -21,7 +21,13 @@ const pageContent = readFileSync(path.resolve(process.cwd(), 'src/content', 'set
 <Layout lang="zh-CN" canonicalPath="/zh/setup/" title={title} description={description} schema={schema}>
   <Nav lang="zh-CN" />
   <main class="pt-28 pb-24 min-h-screen">
+    <div class="max-w-[800px] mx-auto px-6 mb-12">
+      <p class="text-sm text-[#bacbbe] leading-relaxed">本页是完整的 Hermes Agent 安装（hermes setup）教程：一键脚本安装、Provider 配置、首次对话验证。如果你在找 Hermes Agent 快速上手（quickstart），最短路径就是：运行安装脚本，执行 <code class="text-[#18E299]">hermes setup</code>，再用 <code class="text-[#18E299]">hermes</code> 完成一次普通对话。</p>
+    </div>
     <Fragment set:html={pageContent} />
+    <div class="max-w-[800px] mx-auto px-6 mt-12">
+      <p class="text-[#bacbbe] text-sm">下一步：安装完成后，开始 <a href="/zh/7-days/day-1/" class="text-[#51ffb4] underline">7 天 Hermes 入门教程</a>，从安装一路练到自动化。</p>
+    </div>
   </main>
   <Footer lang="zh-CN" />
 </Layout>
