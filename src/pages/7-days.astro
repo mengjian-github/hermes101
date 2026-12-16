@@ -14,7 +14,7 @@ const schema = {
       "@type": "ItemList",
       "name": "Learn Hermes Agent in 7 Days",
       "description": description,
-      "dateModified": "2026-07-09",
+      "dateModified": "2026-07-16",
       "numberOfItems": 7,
       "itemListElement": [
         { "@type": "ListItem", "position": 1, "name": "Day 1 — Install and first chat", "url": "https://hermes101.dev/7-days/day-1/", "description": "Hermes responds to a normal prompt in CLI." },
@@ -43,6 +43,17 @@ const pageContent = readFileSync(path.resolve(process.cwd(), 'src/content', '7-d
   <Nav lang="en" />
   <main class="pt-28 pb-24 min-h-screen">
     <Fragment set:html={pageContent} />
+
+    <section class="max-w-[800px] mx-auto px-6 mt-12">
+      <div class="rounded-2xl bg-[#1b1b20] border border-white/[0.06] p-6">
+        <h2 class="text-xl font-bold text-[#E4E1E9] mb-3">How to learn Hermes Agent: the staged path</h2>
+        <p class="text-sm leading-7 text-[#BACBBE] mb-4">If you are wondering how to learn Hermes Agent, this 7-day path is the structured answer: finish the Hermes setup first, then come back here and add exactly one capability per day. Each lesson builds on the previous one, so you always keep one verified layer to fall back on when something breaks.</p>
+        <div class="bg-[#0E0E13] border border-white/[0.05] rounded-xl p-4 text-sm leading-7 text-[#BACBBE]">
+          <p class="font-bold text-[#E4E1E9] mb-2">Before you start: Hermes setup</p>
+          <p>Day 1 assumes the CLI is installed and a provider is configured. If you have not run <code class="bg-[#131318] px-1 rounded">hermes setup</code> yet, follow the <a href="/setup/" class="text-[#51FFB4] underline">Hermes setup guide</a>, or take the <a href="/quickstart/" class="text-[#51FFB4] underline">Hermes Agent quickstart</a> for the shortest install-to-first-chat route. Both verify the same signal: <code class="bg-[#131318] px-1 rounded">hermes</code> answers a normal prompt.</p>
+        </div>
+      </div>
+    </section>
   </main>
   <Footer lang="en" />
 </Layout>

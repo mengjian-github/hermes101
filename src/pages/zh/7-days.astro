@@ -7,7 +7,7 @@ import path from 'node:path';
 
 const title = "Hermes Agent 教程：7 天入门路径 — hermes101";
 const description = "Hermes Agent 7 天中文跟练计划，从安装、模型配置、消息网关、工具调用、Skills、记忆系统到定时任务自动化，每天一个可验证成果，并配套官网核对命令、截图式检查点、常见错误解释和下一步练习。";
-const schema = {"@context": "https://schema.org", "@type": "ItemList", "name": "Hermes Agent 7 天入门路径", "description": description, "numberOfItems": 7};
+const schema = {"@context": "https://schema.org", "@type": "ItemList", "name": "Hermes Agent 7 天入门路径", "description": description, "dateModified": "2026-07-16", "numberOfItems": 7};
 
 const pageContent = readFileSync(path.resolve(process.cwd(), 'src/content', '7-days-index.html'), 'utf-8');
 ---
@@ -16,6 +16,17 @@ const pageContent = readFileSync(path.resolve(process.cwd(), 'src/content', '7-d
   <Nav lang="zh-CN" />
   <main class="pt-28 pb-24 min-h-screen">
     <Fragment set:html={pageContent} />
+
+    <section class="max-w-[800px] mx-auto px-6 mt-12">
+      <div class="rounded-2xl bg-[#1b1b20] border border-white/[0.06] p-6">
+        <h2 class="text-xl font-bold text-[#E4E1E9] mb-3">如何学习 Hermes Agent：分阶段路径</h2>
+        <p class="text-sm leading-7 text-[#BACBBE] mb-4">如果你在找 how to learn Hermes 的方法，这条 7 天路径就是答案：先完成 Hermes setup（安装与配置），再回到这里每天只加一层能力。每课都建立在前一天验证过的成果上，出问题时你永远有一个可回退的稳定层。</p>
+        <div class="bg-[#0E0E13] border border-white/[0.05] rounded-xl p-4 text-sm leading-7 text-[#BACBBE]">
+          <p class="font-bold text-[#E4E1E9] mb-2">开始前：hermes1.0 版安装与配置</p>
+          <p>Day 1 假设 CLI 已安装并配置好模型。如果还没运行过 <code class="bg-[#131318] px-1 rounded">hermes setup</code>，请先看 <a href="/zh/setup/" class="text-[#51FFB4] underline">hermes1.0 版安装指南</a>，或走更短的 <a href="/zh/quickstart/" class="text-[#51FFB4] underline">Hermes Agent quickstart</a> 路线。两者验证同一件事：<code class="bg-[#131318] px-1 rounded">hermes</code> 能回答一个普通提问。</p>
+        </div>
+      </div>
+    </section>
   </main>
   <Footer lang="zh-CN" />
 </Layout>
