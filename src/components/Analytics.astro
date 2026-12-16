@@ -1,0 +1,58 @@
+---
+import { siteConfig } from '../config/site';
+
+const enabled = import.meta.env.PROD && import.meta.env.NEXT_PUBLIC_BUILD_ENV === 'production';
+const analyticsTags = siteConfig.analyticsTags;
+---
+{enabled && analyticsTags && (
+  <script is:inline define:vars={{ siteConfig: { analyticsTags } }}>
+    (function () {
+      if (!siteConfig.analyticsTags || window.__hermes101AnalyticsInitialized) return;
+      window.__hermes101AnalyticsInitialized = true;
+
+      const { ga4, clarity, gtm, cloudflare, plausible } = siteConfig.analyticsTags;
+
+      function loadScript(src, { token, domain } = {}) {
+        const script = document.createElement('script');
+        script.src = src;
+        script.async = true;
+        if (token) script.setAttribute('data-cf-beacon', JSON.stringify({ token }));
+        if (domain) script.setAttribute('data-domain', domain);
+        document.head.appendChild(script);
+      }
+
+      if (ga4 || gtm) {
+        window.dataLayer = window.dataLayer || [];
+      }
+
+      if (ga4) {
+        window.gtag = function () {
+          window.dataLayer.push(arguments);
+        };
+        window.gtag('js', new Date());
+        window.gtag('config', ga4);
+        loadScript(`https://www.googletagmanager.com/gtag/js?id=${ga4}`);
+      }
+
+      if (clarity) {
+        window.clarity = window.clarity || function () {
+          (window.clarity.q = window.clarity.q || []).push(arguments);
+        };
+        loadScript(`https://www.clarity.ms/tag/${clarity}`);
+      }
+
+      if (gtm) {
+        window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
+        loadScript(`https://www.googletagmanager.com/gtm.js?id=${gtm}`);
+      }
+
+      if (cloudflare) {
+        loadScript('https://static.cloudflareinsights.com/beacon.min.js', { token: cloudflare });
+      }
+
+      if (plausible?.src && plausible.domain) {
+        loadScript(plausible.src, { domain: plausible.domain });
+      }
+    })();
+  </script>
+)}

@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import Analytics from '../components/Analytics.astro';
 export interface Props {
   title: string;
   description: string;
@@ -39,13 +40,6 @@ const alternates = hasLocalizedPair ? [
 ] : [
   { lang: 'x-default', href: canonical },
 ];
-// Public analytics identifiers for the dedicated hermes101.dev properties.
-// Env overrides keep preview/staging flexible, but production deploys should not
-// silently drop analytics if Cloudflare Pages build env vars are unavailable.
-const ga4MeasurementId = import.meta.env.PUBLIC_GA4_MEASUREMENT_ID || 'G-FDGWTRC2MF';
-const clarityProjectId = import.meta.env.PUBLIC_CLARITY_PROJECT_ID || 'x1tz4iudu9';
-const plausibleDomain = import.meta.env.PUBLIC_PLAUSIBLE_DOMAIN || 'hermes101.dev';
-const plausibleHost = (import.meta.env.PUBLIC_PLAUSIBLE_HOST || 'https://plausible.shipsolo.io').replace(/\/$/, '');
 ---
 <!DOCTYPE html>
 <html lang={lang} class="dark">
@@ -77,31 +71,7 @@ const plausibleHost = (import.meta.env.PUBLIC_PLAUSIBLE_HOST || 'https://plausib
   <meta name="twitter:description" content={description} />
   <meta name="twitter:image" content={new URL('/og-image.png', Astro.site).toString()} />
 
-  <!-- Paid-readiness analytics: IDs are injected at build time; no ad accounts or spend are mutated. -->
-  {ga4MeasurementId && (
-    <>
-      <script async src={`https://www.googletagmanager.com/gtag/js?id=${ga4MeasurementId}`}></script>
-      <script is:inline define:vars={{ ga4MeasurementId }}>
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        window.gtag = window.gtag || gtag;
-        gtag('js', new Date());
-        gtag('config', ga4MeasurementId, { send_page_view: true });
-      </script>
-    </>
-  )}
-  {plausibleDomain && (
-    <script defer data-domain={plausibleDomain} src={`${plausibleHost}/js/script.tagged-events.js`}></script>
-  )}
-  {clarityProjectId && (
-    <script is:inline define:vars={{ clarityProjectId }}>
-      (function(c,l,a,r,i,t,y){
-        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-      })(window, document, "clarity", "script", clarityProjectId);
-    </script>
-  )}
+  <Analytics />
 
   <!-- Schema.org -->
   {schema && (
