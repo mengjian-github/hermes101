@@ -1,6 +1,7 @@
 /*
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
+  Content-Security-Policy: script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.clarity.ms https://scripts.clarity.ms https://static.cloudflareinsights.com https://plausible.shipsolo.io; connect-src 'self' https://www.googletagmanager.com https://google-analytics.com https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://*.clarity.ms https://c.bing.com https://cloudflareinsights.com https://plausible.shipsolo.io; img-src 'self' data: https://www.googletagmanager.com https://google-analytics.com https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://*.clarity.ms https://c.bing.com
 
 /*.html
   Cache-Control: public, max-age=0, must-revalidate
