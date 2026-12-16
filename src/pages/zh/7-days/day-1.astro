@@ -7,7 +7,7 @@ import path from 'node:path';
 
 const title = "Day 1 — 安装 Hermes Agent | 7 天教程 — hermes101";
 const description = "第 1 天带你从官方安装命令开始完成 Hermes Agent 初装、Shell 重新加载、首次 hermes 对话验证，并覆盖 macOS、Linux、Windows WSL2 的环境差异、PATH 问题、权限失败、网络异常、失败重试和新手检查项。";
-const schema = {"@context": "https://schema.org", "@type": "LearningResource", "name": title, "description": description};
+const schema = {"@context": "https://schema.org", "@type": "LearningResource", "name": title, "description": description, "dateModified": "2026-07-16"};
 
 const pageContent = readFileSync(path.resolve(process.cwd(), 'src/content', '7-days-day-1.html'), 'utf-8');
 ---
@@ -16,6 +16,13 @@ const pageContent = readFileSync(path.resolve(process.cwd(), 'src/content', '7-d
   <Nav lang="zh-CN" />
   <main class="pt-28 pb-24 min-h-screen">
     <Fragment set:html={pageContent} />
+
+    <section class="max-w-[800px] mx-auto px-6 mt-12">
+      <div class="rounded-2xl bg-[#1b1b20] border border-white/[0.06] p-6 text-sm leading-7 text-[#BACBBE]">
+        <h2 class="text-xl font-bold text-[#E4E1E9] mb-3">开始前：hermes1.0 版安装说明</h2>
+        <p>本页覆盖 hermes1.0 版安装本身。如果你想从引导式 <code class="bg-[#131318] px-1 rounded">hermes setup</code> 配置开始，请看 <a href="/zh/setup/" class="text-[#51FFB4] underline">Hermes setup 安装指南</a>；想走最短的「安装到第一次对话」路线，用 <a href="/zh/quickstart/" class="text-[#51FFB4] underline">Hermes Agent quickstart</a>，然后从 Day 2 继续这条 7 天路径。</p>
+      </div>
+    </section>
   </main>
   <Footer lang="zh-CN" />
 </Layout>
