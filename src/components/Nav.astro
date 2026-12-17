@@ -28,7 +28,8 @@ const labels = isZh
       cta: 'Start',
       switch: '中文',
     };
-const links = isZh
+type NavLink = { href: string; label: string; languageSwitch?: boolean };
+const links: NavLink[] = isZh
   ? [
       { href: `${prefix}/`, label: labels.home },
       { href: `${prefix}/setup/`, label: labels.setup },
@@ -43,7 +44,7 @@ const links = isZh
       { href: `${prefix}/7-days/`, label: labels.days },
       { href: `${prefix}/faq/`, label: labels.faq },
       { href: 'https://hermes-agent.nousresearch.com/docs', label: 'Official Docs' },
-      { href: `/zh/`, label: '中文' },
+      { href: `/zh/`, label: '中文', languageSwitch: true },
     ];
 const normalize = (path: string) => path.endsWith('/') && path !== '/' ? path.slice(0, -1) : path;
 const zhFallbackByPath: Record<string, string> = {
@@ -65,6 +66,9 @@ const normalizedCurrent = normalize(currentPath);
 const switchHref = isZh
   ? (enFallbackByPath[normalizedCurrent] || '/')
   : (zhFallbackByPath[normalizedCurrent] || '/zh/');
+// The mobile menu keeps a single language entry: the current page's other-language version.
+const mobileLinks = links.filter(link => !link.languageSwitch);
+const switchLabel = isZh ? '切换到本页英文版' : 'Switch to the Chinese version of this page';
 ---
 <header class="fixed top-0 w-full z-50 bg-[#0A0A0F]/80 backdrop-blur-xl border-b border-white/[0.05]">
   <div class="flex justify-between items-center px-6 py-4 max-w-6xl mx-auto">
@@ -90,6 +94,8 @@ const switchHref = isZh
     <div class="flex items-center gap-3">
       <a href={switchHref}
          hreflang={isZh ? 'en' : 'zh-CN'}
+         data-language-switch
+         aria-label={switchLabel}
          class="hidden sm:inline-flex px-4 py-2 rounded-full border border-white/10 text-white/70 text-sm font-bold hover:text-[#18E299] hover:border-[#18E299]/40 transition-all min-h-[44px] items-center justify-center">
         {isZh ? labels.switch : '中文'}
       </a>
@@ -104,7 +110,7 @@ const switchHref = isZh
   </div>
   <div id="mobile-menu" class="hidden md:hidden border-t border-white/[0.05]">
     <nav class="flex flex-col px-6 py-4 gap-4">
-      {links.map(link => (
+      {mobileLinks.map(link => (
         <a
           href={link.href}
           class:list={[
@@ -117,7 +123,10 @@ const switchHref = isZh
           {link.label}
         </a>
       ))}
-      <a href={switchHref} hreflang={isZh ? 'en' : 'zh-CN'} class="font-medium text-sm py-3 px-2 min-h-[44px] min-w-[44px] flex items-center text-white/60">{labels.switch}</a>
+      <a href={switchHref} hreflang={isZh ? 'en' : 'zh-CN'} data-language-switch aria-label={switchLabel} class="font-medium text-sm py-3 px-2 min-h-[44px] min-w-[44px] flex items-center gap-2 text-white/60 hover:text-[#51FFB4]">
+        <span class="material-symbols-outlined text-base">translate</span>
+        {labels.switch}
+      </a>
     </nav>
   </div>
 </header>
@@ -143,4 +152,41 @@ const switchHref = isZh
     });
   })();
   } catch (e) { if (window.console && console.error) console.error('hermes101 nav error', e); }
+</script>
+
+<script is:inline>
+  try {
+  (function() {
+    // Sections that only exist in one language fall back to the closest matching chapter.
+    var sectionFallbacks = {
+      'prerequisites': 'setup-prerequisites',
+      'quickstart-answer': 'setup-prerequisites',
+      'hermes-agent-tutorial-answer': 'setup-prerequisites',
+      'reload-shell': 'install-hermes-agent',
+      'choose-provider': 'choose-a-provider',
+      'verify-first-chat': 'verify-your-first-chat',
+      'choose-your-next-path': 'verify-your-first-chat',
+      'troubleshooting': 'setup-faq',
+      'recovery-toolkit': 'setup-faq',
+      'setup-verification-guardrail': 'setup-faq',
+      'setup-decision-checklist': 'setup-faq',
+      'quickstart-faq': 'setup-faq',
+      'quickstart-comparison': 'setup-faq',
+      'quickstart-verification': 'setup-faq'
+    };
+    var switches = document.querySelectorAll('[data-language-switch]');
+    if (!switches.length) return;
+    function syncLanguageSection() {
+      var current = (window.location.hash || '').replace(/^#/, '');
+      var target = current ? (sectionFallbacks[current] || current) : '';
+      switches.forEach(function(link) {
+        var url;
+        try { url = new URL(link.getAttribute('href') || '/', window.location.href); } catch (err) { return; }
+        link.setAttribute('href', url.pathname + url.search + (target ? '#' + target : ''));
+      });
+    }
+    syncLanguageSection();
+    window.addEventListener('hashchange', syncLanguageSection);
+  })();
+  } catch (e) { if (window.console && console.error) console.error('hermes101 language switch error', e); }
 </script>
