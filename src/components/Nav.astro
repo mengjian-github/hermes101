@@ -28,7 +28,7 @@ const labels = isZh
       cta: 'Start',
       switch: '中文',
     };
-type NavLink = { href: string; label: string; languageSwitch?: boolean };
+type NavLink = { href: string; label: string };
 const links: NavLink[] = isZh
   ? [
       { href: `${prefix}/`, label: labels.home },
@@ -44,7 +44,6 @@ const links: NavLink[] = isZh
       { href: `${prefix}/7-days/`, label: labels.days },
       { href: `${prefix}/faq/`, label: labels.faq },
       { href: 'https://hermes-agent.nousresearch.com/docs', label: 'Official Docs' },
-      { href: `/zh/`, label: '中文', languageSwitch: true },
     ];
 const normalize = (path: string) => path.endsWith('/') && path !== '/' ? path.slice(0, -1) : path;
 const zhFallbackByPath: Record<string, string> = {
@@ -66,9 +65,9 @@ const normalizedCurrent = normalize(currentPath);
 const switchHref = isZh
   ? (enFallbackByPath[normalizedCurrent] || '/')
   : (zhFallbackByPath[normalizedCurrent] || '/zh/');
-// The mobile menu keeps a single language entry: the current page's other-language version.
-const mobileLinks = links.filter(link => !link.languageSwitch);
-const switchLabel = isZh ? '切换到本页英文版' : 'Switch to the Chinese version of this page';
+const switchLabel = isZh
+  ? `${labels.switch}：切换到本页英文版`
+  : `${labels.switch} — Switch to the Chinese version of this page`;
 ---
 <header class="fixed top-0 w-full z-50 bg-[#0A0A0F]/80 backdrop-blur-xl border-b border-white/[0.05]">
   <div class="flex justify-between items-center px-6 py-4 max-w-6xl mx-auto">
@@ -96,8 +95,8 @@ const switchLabel = isZh ? '切换到本页英文版' : 'Switch to the Chinese v
          hreflang={isZh ? 'en' : 'zh-CN'}
          data-language-switch
          aria-label={switchLabel}
-         class="hidden sm:inline-flex px-4 py-2 rounded-full border border-white/10 text-white/70 text-sm font-bold hover:text-[#18E299] hover:border-[#18E299]/40 transition-all min-h-[44px] items-center justify-center">
-        {isZh ? labels.switch : '中文'}
+         class="hidden md:inline-flex whitespace-nowrap px-4 py-2 rounded-full border border-white/10 text-white/70 text-sm font-bold hover:text-[#18E299] hover:border-[#18E299]/40 transition-all min-h-[44px] items-center justify-center">
+        {labels.switch}
       </a>
       <a href={`${prefix}/setup/`}
          class="bg-white text-[#0A0A0F] px-4 md:px-6 py-2 rounded-full font-bold hover:bg-[#18E299] hover:text-[#003823] transition-all duration-300 text-sm min-h-[44px] flex items-center justify-center">
@@ -110,7 +109,7 @@ const switchLabel = isZh ? '切换到本页英文版' : 'Switch to the Chinese v
   </div>
   <div id="mobile-menu" class="hidden md:hidden border-t border-white/[0.05]">
     <nav class="flex flex-col px-6 py-4 gap-4">
-      {mobileLinks.map(link => (
+      {links.map(link => (
         <a
           href={link.href}
           class:list={[
