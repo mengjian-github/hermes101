@@ -81,7 +81,7 @@ const faqRows = [
   { question: "What is the fastest Hermes Agent tutorial path?", answer: "Install Hermes Agent, configure one provider, verify one CLI chat, then add gateway, tools, memory, skills, cron, and MCP one layer at a time.", href: "/quickstart/" },
   { question: "Should I trust hermes101.dev or the official docs?", answer: "Use this site as a beginner path. Use the official Nous Research docs as the source of truth for commands, features, and release changes.", href: "https://hermes-agent.nousresearch.com/docs" },
   { question: "When should I add Telegram, Discord, Slack, skills, or cron?", answer: "After a plain CLI chat works. If the base provider setup is broken, automation and gateway setup create confusing failure modes.", href: "/7-days/" },
-  { question: "What should I measure before scaling traffic?", answer: "Track quickstart starts, install-command copies, docs navigation, GitHub clicks, and product referrals before any paid spend or public distribution.", href: "/resources/" },
+  { question: "How can I check an install command before running it?", answer: "Use the Resources page to find the official Nous Research docs and compare the command for your platform before running it.", href: "/resources/" },
 ];
 ---
 <Layout hasAlternate={true} title={title} description={description} schema={schema} lang="en" canonicalPath="/">
@@ -251,8 +251,8 @@ const faqRows = [
             <div class="inline-block px-4 py-1.5 rounded-full bg-[#1b1b20] border border-[#3b4a41]/10 text-[#18E299] text-[10px] font-black tracking-[0.2em] uppercase mb-6">
               Beginner FAQ
             </div>
-            <h2 class="text-3xl md:text-5xl font-black tracking-[-0.04em] text-white mb-5">Short answers for Hermes Agent setup searches</h2>
-            <p class="text-[#bacbbe] text-lg leading-relaxed">These are the questions that decide whether a beginner starts the quickstart, bounces back to search, or clicks into official docs.</p>
+            <h2 class="text-3xl md:text-5xl font-black tracking-[-0.04em] text-white mb-5">Common Hermes Agent setup questions</h2>
+            <p class="text-[#bacbbe] text-lg leading-relaxed">Find out where to start, how to check the install command, and when to add messaging or automation.</p>
           </div>
           <div class="grid grid-cols-1 gap-4">
             {faqRows.map(item => (
@@ -270,9 +270,9 @@ const faqRows = [
       <div class="rounded-3xl bg-gradient-to-br from-[#18E299]/12 via-[#1b1b20] to-[#0E0E13] border border-[#18E299]/15 p-8 md:p-10">
         <div class="grid grid-cols-1 lg:grid-cols-[1fr_auto] gap-8 items-center">
           <div>
-            <p class="text-xs font-black tracking-[0.2em] uppercase text-[#51ffb4] mb-3">After the tutorial</p>
-            <h2 class="text-2xl md:text-4xl font-black text-white tracking-[-0.03em] mb-3">Building a real always-on agent workflow?</h2>
-            <p class="text-[#bacbbe] leading-relaxed max-w-2xl">Use this guide to get Hermes stable first. If your next step is shipping a production site or AI workflow, track that referral separately so we can tell tutorial traffic from product-intent traffic.</p>
+            <p class="text-xs font-black tracking-[0.2em] uppercase text-[#51ffb4] mb-3">Installation</p>
+            <h2 class="text-2xl md:text-4xl font-black text-white tracking-[-0.03em] mb-3">Install Hermes Agent on your platform</h2>
+            <p class="text-[#bacbbe] leading-relaxed max-w-2xl">In the setup guide, choose macOS, Linux, WSL2, Termux, or native Windows. Copy the official install command and run it in your terminal, or in PowerShell for native Windows. Make sure a basic chat works before enabling gateways or automation.</p>
           </div>
           <div class="flex flex-col sm:flex-row lg:flex-col gap-3">
             <a href="https://shipsolo.io/" target="_blank" rel="noopener noreferrer" data-product-referral="true" class="cta-primary px-8 py-3 justify-center">Explore ShipSolo</a>
