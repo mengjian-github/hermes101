@@ -5,8 +5,8 @@ import Footer from '../components/Footer.astro';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 
-const title = "Hermes Agent Quickstart: Setup Guide and First Chat — hermes101";
-const description = "Install Hermes Agent, choose a provider, verify your first chat, fix setup errors, and know when to add gateway, tools, skills, or cron.";
+const title = "Hermes Agent Quickstart: Your First Terminal Chat — hermes101";
+const description = "Learn how to start Hermes Agent in Terminal with one command, test a follow-up in the same chat, and fix command or provider authentication errors.";
 const schema = {
   "@context": "https://schema.org",
   "@graph": [
@@ -16,7 +16,7 @@ const schema = {
       "description": description,
       "image": ["https://hermes101.dev/images/hero.webp"],
       "datePublished": "2026-07-01",
-      "dateModified": "2026-07-09",
+      "dateModified": "2026-12-17",
       "mainEntityOfPage": "https://hermes101.dev/quickstart/",
       "author": { "@type": "Organization", "name": "hermes101.dev", "url": "https://hermes101.dev" },
       "publisher": { "@type": "Organization", "name": "hermes101.dev", "url": "https://hermes101.dev", "logo": { "@type": "ImageObject", "url": "https://hermes101.dev/favicon.svg" } },
@@ -28,26 +28,6 @@ const schema = {
       "itemListElement": [
         { "@type": "ListItem", "position": 1, "name": "Hermes Agent Tutorial", "item": "https://hermes101.dev/" },
         { "@type": "ListItem", "position": 2, "name": "Quickstart", "item": "https://hermes101.dev/quickstart/" }
-      ]
-    },
-    {
-      "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "Should I run hermes setup or hermes model first?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Run hermes setup for the guided setup. If you already know your provider and model, run hermes model and then verify one normal chat." }
-        },
-        {
-          "@type": "Question",
-          "name": "When should I configure gateway or messaging?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Only after a plain CLI chat works. If the provider or model is broken, gateway setup adds noise and makes debugging slower." }
-        },
-        {
-          "@type": "Question",
-          "name": "What is the quickest recovery path when Hermes does not respond?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Run hermes doctor, check the selected model with hermes model, then start hermes and test a short prompt before adding tools or automation." }
-        }
       ]
     }
   ]
