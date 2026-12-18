@@ -1,12 +1,67 @@
 ---
+interface Props {
+  installLang?: 'en' | 'zh-CN';
+}
+
+const { installLang } = Astro.props;
+const isZh = installLang === 'zh-CN';
+// Use the same platform groups, command values and switchTab handler as Setup.
+const platforms = [
+  {
+    id: 'mac',
+    label: 'macOS / Linux / WSL2 / Termux',
+    shell: 'Bash',
+    command: 'curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash',
+  },
+  {
+    id: 'windows',
+    label: isZh ? 'Windows 原生 PowerShell' : 'Native Windows',
+    shell: 'PowerShell',
+    command: 'iex (irm https://hermes-agent.nousresearch.com/install.ps1)',
+  },
+];
+const copyLabel = isZh ? '复制安装命令' : 'Copy install command';
 ---
-<div class="bg-[#0E0E13] rounded-2xl p-7 text-[#e5e5e5] mb-8">
-  <div class="flex gap-2 mb-5">
-    <span class="w-3 h-3 rounded-full bg-[#ff5f56]"></span>
-    <span class="w-3 h-3 rounded-full bg-[#ffbd2e]"></span>
-    <span class="w-3 h-3 rounded-full bg-[#27c93f]"></span>
+{installLang ? (
+  <section id="install-commands" aria-labelledby="install-command-hint" tabindex="-1" class="w-full min-w-0 max-w-2xl scroll-mt-24 mb-8 text-left">
+    <p id="install-command-hint" class="mb-3 text-center text-sm sm:text-base text-[#bacbbe]">
+      {isZh ? '选择安装环境，复制对应命令。' : 'Choose your platform to copy the install command.'}
+    </p>
+    <div class="setup-tabs justify-center border-b border-white/10" role="group" aria-labelledby="install-command-hint">
+      {platforms.map((platform, index) => (
+        <button type="button"
+                data-tab={platform.id}
+                aria-controls={`install-command-${platform.id}`}
+                aria-pressed={index === 0 ? 'true' : 'false'}
+                onclick={`switchTab('${platform.id}')`}
+                class={index === 0
+                  ? 'pb-4 text-[#51ffb4] font-bold border-b-2 border-[#51ffb4] transition-all whitespace-nowrap'
+                  : 'pb-4 text-[#bacbbe] font-medium hover:text-white transition-all whitespace-nowrap'}>
+          {platform.label}
+        </button>
+      ))}
+    </div>
+    {platforms.map((platform, index) => (
+      <div id={`install-command-${platform.id}`} data-panel={platform.id} class:list={['min-w-0 rounded-b-xl border border-t-0 border-white/10 bg-[#0E0E13] px-4 pb-4 sm:px-5', index !== 0 && 'hidden']}>
+        <div class="flex items-center justify-between gap-2 py-2">
+          <span class="font-mono text-xs text-[#bacbbe]">{platform.shell}</span>
+          <button type="button" class="copy-btn min-h-[44px] min-w-[44px] rounded-lg border border-white/10 bg-white/[0.04] px-3 text-xs font-bold text-white/80 transition-colors hover:border-[#18E299]/40 hover:text-[#51FFB4]" data-copy={platform.command} data-track-event="install_command_copy" aria-label={copyLabel} title={copyLabel}>
+            {isZh ? '复制命令' : 'Copy command'}
+          </button>
+        </div>
+        <code class="block break-all text-sm leading-6 text-[#E4E1E9]">{platform.command}</code>
+      </div>
+    ))}
+  </section>
+) : (
+  <div class="bg-[#0E0E13] rounded-2xl p-7 text-[#e5e5e5] mb-8">
+    <div class="flex gap-2 mb-5">
+      <span class="w-3 h-3 rounded-full bg-[#ff5f56]"></span>
+      <span class="w-3 h-3 rounded-full bg-[#ffbd2e]"></span>
+      <span class="w-3 h-3 rounded-full bg-[#27c93f]"></span>
+    </div>
+    <div class="font-mono text-[15px] leading-7">
+      <slot />
+    </div>
   </div>
-  <div class="font-["Geist_Mono",ui-monospace,Menlo,monospace] text-[15px] leading-7">
-    <slot />
-  </div>
-</div>
+)}

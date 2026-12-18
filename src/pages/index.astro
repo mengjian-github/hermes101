@@ -2,6 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
+import CommandDemo from '../components/CommandDemo.astro';
 
 const title = "Hermes Agent Tutorial: Setup Guide for Beginners — hermes101";
 const description = "Learn Hermes Agent from install to first working chat with official setup steps, provider selection, troubleshooting, and a 7-day beginner plan.";
@@ -87,22 +88,24 @@ const faqRows = [
 <Layout hasAlternate={true} title={title} description={description} schema={schema} lang="en" canonicalPath="/">
   <Nav lang="en" />
   <main class="pt-20">
-    <section class="max-w-6xl mx-auto px-6 pt-16 pb-20 relative">
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 pt-5 md:pt-12 pb-20 relative">
       <div class="absolute inset-0 -z-10 opacity-30 overflow-hidden rounded-3xl">
         <img src="/images/hero.webp" alt="Hermes Agent terminal setup dashboard preview" class="w-full h-full object-cover" loading="eager" fetchpriority="high" width="1376" height="768" />
         <div class="absolute inset-0 bg-gradient-to-b from-[#0A0A0F]/50 via-[#0A0A0F]/80 to-[#0A0A0F]"></div>
       </div>
 
       <div class="flex flex-col items-center text-center mb-14">
-        <div class="inline-flex max-w-full flex-wrap items-center justify-center gap-2 px-4 py-1.5 rounded-full border border-white/[0.1] bg-[#1b1b20] mb-8">
+        <div class="inline-flex max-w-full flex-wrap items-center justify-center gap-2 px-3 py-1.5 rounded-full border border-white/[0.1] bg-[#1b1b20] mb-4 md:mb-6">
           <span class="w-2 h-2 rounded-full bg-[#18E299] animate-pulse"></span>
           <span class="min-w-0 break-words text-[11px] md:text-xs font-bold tracking-[0.14em] md:tracking-widest text-white">OFFICIAL-CHECKED BEGINNER GUIDE · LAST CHECKED: 2026-07-28</span>
         </div>
 
-        <h1 class="text-4xl md:text-6xl lg:text-7xl font-extrabold tracking-[-0.04em] mb-6">
+        <h1 class="text-3xl sm:text-4xl md:text-6xl lg:text-7xl font-extrabold tracking-[-0.04em] mb-4 md:mb-6">
           <span class="text-[#18E299]">Hermes Agent</span><br/>
           <span class="text-white">Setup Tutorial</span>
         </h1>
+
+        <CommandDemo installLang="en" />
 
         <p class="text-xl md:text-2xl text-white/90 font-medium max-w-3xl mb-10">
           Install Hermes Agent, choose your provider, verify your first chat, and know the next step before you touch gateways, skills, tools, or automation.
