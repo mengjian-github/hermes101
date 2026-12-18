@@ -111,6 +111,37 @@ const plausibleHost = (import.meta.env.PUBLIC_PLAUSIBLE_HOST || 'https://plausib
 <body class="antialiased">
   <slot />
 
+  {rootPath === '/setup/' && (
+    <script is:inline>
+      (function() {
+        // Promote only the existing platform controls. Keep platform-specific
+        // instructions, prerequisites and verification steps in their authored order.
+        var main = document.querySelector('main');
+        if (!main) return;
+        var heading = main.querySelector('h1');
+        var tabs = main.querySelector('.setup-tabs');
+        var install = main.querySelector('#install-hermes-agent');
+        if (!heading || !tabs || !install || !tabs.querySelector('button[data-tab]') || !main.querySelector('[data-panel]')) return;
+        if (!(heading.compareDocumentPosition(tabs) & Node.DOCUMENT_POSITION_FOLLOWING)) return;
+        var buttons = tabs.querySelectorAll('button[data-tab]');
+        var panels = Array.from(main.querySelectorAll('[data-panel]'));
+        buttons.forEach(function(button) {
+          var panel = panels.find(function(item) { return item.dataset.panel === button.dataset.tab; });
+          if (panel) button.setAttribute('aria-pressed', String(!panel.classList.contains('hidden')));
+        });
+        if (heading.nextElementSibling === tabs) return;
+        heading.after(tabs);
+        tabs.classList.remove('fade-in-up', 'mb-12');
+        tabs.classList.add('mb-4', 'setup-platform-entry');
+        var jump = document.createElement('a');
+        jump.href = '#install-hermes-agent';
+        jump.className = 'inline-flex min-h-[44px] items-center text-sm font-bold text-[#51ffb4] underline';
+        jump.textContent = document.documentElement.lang === 'zh-CN' ? '查看所选平台的安装命令 ↓' : 'View selected install command ↓';
+        tabs.after(jump);
+      })();
+    </script>
+  )}
+
   <!-- Global fade-in-up observer -->
   <script is:inline>
   try {
@@ -494,6 +525,7 @@ const plausibleHost = (import.meta.env.PUBLIC_PLAUSIBLE_HOST || 'https://plausib
       }
       var buttons = document.querySelectorAll('[data-tab]');
       buttons.forEach(function(b) {
+        if (b.hasAttribute('aria-pressed')) b.setAttribute('aria-pressed', String(b.dataset.tab === tab));
         if (b.dataset.tab === tab) {
           b.className = 'pb-4 text-[#51ffb4] font-bold border-b-2 border-[#51ffb4] transition-all whitespace-nowrap';
         } else {

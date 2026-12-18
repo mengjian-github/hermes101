@@ -45,6 +45,7 @@ const links: NavLink[] = isZh
       { href: `${prefix}/faq/`, label: labels.faq },
       { href: 'https://hermes-agent.nousresearch.com/docs', label: 'Official Docs' },
     ];
+links.unshift({ href: `${prefix}/#install-commands`, label: isZh ? '安装命令' : 'Install commands' });
 const normalize = (path: string) => path.endsWith('/') && path !== '/' ? path.slice(0, -1) : path;
 const zhFallbackByPath: Record<string, string> = {
   '/': '/zh/',
@@ -70,12 +71,12 @@ const switchLabel = isZh
   : `${labels.switch} — Switch to the Chinese version of this page`;
 ---
 <header class="fixed top-0 w-full z-50 bg-[#0A0A0F]/80 backdrop-blur-xl border-b border-white/[0.05]">
-  <div class="flex justify-between items-center px-6 py-4 max-w-6xl mx-auto">
+  <div class="flex justify-between items-center gap-2 px-3 sm:px-6 py-4 max-w-6xl mx-auto">
     <div class="flex items-center gap-2">
-      <span class="material-symbols-outlined text-[#18E299]" style="font-variation-settings: 'FILL' 1;">terminal</span>
-      <a href={isZh ? '/zh/' : '/'} class="text-xl md:text-2xl font-black text-white italic tracking-[-0.04em]">Hermes Agent</a>
+      <span class="hidden sm:inline-flex" aria-hidden="true"><span class="material-symbols-outlined text-[#18E299]" style="font-variation-settings: 'FILL' 1;">terminal</span></span>
+      <a href={isZh ? '/zh/' : '/'} class="whitespace-nowrap text-lg sm:text-xl lg:text-2xl font-black text-white italic tracking-[-0.04em]">Hermes Agent</a>
     </div>
-    <nav class="hidden md:flex items-center gap-8">
+    <nav class="hidden lg:flex items-center gap-1 xl:gap-4">
       {links.map(link => (
         <a
           href={link.href}
@@ -90,25 +91,25 @@ const switchLabel = isZh
         </a>
       ))}
     </nav>
-    <div class="flex items-center gap-3">
+    <div class="flex shrink-0 items-center gap-1 sm:gap-3">
       <a href={switchHref}
          hreflang={isZh ? 'en' : 'zh-CN'}
          data-language-switch
          aria-label={switchLabel}
-         class="hidden md:inline-flex whitespace-nowrap px-4 py-2 rounded-full border border-white/10 text-white/70 text-sm font-bold hover:text-[#18E299] hover:border-[#18E299]/40 transition-all min-h-[44px] items-center justify-center">
+         class="hidden lg:inline-flex whitespace-nowrap px-4 py-2 rounded-full border border-white/10 text-white/70 text-sm font-bold hover:text-[#18E299] hover:border-[#18E299]/40 transition-all min-h-[44px] items-center justify-center">
         {labels.switch}
       </a>
       <a href={`${prefix}/setup/`}
-         class="bg-white text-[#0A0A0F] px-4 md:px-6 py-2 rounded-full font-bold hover:bg-[#18E299] hover:text-[#003823] transition-all duration-300 text-sm min-h-[44px] flex items-center justify-center">
+         class="bg-white text-[#0A0A0F] whitespace-nowrap px-3 sm:px-4 xl:px-6 py-2 rounded-full font-bold hover:bg-[#18E299] hover:text-[#003823] transition-all duration-300 text-sm min-h-[44px] flex items-center justify-center">
         {isZh ? labels.cta : 'Start'}
       </a>
-      <button id="mobile-menu-btn" class="md:hidden text-white/60 hover:text-white active:text-white active:scale-95 transition-transform min-w-[44px] min-h-[44px] flex items-center justify-center" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu" data-track-event="mobile_menu_toggle">
+      <button id="mobile-menu-btn" type="button" class="lg:hidden text-white/60 hover:text-white active:text-white active:scale-95 transition-transform min-w-[44px] min-h-[44px] flex items-center justify-center" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu" data-track-event="mobile_menu_toggle">
         <span class="material-symbols-outlined">menu</span>
       </button>
     </div>
   </div>
-  <div id="mobile-menu" class="hidden md:hidden border-t border-white/[0.05]">
-    <nav class="flex flex-col px-6 py-4 gap-4">
+  <div id="mobile-menu" class="hidden lg:hidden max-h-[calc(100dvh-5rem)] overflow-y-auto bg-[#0A0A0F] border-t border-white/[0.05]">
+    <nav class="flex flex-col px-6 py-3 gap-1">
       {links.map(link => (
         <a
           href={link.href}
@@ -136,9 +137,8 @@ const switchLabel = isZh
     var btn = document.getElementById('mobile-menu-btn');
     var menu = document.getElementById('mobile-menu');
     if (!btn || !menu) return;
-    btn.addEventListener('click', function() {
-      var isOpen = menu.classList.contains('hidden');
-      menu.classList.toggle('hidden');
+    function setMenuOpen(isOpen) {
+      menu.classList.toggle('hidden', !isOpen);
       btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
       btn.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
       if (window.hermes101Analytics && typeof window.hermes101Analytics.track === 'function') {
@@ -147,6 +147,21 @@ const switchLabel = isZh
           page_path: window.location.pathname,
           open: isOpen
         });
+      }
+    }
+    btn.addEventListener('click', function() {
+      setMenuOpen(menu.classList.contains('hidden'));
+    });
+    menu.addEventListener('click', function(event) {
+      var link = event.target.closest('a[href]');
+      if (link && link.pathname === window.location.pathname && link.hash === '#install-commands') {
+        setMenuOpen(false);
+      }
+    });
+    document.addEventListener('keydown', function(event) {
+      if (event.key === 'Escape' && !menu.classList.contains('hidden')) {
+        setMenuOpen(false);
+        btn.focus();
       }
     });
   })();

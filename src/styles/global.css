@@ -531,7 +531,36 @@ code, pre {
   }
 }
 
-/* --- Visible keyboard focus: language entry, platform tabs, copy buttons --- */
+/* Keep real platform controls and their results available independently of scroll animations. */
+.fade-in-up:has(.setup-platform-entry),
+.fade-in-up:has([data-panel]) {
+  opacity: 1;
+  transform: none;
+}
+
+@media (max-width: 480px) {
+  #install-commands .setup-tabs [data-tab],
+  .setup-platform-entry [data-tab] {
+    padding-bottom: 0.5rem;
+  }
+  #install-commands .setup-tabs [data-tab] {
+    text-align: center;
+  }
+  .setup-platform-entry {
+    justify-content: center;
+  }
+  h1:has(+ .setup-platform-entry) {
+    font-size: 1.875rem;
+    line-height: 1.2;
+    margin-bottom: 1rem;
+  }
+}
+
+/* --- Visible keyboard focus: navigation, language entry, platform tabs, copy buttons --- */
+header nav a:focus-visible,
+#mobile-menu-btn:focus-visible,
+#install-commands:focus-visible,
+.setup-platform-entry + a:focus-visible,
 [data-language-switch]:focus-visible,
 .setup-tabs [data-tab]:focus-visible,
 .copy-btn:focus-visible {
