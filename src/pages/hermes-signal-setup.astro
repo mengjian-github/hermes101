@@ -1,0 +1,142 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+
+const title = 'Hermes Signal Setup: Get Private Replies on Your Phone — hermes101';
+const description = 'Connect Signal to a working Hermes Agent chat, authorize your private sender, test a direct message and troubleshoot missing replies on your phone.';
+const canonicalPath = '/hermes-signal-setup/';
+const signalDocs = 'https://hermes-agent.nousresearch.com/docs/user-guide/messaging/signal';
+const gatewayDocs = 'https://hermes-agent.nousresearch.com/docs/reference/cli-commands/';
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: 'Hermes Signal Setup: Get Private Replies on Your Phone',
+  description,
+  inLanguage: 'en',
+  mainEntityOfPage: new URL(canonicalPath, Astro.site).toString(),
+  author: { '@type': 'Organization', name: 'hermes101.dev', url: 'https://hermes101.dev' },
+  citation: [signalDocs, gatewayDocs],
+};
+---
+
+<Layout lang="en" canonicalPath={canonicalPath} title={title} description={description} schema={schema}>
+  <Nav lang="en" />
+  <main class="pt-28 pb-24 min-h-screen">
+    <article class="max-w-[800px] mx-auto px-6 text-[#bacbbe]">
+      <header class="mb-12">
+        <p class="text-xs font-bold uppercase tracking-[0.2em] text-[#51ffb4] mb-5">Messaging gateway · Independent guide</p>
+        <h1 class="text-4xl md:text-6xl font-extrabold text-white tracking-[-0.04em] mb-6 break-words">Hermes Signal Setup: <span class="text-[#51ffb4]">Get Private Replies on Your Phone</span></h1>
+        <p class="text-lg leading-relaxed">Already chatting with Hermes in your terminal? Connect Signal so you can send a private message from your phone and receive the answer in the same conversation.</p>
+      </header>
+
+      <section class="mb-12 p-5 md:p-6 rounded-2xl bg-[#1b1b20] border border-[#18E299]/20" aria-labelledby="prerequisites">
+        <h2 id="prerequisites" class="text-2xl font-bold text-white mb-4 scroll-mt-28">Before you start</h2>
+        <p class="mb-4">Run <code class="text-[#18E299]">hermes</code> and ask a simple question. If you cannot get a useful answer yet, follow the <a href="/setup/" class="text-[#51ffb4] underline" data-track-event="start_install_click">Hermes setup guide</a> or use the <a href="/quickstart/" class="text-[#51ffb4] underline" data-track-event="start_quickstart_click">quickstart for your first conversation</a> before adding Signal.</p>
+        <p class="mb-3">For this walkthrough, prepare:</p>
+        <ul class="list-disc pl-5 space-y-2">
+          <li>A machine that can keep the Hermes gateway and Signal connection running while you use your phone.</li>
+          <li>A dedicated Signal account for Hermes to receive messages and send replies.</li>
+          <li>Your personal Signal account on your phone, separate from the receiving account.</li>
+          <li>The Signal integration software and dependencies listed in the <a href={signalDocs} class="text-[#51ffb4] underline" data-track-event="official_docs_click">official Hermes Signal guide</a>. Check its current version requirements before installing anything.</li>
+        </ul>
+      </section>
+
+      <div class="space-y-12">
+        <section aria-labelledby="connect-signal">
+          <h2 id="connect-signal" class="text-2xl font-bold text-white mb-4 scroll-mt-28">1. Connect the receiving Signal account</h2>
+          <p class="mb-4">Use the <a href={signalDocs} class="text-[#51ffb4] underline" data-track-event="official_docs_click">Signal integration instructions</a> to set up <code class="text-[#18E299]">signal-cli</code> for the account that will represent Hermes. Follow the documented registration or device-linking procedure for your installation.</p>
+          <p class="mb-4">If you use a linked device, approve the link from the receiving account, not from your personal sender account. Then start the Signal service in the mode specified by the integration guide.</p>
+          <p class="text-sm leading-7">Before continuing, confirm that the receiving account is connected and that the machine running Hermes can reach the Signal service. Keep the service endpoint private.</p>
+        </section>
+
+        <section aria-labelledby="configure-gateway">
+          <h2 id="configure-gateway" class="text-2xl font-bold text-white mb-4 scroll-mt-28">2. Connect Signal to the Hermes gateway</h2>
+          <p class="mb-4">Use the same Hermes profile that answered your terminal prompt. Open the gateway setup wizard:</p>
+          <div class="rounded-xl bg-[#0E0E13] p-4 font-mono text-sm flex items-center justify-between gap-3 mb-5">
+            <code class="text-[#e4e1e9]"><span class="text-[#18E299]">hermes</span> gateway setup</code>
+            <button type="button" class="copy-btn shrink-0 p-2 rounded-lg bg-[#2a292f] hover:bg-[#39383e] text-[#51ffb4]" data-copy="hermes gateway setup" aria-label="Copy gateway setup command" title="Copy to clipboard">
+              <span class="material-symbols-outlined text-sm" aria-hidden="true">content_copy</span>
+            </button>
+          </div>
+          <p class="mb-4">Choose Signal if your wizard offers it. For manual configuration, use the exact field names and formats in the <a href={signalDocs} class="text-[#51ffb4] underline" data-track-event="official_docs_click">official Signal configuration reference</a>. Keep these two values distinct:</p>
+          <dl class="space-y-4 rounded-2xl bg-[#1b1b20] p-5 text-sm leading-7">
+            <div>
+              <dt class="font-bold text-white">Signal service address</dt>
+              <dd>The endpoint of the Signal service that Hermes can reach from its own machine or container.</dd>
+            </div>
+            <div>
+              <dt class="font-bold text-white">Receiving account</dt>
+              <dd>The Signal account connected in step 1. This is the account you will message from your phone, not the person allowed to send prompts.</dd>
+            </div>
+          </dl>
+        </section>
+
+        <section aria-labelledby="authorize-sender">
+          <h2 id="authorize-sender" class="text-2xl font-bold text-white mb-4 scroll-mt-28">3. Authorize your private sender</h2>
+          <p class="mb-4">Connecting a Signal account and granting someone access to Hermes are separate steps. In the Signal sender allowlist for this Hermes profile, authorize only your personal Signal identity.</p>
+          <p class="mb-4">Use the sender identifier and format specified by the <a href={signalDocs} class="text-[#51ffb4] underline" data-track-event="official_docs_click">Signal authorization instructions</a>. If the integration asks for a phone number, use the full international number including the country code. If it asks for a Signal UUID, use the sending account’s UUID. Do not substitute a display name or the receiving account’s identity.</p>
+          <div class="warning-box mb-5 text-sm leading-7">
+            <p><strong class="text-[#FFB962]">Keep access restricted.</strong> Do not allow everyone to message your agent to diagnose a missing reply. A private test needs only the sender you control.</p>
+          </div>
+          <p>Save the configuration, then start the gateway or restart the existing gateway so it loads the changes. Follow the <a href={gatewayDocs} class="text-[#51ffb4] underline" data-track-event="official_docs_click">official gateway command reference</a> for your installation method.</p>
+        </section>
+
+        <section class="p-5 md:p-6 rounded-2xl bg-[#101018] border border-[#18E299]/20" aria-labelledby="test-private-dm">
+          <h2 id="test-private-dm" class="text-2xl font-bold text-white mb-4 scroll-mt-28">4. Send an authorized private DM</h2>
+          <p class="mb-5">From the personal account you just authorized, open a one-to-one Signal conversation with the receiving account. For example, if your phone account is Alex and the receiving account is Hermes Desk, send this message from Alex to Hermes Desk.</p>
+          <div class="space-y-3 mb-5">
+            <div class="rounded-xl bg-[#1b1b20] p-4">
+              <p class="text-xs font-bold uppercase tracking-wider text-[#51ffb4] mb-2">Alex · Private message</p>
+              <p class="text-white">What is 17 + 25? Reply with just the number.</p>
+            </div>
+            <div class="rounded-xl bg-[#18E299]/5 border border-[#18E299]/20 p-4">
+              <p class="text-xs font-bold uppercase tracking-wider text-[#51ffb4] mb-2">Hermes Desk · Expected reply</p>
+              <p class="text-white font-mono">42</p>
+            </div>
+          </div>
+          <p class="text-sm leading-7">The test passes when the answer arrives in that same private chat on your phone. The model may phrase the answer differently. A delivery indicator alone does not prove that Hermes processed the prompt.</p>
+        </section>
+
+        <section aria-labelledby="troubleshooting">
+          <h2 id="troubleshooting" class="text-2xl font-bold text-white mb-4 scroll-mt-28">No Signal reply? Check these five things in order</h2>
+          <p class="mb-6">Stop at the first failing check. Fix that layer and resend the same short DM before changing anything else.</p>
+          <ol class="list-decimal pl-5 space-y-5 marker:text-[#51ffb4] marker:font-bold">
+            <li class="pl-2">
+              <h3 class="font-bold text-white mb-1">Hermes chat</h3>
+              <p>Ask the same arithmetic question in <code class="text-[#18E299]">hermes</code> using the gateway’s profile. If the terminal returns an authentication error or no answer, repair the provider or model using the <a href="/setup/#recovery-toolkit" class="text-[#51ffb4] underline" data-track-event="start_install_click">setup recovery toolkit</a> first.</p>
+            </li>
+            <li class="pl-2">
+              <h3 class="font-bold text-white mb-1">Signal connectivity</h3>
+              <p>Check that the receiving account is still registered or linked, the Signal service is running, and its configured address is reachable from the gateway host. Resolve connection errors before changing sender permissions.</p>
+            </li>
+            <li class="pl-2">
+              <h3 class="font-bold text-white mb-1">Gateway state</h3>
+              <p>Run <code class="text-[#18E299]">hermes gateway status</code>. If the gateway is stopped, start it using the official instructions. If it is running, inspect its startup output for Signal configuration or connection errors. A running process alone does not prove Signal is connected.</p>
+            </li>
+            <li class="pl-2">
+              <h3 class="font-bold text-white mb-1">Sender authorization</h3>
+              <p>Compare the identity of the account that actually sent the DM with the Signal allowlist in the active profile. Correct any identifier or formatting mismatch and reload the gateway configuration. Keep the allowlist restricted.</p>
+            </li>
+            <li class="pl-2">
+              <h3 class="font-bold text-white mb-1">Message delivery</h3>
+              <p>Send a fresh private DM and inspect the gateway and Signal service logs around that time. If no incoming message appears, recheck the recipient and Signal connection. If the prompt reaches Hermes but no answer is generated, investigate the model request. If an answer is generated but never arrives on your phone, look for an outbound send error and confirm the destination is the original private conversation.</p>
+            </li>
+          </ol>
+          <p class="mt-6 text-sm leading-7">If you need help, share the failing step and a redacted error message. Remove phone numbers, account identifiers, credentials, linking codes and private message content.</p>
+        </section>
+      </div>
+
+      <section class="mt-12 p-5 md:p-6 rounded-2xl bg-[#1b1b20]" aria-labelledby="official-references">
+        <h2 id="official-references" class="text-lg font-bold text-white mb-3 scroll-mt-28">Official Hermes references</h2>
+        <p class="text-sm leading-7 mb-3">Use the documentation for your installed release for dependency versions, account linking, exact configuration fields and gateway service commands.</p>
+        <ul class="space-y-2 text-sm">
+          <li><a href={signalDocs} class="text-[#51ffb4] underline" data-track-event="official_docs_click">Signal integration and sender access</a></li>
+          <li><a href={gatewayDocs} class="text-[#51ffb4] underline" data-track-event="official_docs_click">Hermes CLI reference: gateway commands</a></li>
+          <li><a href="https://hermes-agent.nousresearch.com/docs" class="text-[#51ffb4] underline" data-track-event="official_docs_click">Hermes Agent documentation index</a></li>
+        </ul>
+      </section>
+    </article>
+  </main>
+  <Footer lang="en" />
+</Layout>
