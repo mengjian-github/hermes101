@@ -1,415 +1,95 @@
-<div class="max-w-[800px] mx-auto px-6">
-  <!-- Hero -->
-  <div class="mb-16 text-center md:text-left fade-in-up">
-    <div class="inline-flex max-w-full flex-wrap items-center justify-center md:justify-start gap-2 px-3 py-1 rounded-full bg-[#1b1b20] ghost-border mb-6">
-      <span class="relative flex h-2 w-2">
-        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#51ffb4] opacity-75"></span>
-        <span class="relative inline-flex rounded-full h-2 w-2 bg-[#51ffb4]"></span>
-      </span>
-      <span class="min-w-0 break-words text-[10px] font-bold uppercase tracking-[0.14em] md:tracking-widest text-[#51ffb4]">Quickstart · Official docs checked 2026-07-09</span>
-    </div>
-    <h1 class="text-4xl md:text-6xl font-extrabold text-white tracking-[-0.04em] mb-6 break-words">
+<article class="max-w-[800px] mx-auto px-6 space-y-10">
+  <header>
+    <h1 class="text-4xl md:text-6xl font-extrabold text-white tracking-[-0.04em] mb-4 break-words">
       Hermes Agent <span class="text-[#51ffb4]">Quickstart</span>
     </h1>
-    <p class="text-[#bacbbe] text-lg max-w-2xl leading-relaxed">
-      Follow the shortest path from zero to a working Hermes Agent setup. Do not add gateways, cron, skills, or routing until a plain chat works.
-    </p>
-  </div>
-
-
-  <!-- Task chain / TOC -->
-  <nav class="mb-16 p-6 rounded-2xl bg-[#101018] border border-[#18E299]/15 fade-in-up" aria-label="Quickstart task chain">
-    <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-5">
-      <div>
-        <p class="text-xs font-bold uppercase tracking-[0.2em] text-[#51ffb4]">Install → Provider → First chat → Troubleshooting</p>
-        <h2 class="text-2xl font-black text-white mt-2">Quickstart task chain</h2>
-      </div>
-      <a href="/setup/" class="cta-primary w-full md:w-auto justify-center" data-track-event="start_install_click">Start install path</a>
+    <p class="text-[#bacbbe] mb-3">Run this in the terminal where Hermes Agent is configured:</p>
+    <div class="flex items-center justify-between gap-3 rounded-xl bg-[#0E0E13] p-3 ghost-border">
+      <code class="text-[#51ffb4]">hermes</code>
+      <button type="button" class="copy-btn min-h-[44px] min-w-[112px] rounded-lg bg-[#2a292f] px-3 text-sm font-bold text-[#51ffb4] hover:bg-[#39383e]" data-copy="hermes" data-track-event="first_chat_command_copy" aria-label="Copy hermes command">Copy command</button>
     </div>
-    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
-      <a class="p-4 rounded-xl bg-[#1b1b20] ghost-border text-[#bacbbe] hover:text-white" href="#prerequisites">1. Prerequisites</a>
-      <a class="p-4 rounded-xl bg-[#1b1b20] ghost-border text-[#bacbbe] hover:text-white" href="#install-hermes-agent">2. Install Hermes Agent</a>
-      <a class="p-4 rounded-xl bg-[#1b1b20] ghost-border text-[#bacbbe] hover:text-white" href="#choose-a-provider">3. Provider and model</a>
-      <a class="p-4 rounded-xl bg-[#1b1b20] ghost-border text-[#bacbbe] hover:text-white" href="#verify-your-first-chat">4. First chat verification</a>
-      <a class="p-4 rounded-xl bg-[#1b1b20] ghost-border text-[#bacbbe] hover:text-white" href="#choose-your-next-path">5. Next path</a>
-      <a class="p-4 rounded-xl bg-[#1b1b20] ghost-border text-[#bacbbe] hover:text-white" href="#troubleshooting">6. Troubleshooting</a>
-    </div>
-  </nav>
+  </header>
 
-  <section class="mb-16 p-6 rounded-2xl bg-[#1b1b20] border border-[#18E299]/20 fade-in-up" aria-labelledby="quickstart-answer">
-    <p class="text-xs font-bold uppercase tracking-[0.2em] text-[#51ffb4] mb-3">Hermes Agent tutorial answer</p>
-    <h2 id="quickstart-answer" class="text-2xl font-black text-white mb-4">Use one clean feedback loop before adding automation</h2>
-    <p class="text-sm leading-7 text-[#bacbbe] mb-4">This Hermes Agent tutorial is designed as a quickstart: install, verify one chat, then add features one at a time.</p>
-    <ol class="space-y-3 text-sm leading-7 text-[#bacbbe] list-decimal pl-5">
-      <li>Install Hermes Agent with the official desktop installer or CLI installer.</li>
-      <li>Choose one provider path: <code class="text-[#18E299]">hermes setup --portal</code> for Nous Portal, or <code class="text-[#18E299]">hermes model</code> for manual provider selection.</li>
-      <li>Run <code class="text-[#18E299]">hermes</code> and confirm a normal prompt gets a useful answer.</li>
-      <li>Only then add gateway messaging, tools, memory, skills, MCP, cron, voice, or fallback routing.</li>
-    </ol>
+  <section id="quickstart-answer" class="scroll-mt-28" aria-labelledby="chat-ready">
+    <h2 id="chat-ready" class="text-2xl font-bold text-white mb-3">Wait for the chat input</h2>
+    <p class="text-[#bacbbe] leading-relaxed">After startup, look for the editable message prompt inside Hermes. When it accepts typing, paste the first example message there and press Enter. A startup banner alone doesn’t mean the chat is ready. If you’re back at your regular shell prompt, don’t paste the message there.</p>
+    <p id="install-hermes-agent" class="mt-3 text-sm text-[#bacbbe] scroll-mt-28"><span id="prerequisites"></span>If Hermes isn’t installed or the command isn’t found, use the <a href="/setup/#terminal-self-check" class="text-[#51ffb4] underline" data-track-event="start_install_click">Setup terminal self-check</a>.</p>
   </section>
 
-  <!-- Before you start -->
-  <div class="mb-16 fade-in-up">
-    <h2 id="prerequisites" class="text-sm font-bold tracking-[0.2em] uppercase text-[#18E299] mb-6 flex items-center gap-3 scroll-mt-28">
-      <span class="w-12 h-px bg-[var(--brand)]/30"></span>
-      Before you start
-    </h2>
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-      <div class="p-6 rounded-2xl bg-[#1b1b20] ghost-border">
-        <h3 class="text-white font-bold mb-2">You need</h3>
-        <ul class="text-sm text-[#bacbbe] space-y-2">
-          <li>• A terminal: Terminal.app, iTerm, Linux shell, WSL2, PowerShell, or Termux</li>
-          <li>• Internet access</li>
-          <li>• One model/provider path</li>
-          <li>• Ten minutes for the first working chat</li>
-        </ul>
-      </div>
-      <div class="p-6 rounded-2xl bg-[#1b1b20] ghost-border">
-        <h3 class="text-white font-bold mb-2">Not sure which provider?</h3>
-        <p class="text-sm text-[#bacbbe]">Use <code class="text-[#18E299]">hermes setup --portal</code> first. It gives the simplest guided path through Nous Portal.</p>
-      </div>
+  <section id="verify-your-first-chat" class="scroll-mt-28 space-y-5" aria-labelledby="example-heading">
+    <div>
+      <h2 id="example-heading" class="text-2xl font-bold text-white mb-3">Example: update a fictional schedule in two turns</h2>
+      <p class="text-[#bacbbe]">This is a text-only practice exercise. Don’t connect a calendar or use calendar tools.</p>
     </div>
-  </div>
+    <ol class="space-y-4">
+      <li class="rounded-xl bg-[#1b1b20] p-4 ghost-border">
+        <h3 class="font-bold text-white mb-2">Turn 1: Move the meeting to Thursday</h3>
+        <p class="text-[#e4e1e9] mb-3">Here’s a fictional schedule: team meeting on Tuesday. Move the meeting from Tuesday to Thursday and return the updated schedule in this chat. Do not access or change any real calendar.</p>
+        <button type="button" class="copy-btn min-h-[44px] min-w-[132px] rounded-lg bg-[#2a292f] px-3 text-sm font-bold text-[#51ffb4] hover:bg-[#39383e]" data-copy="Here’s a fictional schedule: team meeting on Tuesday. Move the meeting from Tuesday to Thursday and return the updated schedule in this chat. Do not access or change any real calendar." data-track-event="first_chat_prompt_copy" aria-label="Copy the first example message">Copy message</button>
+      </li>
+      <li class="rounded-xl bg-[#1b1b20] p-4 ghost-border">
+        <h3 class="font-bold text-white mb-2">Turn 2: Ask for the original day in the same chat</h3>
+        <p class="text-sm text-[#bacbbe] mb-3">Wait for the first reply. Without restarting Hermes or opening a new chat, send:</p>
+        <p class="text-[#e4e1e9] mb-3">What day was the team meeting originally scheduled for?</p>
+        <button type="button" class="copy-btn min-h-[44px] min-w-[132px] rounded-lg bg-[#2a292f] px-3 text-sm font-bold text-[#51ffb4] hover:bg-[#39383e]" data-copy="What day was the team meeting originally scheduled for?" aria-label="Copy the follow-up message">Copy message</button>
+      </li>
+    </ol>
+    <div id="quickstart-verification" class="scroll-mt-28 rounded-xl border border-[#18E299]/20 bg-[#101018] p-4">
+      <h3 class="font-bold text-white mb-2">Check both days</h3>
+      <p class="text-[#bacbbe]">The exercise passes if turn 1 returns the updated schedule with the meeting on <strong class="text-white">Thursday</strong> and turn 2 recalls <strong class="text-white">Tuesday</strong> as the original day without you restating it. Both replies must come from the same session. This checks the chat, not a calendar integration.</p>
+    </div>
+  </section>
 
-  <!-- Steps -->
-  <div class="space-y-12">
-    <!-- Step 1 -->
-    <div class="relative flex gap-4 md:gap-10">
-      <div class="z-10 flex items-center justify-center w-12 h-12 rounded-full bg-[#35343a] border border-[#51ffb4]/50 shrink-0">
-        <span class="text-[#51ffb4] font-bold">1</span>
-      </div>
-      <div class="flex-grow min-w-0 pt-1">
-        <h2 id="install-hermes-agent" class="text-2xl font-bold text-white mb-4 scroll-mt-28">Install Hermes Agent</h2>
-        <p class="text-[#bacbbe] mb-6 leading-relaxed">
-          Linux / macOS / WSL2 / Android Termux:
-        </p>
-        <div class="rounded-xl bg-[#0E0E13] p-6 ghost-border font-mono text-sm group relative overflow-hidden mb-4">
-          <div class="absolute top-4 right-4 opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity">
-            <button type="button" class="p-2 rounded-lg bg-[#2a292f] hover:bg-[#39383e] transition-colors text-[#51ffb4] copy-btn"
-                    data-copy="curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash"
-                    data-track-event="install_command_copy" aria-label="Copy command" title="Copy to clipboard">
-              <span class="material-symbols-outlined text-sm">content_copy</span>
-            </button>
-          </div>
-          <div class="flex gap-1.5 mb-3 border-b border-[#3b4a41]/10 pb-3">
-            <div class="w-3 h-3 rounded-full bg-red-500/30"></div>
-            <div class="w-3 h-3 rounded-full bg-yellow-500/30"></div>
-            <div class="w-3 h-3 rounded-full bg-green-500/30"></div>
-          </div>
-          <code class="text-[#e4e1e9] break-all">
-            <span class="text-[#18E299]">curl</span> -fsSL https://hermes-agent.nousresearch.com/install.sh | <span class="text-[#18E299]">bash</span>
-          </code>
-        </div>
-        <p class="text-[#bacbbe] mb-6 leading-relaxed">
-          Native Windows PowerShell:
-        </p>
-        <div class="rounded-xl bg-[#0E0E13] p-6 ghost-border font-mono text-sm group relative overflow-hidden mb-4">
-          <div class="absolute top-4 right-4 opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity">
-            <button type="button" class="p-2 rounded-lg bg-[#2a292f] hover:bg-[#39383e] transition-colors text-[#51ffb4] copy-btn"
-                    data-copy="iex (irm https://hermes-agent.nousresearch.com/install.ps1)"
-                    data-track-event="install_command_copy" aria-label="Copy command" title="Copy to clipboard">
-              <span class="material-symbols-outlined text-sm">content_copy</span>
-            </button>
-          </div>
-          <div class="flex gap-1.5 mb-3 border-b border-[#3b4a41]/10 pb-3">
-            <div class="w-3 h-3 rounded-full bg-red-500/30"></div>
-            <div class="w-3 h-3 rounded-full bg-yellow-500/30"></div>
-            <div class="w-3 h-3 rounded-full bg-green-500/30"></div>
-          </div>
-          <code class="text-[#e4e1e9] break-all">
-            <span class="text-[#18E299]">iex</span> (irm https://hermes-agent.nousresearch.com/install.ps1)
-          </code>
-        </div>
-        <p class="text-sm text-[#859589]">After install, reload your shell: <code class="text-[#18E299]">source ~/.bashrc</code> or <code class="text-[#18E299]">source ~/.zshrc</code></p>
-        <div class="mt-4 rounded-xl bg-[#0E0E13] p-4 ghost-border font-mono text-sm">
-          <p class="text-[#51ffb4]">✓ Hermes installed successfully</p>
-          <p class="text-[#888]">Run `hermes` to start chatting</p>
-        </div>
-      </div>
+  <section id="troubleshooting" class="scroll-mt-28 space-y-4" aria-labelledby="troubleshooting-heading">
+    <h2 id="troubleshooting-heading" class="text-2xl font-bold text-white">Troubleshoot by symptom</h2>
+    <div class="rounded-xl bg-[#1b1b20] p-4 ghost-border">
+      <h3 class="font-bold text-white mb-2">No response</h3>
+      <p class="text-[#bacbbe]">If you pressed Enter in the Hermes chat and nothing comes back, open a second terminal in the same environment and run <code class="text-[#51ffb4]">hermes doctor</code>. Address any reported connection or environment issue, then start Hermes again and send a short prompt to see if it answers.</p>
     </div>
+    <div id="choose-a-provider" class="scroll-mt-28 rounded-xl bg-[#1b1b20] p-4 ghost-border">
+      <h3 class="font-bold text-white mb-2">Authorization failed</h3>
+      <p class="text-[#bacbbe]">If Hermes reports an unauthorized request, an invalid key, or an expired sign-in, return to <a href="/setup/#choose-a-provider" class="text-[#51ffb4] underline">provider configuration</a>. Refresh the sign-in or update the API key for the provider selected in your current Hermes profile, confirm the model is available to that account, then restart Hermes and retry. Don’t paste credentials into chat.</p>
+    </div>
+    <div class="rounded-xl bg-[#1b1b20] p-4 ghost-border">
+      <h3 class="font-bold text-white mb-2">Lost context</h3>
+      <p class="text-[#bacbbe]">If the first reply updates the schedule but the follow-up guesses or can’t recall the original day, check that the first exchange is visible in the current chat. If you left it, run <code class="text-[#51ffb4]">hermes sessions list</code> in the same profile and use <code class="text-[#51ffb4]">hermes --continue</code> if that exchange was your most recent session. If you can’t reopen it, repeat both turns in one fresh chat without restarting between them.</p>
+    </div>
+    <p class="text-sm text-[#FFB962]">Get the plain terminal chat working before debugging gateway messaging, skills, cron, voice, or fallback routing.</p>
+  </section>
 
-    <!-- Step 2 -->
-    <div class="relative flex gap-4 md:gap-10">
-      <div class="z-10 flex items-center justify-center w-12 h-12 rounded-full bg-[#35343a] border border-[#51ffb4]/50 shrink-0">
-        <span class="text-[#51ffb4] font-bold">2</span>
-      </div>
-      <div class="flex-grow min-w-0 pt-1">
-        <h2 id="choose-a-provider" class="text-2xl font-bold text-white mb-4 scroll-mt-28">Choose a provider and model</h2>
-        <p class="text-[#bacbbe] mb-6 leading-relaxed">
-          Fast path (guided):
-        </p>
-        <div class="rounded-xl bg-[#0E0E13] p-6 ghost-border font-mono text-sm group relative overflow-hidden mb-4">
-          <div class="absolute top-4 right-4 opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity">
-            <button type="button" class="p-2 rounded-lg bg-[#2a292f] hover:bg-[#39383e] transition-colors text-[#51ffb4] copy-btn" data-copy="hermes setup --portal" aria-label="Copy command" title="Copy to clipboard">
-              <span class="material-symbols-outlined text-sm">content_copy</span>
-            </button>
-          </div>
-          <div class="flex gap-1.5 mb-3 border-b border-[#3b4a41]/10 pb-3">
-            <div class="w-3 h-3 rounded-full bg-red-500/30"></div>
-            <div class="w-3 h-3 rounded-full bg-yellow-500/30"></div>
-            <div class="w-3 h-3 rounded-full bg-green-500/30"></div>
-          </div>
-          <code class="text-[#e4e1e9]">
-            <span class="text-[#18E299]">hermes</span> setup --portal
-          </code>
-        </div>
-        <p class="text-[#bacbbe] mb-6 leading-relaxed">
-          Manual provider path:
-        </p>
-        <div class="rounded-xl bg-[#0E0E13] p-6 ghost-border font-mono text-sm group relative overflow-hidden mb-4">
-          <div class="absolute top-4 right-4 opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity">
-            <button type="button" class="p-2 rounded-lg bg-[#2a292f] hover:bg-[#39383e] transition-colors text-[#51ffb4] copy-btn" data-copy="hermes model" aria-label="Copy command" title="Copy to clipboard">
-              <span class="material-symbols-outlined text-sm">content_copy</span>
-            </button>
-          </div>
-          <div class="flex gap-1.5 mb-3 border-b border-[#3b4a41]/10 pb-3">
-            <div class="w-3 h-3 rounded-full bg-red-500/30"></div>
-            <div class="w-3 h-3 rounded-full bg-yellow-500/30"></div>
-            <div class="w-3 h-3 rounded-full bg-green-500/30"></div>
-          </div>
-          <code class="text-[#e4e1e9]">
-            <span class="text-[#18E299]">hermes</span> model
-          </code>
-        </div>
-        <p class="text-sm text-[#859589]">The provider is the most important setup decision. If model auth or model selection is wrong, Hermes may open but return broken, empty, or unhelpful replies.</p>
-      </div>
-    </div>
-
-    <!-- Step 3 -->
-    <div class="relative flex gap-4 md:gap-10">
-      <div class="z-10 flex items-center justify-center w-12 h-12 rounded-full bg-[#35343a] border border-[#51ffb4]/50 shrink-0">
-        <span class="text-[#51ffb4] font-bold">3</span>
-      </div>
-      <div class="flex-grow min-w-0 pt-1">
-        <h2 id="verify-your-first-chat" class="text-2xl font-bold text-white mb-4 scroll-mt-28">Verify your first chat</h2>
-        <p class="text-[#bacbbe] mb-6 leading-relaxed">
-          Run:
-        </p>
-        <div class="rounded-xl bg-[#0E0E13] p-6 ghost-border font-mono text-sm group relative overflow-hidden mb-4">
-          <div class="absolute top-4 right-4 opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity">
-            <button type="button" class="p-2 rounded-lg bg-[#2a292f] hover:bg-[#39383e] transition-colors text-[#51ffb4] copy-btn" data-copy="hermes" aria-label="Copy command" title="Copy to clipboard">
-              <span class="material-symbols-outlined text-sm">content_copy</span>
-            </button>
-          </div>
-          <div class="flex gap-1.5 mb-3 border-b border-[#3b4a41]/10 pb-3">
-            <div class="w-3 h-3 rounded-full bg-red-500/30"></div>
-            <div class="w-3 h-3 rounded-full bg-yellow-500/30"></div>
-            <div class="w-3 h-3 rounded-full bg-green-500/30"></div>
-          </div>
-          <code class="text-[#e4e1e9]">
-            <span class="text-[#18E299]">hermes</span>
-          </code>
-        </div>
-        <p class="text-[#bacbbe] mb-6 leading-relaxed">
-          Ask:
-        </p>
-        <div class="rounded-xl bg-[#0E0E13] p-6 ghost-border font-mono text-sm group relative overflow-hidden mb-4">
-          <div class="absolute top-4 right-4 opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity">
-            <button type="button" class="p-2 rounded-lg bg-[#2a292f] hover:bg-[#39383e] transition-colors text-[#51ffb4] copy-btn" data-copy="Say hello and tell me which provider/model you are using." aria-label="Copy command" title="Copy to clipboard">
-              <span class="material-symbols-outlined text-sm">content_copy</span>
-            </button>
-          </div>
-          <div class="flex gap-1.5 mb-3 border-b border-[#3b4a41]/10 pb-3">
-            <div class="w-3 h-3 rounded-full bg-red-500/30"></div>
-            <div class="w-3 h-3 rounded-full bg-yellow-500/30"></div>
-            <div class="w-3 h-3 rounded-full bg-green-500/30"></div>
-          </div>
-          <code class="text-[#e4e1e9]">
-            Say hello and tell me which provider/model you are using.
-          </code>
-        </div>
-        <p class="text-sm text-[#859589] mb-4">A successful first chat means:</p>
-        <ul class="text-sm text-[#bacbbe] space-y-2 mb-6">
-          <li>• Hermes responds in normal language</li>
-          <li>• The response is not empty or an auth error</li>
-          <li>• You can ask a follow-up question</li>
-          <li>• The terminal session does not crash</li>
-        </ul>
-        <div class="p-4 rounded-xl border border-[#FFB962]/20 bg-[#FFB962]/5 text-[#FFB962] text-sm">
-          <span class="font-bold">Rule:</span> Do not continue to gateway, skills, cron, or routing until this works.
-        </div>
-      </div>
-    </div>
-
-    <!-- Step 4 -->
-    <div class="relative flex gap-4 md:gap-10">
-      <div class="z-10 flex items-center justify-center w-12 h-12 rounded-full bg-[#35343a] border border-[#51ffb4]/50 shrink-0">
-        <span class="text-[#51ffb4] font-bold">4</span>
-      </div>
-      <div class="flex-grow min-w-0 pt-1">
-        <h2 id="choose-your-next-path" class="text-2xl font-bold text-white mb-4 scroll-mt-28">Choose your next path</h2>
-        <div class="overflow-x-auto">
-          <table class="w-full text-sm text-left">
-            <thead>
-              <tr class="border-b border-white/[0.06]">
-                <th class="py-3 pr-4 text-[#859589] font-medium">Goal</th>
-                <th class="py-3 pr-4 text-[#859589] font-medium">Do this next</th>
-                <th class="py-3 text-[#859589] font-medium">Do not do yet</th>
-              </tr>
-            </thead>
-            <tbody class="text-[#bacbbe]">
-              <tr class="border-b border-white/[0.04]">
-                <td class="py-3 pr-4">Learn the CLI</td>
-                <td class="py-3 pr-4">Read the CLI guide and try file/search/tool examples</td>
-                <td class="py-3">Do not enable every tool at once</td>
-              </tr>
-              <tr class="border-b border-white/[0.04]">
-                <td class="py-3 pr-4">Use Telegram/Discord/Slack</td>
-                <td class="py-3 pr-4">Run <code class="text-[#18E299]">hermes gateway setup</code> after CLI chat works</td>
-                <td class="py-3">Do not debug bot tokens before the base provider works</td>
-              </tr>
-              <tr class="border-b border-white/[0.04]">
-                <td class="py-3 pr-4">Use local/self-hosted models</td>
-                <td class="py-3 pr-4">Verify endpoint URL, model name, and context length</td>
-                <td class="py-3">Do not add fallback before one model is stable</td>
-              </tr>
-              <tr class="border-b border-white/[0.04]">
-                <td class="py-3 pr-4">Resume old work</td>
-                <td class="py-3 pr-4">Try <code class="text-[#18E299]">hermes sessions list</code> then <code class="text-[#18E299]">hermes --continue</code></td>
-                <td class="py-3">Do not assume the session is in the current profile</td>
-              </tr>
-              <tr>
-                <td class="py-3 pr-4">Fix broken setup</td>
-                <td class="py-3 pr-4">Run the recovery checklist below</td>
-                <td class="py-3">Do not keep changing random config values</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Recovery toolkit -->
-  <div class="mt-24 fade-in-up">
-    <h2 id="troubleshooting" class="text-sm font-bold tracking-[0.2em] uppercase text-[#18E299] mb-8 flex items-center gap-3 scroll-mt-28">
-      <span class="w-12 h-px bg-[var(--brand)]/30"></span>
-      Troubleshooting
-    </h2>
-    <p class="text-[#bacbbe] mb-6">Most Hermes setup failures come from adding too many layers before the first chat works. Start with the base provider and model. Then add gateway, tools, skills, cron, voice, routing, or fallback one at a time.</p>
-    <div class="space-y-3 mb-8">
-      <div class="rounded-xl bg-[#0E0E13] p-4 ghost-border font-mono text-sm flex items-center justify-between">
-        <code class="text-[#e4e1e9]"><span class="text-[#18E299]">hermes</span> doctor</code>
-        <button type="button" class="p-2 rounded-lg bg-[#2a292f] hover:bg-[#39383e] transition-colors text-[#51ffb4] copy-btn" data-copy="hermes doctor" aria-label="Copy command" title="Copy to clipboard">
-          <span class="material-symbols-outlined text-sm">content_copy</span>
-        </button>
-      </div>
-      <div class="rounded-xl bg-[#0E0E13] p-4 ghost-border font-mono text-sm flex items-center justify-between">
-        <code class="text-[#e4e1e9]"><span class="text-[#18E299]">hermes</span> model</code>
-        <button type="button" class="p-2 rounded-lg bg-[#2a292f] hover:bg-[#39383e] transition-colors text-[#51ffb4] copy-btn" data-copy="hermes model" aria-label="Copy command" title="Copy to clipboard">
-          <span class="material-symbols-outlined text-sm">content_copy</span>
-        </button>
-      </div>
-      <div class="rounded-xl bg-[#0E0E13] p-4 ghost-border font-mono text-sm flex items-center justify-between">
-        <code class="text-[#e4e1e9]"><span class="text-[#18E299]">hermes</span> setup</code>
-        <button type="button" class="p-2 rounded-lg bg-[#2a292f] hover:bg-[#39383e] transition-colors text-[#51ffb4] copy-btn" data-copy="hermes setup" aria-label="Copy command" title="Copy to clipboard">
-          <span class="material-symbols-outlined text-sm">content_copy</span>
-        </button>
-      </div>
-      <div class="rounded-xl bg-[#0E0E13] p-4 ghost-border font-mono text-sm flex items-center justify-between">
-        <code class="text-[#e4e1e9]"><span class="text-[#18E299]">hermes</span> sessions list</code>
-        <button type="button" class="p-2 rounded-lg bg-[#2a292f] hover:bg-[#39383e] transition-colors text-[#51ffb4] copy-btn" data-copy="hermes sessions list" aria-label="Copy command" title="Copy to clipboard">
-          <span class="material-symbols-outlined text-sm">content_copy</span>
-        </button>
-      </div>
-      <div class="rounded-xl bg-[#0E0E13] p-4 ghost-border font-mono text-sm flex items-center justify-between">
-        <code class="text-[#e4e1e9]"><span class="text-[#18E299]">hermes</span> --continue</code>
-        <button type="button" class="p-2 rounded-lg bg-[#2a292f] hover:bg-[#39383e] transition-colors text-[#51ffb4] copy-btn" data-copy="hermes --continue" aria-label="Copy command" title="Copy to clipboard">
-          <span class="material-symbols-outlined text-sm">content_copy</span>
-        </button>
-      </div>
-      <div class="rounded-xl bg-[#0E0E13] p-4 ghost-border font-mono text-sm flex items-center justify-between">
-        <code class="text-[#e4e1e9]"><span class="text-[#18E299]">hermes</span> gateway status</code>
-        <button type="button" class="p-2 rounded-lg bg-[#2a292f] hover:bg-[#39383e] transition-colors text-[#51ffb4] copy-btn" data-copy="hermes gateway status" aria-label="Copy command" title="Copy to clipboard">
-          <span class="material-symbols-outlined text-sm">content_copy</span>
-        </button>
-      </div>
-    </div>
-    <div class="p-4 rounded-xl border border-[#FFB962]/20 bg-[#FFB962]/5 text-[#FFB962] text-sm">
-      <span class="font-bold">Rule:</span> If the plain chat is broken, do not debug gateway, cron, skills, voice, or fallback yet.
-    </div>
-    <div class="mt-6 p-6 rounded-2xl bg-[#1b1b20] border border-[#18E299]/15" data-success-panel>
-      <p class="text-xs font-bold uppercase tracking-[0.2em] text-[#51ffb4] mb-2">Non-payment success signal</p>
+  <section id="choose-your-next-path" class="scroll-mt-28 space-y-4" aria-labelledby="practice-heading">
+    <h2 id="practice-heading" class="text-2xl font-bold text-white">Continue practicing</h2>
+    <p class="text-[#bacbbe]">Follow the <a href="/7-days/" class="text-[#51ffb4] underline" data-track-event="start_7days_click">seven-day practice path</a> or find more answers in the <a href="/faq/" class="text-[#51ffb4] underline" data-track-event="doc_nav_click">Hermes Agent FAQ</a>.</p>
+    <div class="rounded-2xl bg-[#1b1b20] border border-[#18E299]/15 p-4 sm:p-6" data-success-panel>
       <h3 class="text-xl font-bold text-white mb-2">Did Hermes answer your first prompt?</h3>
-      <p class="text-sm text-[#bacbbe] mb-4">Use this when the install command, provider choice, and first plain CLI chat all worked. It records setup success for GA4/Plausible/Clarity without adding checkout or ad spend.</p>
-      <button type="button" class="cta-primary w-full sm:w-auto px-8 py-4 text-center uppercase tracking-wider text-sm" data-setup-success data-success-label="Quickstart first prompt answered">
-        Yes, first prompt worked
-      </button>
+      <p class="text-sm text-[#bacbbe] mb-4">Use this when your configured provider returns a useful reply in the terminal. It records first-chat success without checkout or payment.</p>
+      <button type="button" class="cta-primary w-full sm:w-auto px-8 py-4 text-center uppercase tracking-wider text-sm" data-setup-success data-success-label="Quickstart first prompt answered">Yes, first prompt worked</button>
     </div>
-  </div>
-
-
-  <!-- FAQ -->
-  <div class="mt-24 fade-in-up">
-    <h2 id="quickstart-faq" class="text-sm font-bold tracking-[0.2em] uppercase text-[#18E299] mb-8 flex items-center gap-3 scroll-mt-28">
-      <span class="w-12 h-px bg-[var(--brand)]/30"></span>
-      Quickstart FAQ
-    </h2>
-    <div class="space-y-4">
-      <details class="group p-6 rounded-2xl bg-[#1b1b20] ghost-border cursor-pointer">
-        <summary class="flex items-center justify-between gap-4 list-none">
-          <span class="font-semibold text-white">Should I run hermes setup or hermes model first?</span>
-          <span class="material-symbols-outlined text-[#51ffb4] group-open:rotate-180 transition-transform">expand_more</span>
-        </summary>
-        <div class="mt-4 text-[#bacbbe] text-sm leading-relaxed">Use <code class="text-[#18E299]">hermes setup</code> for the guided setup. If you already know your provider and model, use <code class="text-[#18E299]">hermes model</code>, save the choice, then verify one normal chat.</div>
-      </details>
-      <details class="group p-6 rounded-2xl bg-[#1b1b20] ghost-border cursor-pointer">
-        <summary class="flex items-center justify-between gap-4 list-none">
-          <span class="font-semibold text-white">When should I configure gateway or messaging?</span>
-          <span class="material-symbols-outlined text-[#51ffb4] group-open:rotate-180 transition-transform">expand_more</span>
-        </summary>
-        <div class="mt-4 text-[#bacbbe] text-sm leading-relaxed">Configure Telegram, Discord, Slack, or other gateways only after the plain CLI chat works. If the base provider is broken, gateway setup makes the failure harder to isolate.</div>
-      </details>
-      <details class="group p-6 rounded-2xl bg-[#1b1b20] ghost-border cursor-pointer">
-        <summary class="flex items-center justify-between gap-4 list-none">
-          <span class="font-semibold text-white">What is the fastest recovery checklist?</span>
-          <span class="material-symbols-outlined text-[#51ffb4] group-open:rotate-180 transition-transform">expand_more</span>
-        </summary>
-        <div class="mt-4 text-[#bacbbe] text-sm leading-relaxed">Run <code class="text-[#18E299]">hermes doctor</code>, confirm the selected provider with <code class="text-[#18E299]">hermes model</code>, then start <code class="text-[#18E299]">hermes</code> and test a short prompt before changing tools, skills, cron, or fallback.</div>
-      </details>
+    <div id="quickstart-comparison" class="text-sm text-[#bacbbe] scroll-mt-28">
+      <p>Note the shell, profile, and provider/model that worked. Add one feature at a time, and repeat the plain chat after each major change. For a self-hosted model, verify the endpoint URL, model name, and context length before adding fallback routing.</p>
     </div>
-  </div>
+  </section>
 
-  <!-- Beginner comparison -->
-  <div class="mt-24 fade-in-up">
-    <h2 id="quickstart-comparison" class="text-sm font-bold tracking-[0.2em] uppercase text-[#18E299] mb-8 flex items-center gap-3 scroll-mt-28">
-      <span class="w-12 h-px bg-[var(--brand)]/30"></span>
-      Quickstart comparison
-    </h2>
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-      <div class="p-5 rounded-2xl bg-[#1b1b20] ghost-border">
-        <h3 class="text-white font-bold mb-2">First-time user</h3>
-        <p class="text-sm text-[#bacbbe] leading-relaxed">Use <code class="text-[#18E299]">hermes setup --portal</code>, run <code class="text-[#18E299]">hermes</code>, and stop after one successful chat.</p>
-      </div>
-      <div class="p-5 rounded-2xl bg-[#1b1b20] ghost-border">
-        <h3 class="text-white font-bold mb-2">Bring-your-own-key user</h3>
-        <p class="text-sm text-[#bacbbe] leading-relaxed">Use <code class="text-[#18E299]">hermes model</code>, save the provider/model, then test a short prompt before changing tools.</p>
-      </div>
-      <div class="p-5 rounded-2xl bg-[#1b1b20] ghost-border">
-        <h3 class="text-white font-bold mb-2">Bot workflow user</h3>
-        <p class="text-sm text-[#bacbbe] leading-relaxed">Only run <code class="text-[#18E299]">hermes gateway setup</code> after the local CLI chat works. This avoids token debugging noise.</p>
-      </div>
-    </div>
-  </div>
+  <section id="quickstart-faq" class="scroll-mt-28 space-y-3" aria-labelledby="quickstart-faq-heading">
+    <h2 id="quickstart-faq-heading" class="text-2xl font-bold text-white">Quickstart FAQ</h2>
+    <details class="rounded-xl bg-[#1b1b20] p-4 ghost-border">
+      <summary class="cursor-pointer font-semibold text-white">Should I run hermes setup or hermes model first?</summary>
+      <p class="mt-2 text-sm text-[#bacbbe]">If your profile already has a working provider and model, launch Hermes directly. Otherwise, use the <a href="/setup/#choose-a-provider" class="text-[#51ffb4] underline">Setup provider section</a> to choose between guided setup and model selection.</p>
+    </details>
+    <details class="rounded-xl bg-[#1b1b20] p-4 ghost-border">
+      <summary class="cursor-pointer font-semibold text-white">When should I configure gateway or messaging?</summary>
+      <p class="mt-2 text-sm text-[#bacbbe]">Wait until plain CLI chat works. Then run <code class="text-[#51ffb4]">hermes gateway setup</code> for messaging. If that layer fails while chat still works, check it separately with <code class="text-[#51ffb4]">hermes gateway status</code>.</p>
+    </details>
+    <details class="rounded-xl bg-[#1b1b20] p-4 ghost-border">
+      <summary class="cursor-pointer font-semibold text-white">What if Hermes does not respond?</summary>
+      <p class="mt-2 text-sm text-[#bacbbe]">Make sure you sent the message in the Hermes chat, not the shell. If there is still no reply, run <code class="text-[#51ffb4]">hermes doctor</code> in a second terminal and follow the <a href="#troubleshooting" class="text-[#51ffb4] underline">troubleshooting steps</a> for your symptom.</p>
+    </details>
+  </section>
 
-  <!-- Verification notes -->
-  <div class="mt-24 fade-in-up p-6 rounded-2xl bg-[#101018] border border-[#18E299]/15">
-    <h2 id="quickstart-verification" class="text-sm font-bold tracking-[0.2em] uppercase text-[#18E299] mb-5 flex items-center gap-3 scroll-mt-28">
-      <span class="w-12 h-px bg-[var(--brand)]/30"></span>
-      Verification before advanced setup
-    </h2>
-    <div class="space-y-4 text-sm leading-7 text-[#bacbbe]">
-      <p>A quickstart is successful only when Hermes can answer in a plain terminal session. Treat install completion, model selection, and gateway setup as separate checkpoints. If you change all three at once, failures become hard to attribute and you may waste time debugging the wrong layer.</p>
-      <p>After the first useful answer, write down the provider/model that worked, the shell you used, and whether the answer came from the expected profile. Then add one feature at a time: a tool-enabled task, a memory update, a skill, or a gateway message. Re-run the plain chat test after each major change so you always have a known-good baseline.</p>
-      <p>If you are comparing Hermes with other coding agents, this baseline matters even more. Measure Hermes after it can complete a normal chat, read the right files, and report real command output. That is the point where workflow automation becomes meaningful instead of being hidden by first-run configuration errors.</p>
-    </div>
-  </div>
-
-  <!-- Source -->
-  <div class="mt-16 p-6 rounded-2xl bg-[#1b1b20] ghost-border text-center">
+  <footer class="rounded-2xl bg-[#1b1b20] ghost-border p-4 text-center">
     <p class="text-sm text-[#859589]">
       Source: <a href="https://hermes-agent.nousresearch.com/docs/getting-started/quickstart" class="text-[#51FFB4] underline" target="_blank" rel="noopener noreferrer">Hermes Agent Quickstart</a> ·
       <a href="https://hermes-agent.nousresearch.com/docs" class="text-[#51FFB4] underline" target="_blank" rel="noopener noreferrer">Official Docs</a>
     </p>
-  </div>
-</div>
+  </footer>
+</article>

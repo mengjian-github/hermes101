@@ -5,8 +5,8 @@ import Footer from '../components/Footer.astro';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 
-const title = "Hermes Agent Quickstart: Setup Guide and First Chat — hermes101";
-const description = "Install Hermes Agent, choose a provider, verify your first chat, fix setup errors, and know when to add gateway, tools, skills, or cron.";
+const title = "Hermes Agent Quickstart: Start in the Terminal — hermes101";
+const description = "Learn how to start Hermes Agent in your terminal, recognize the chat prompt, and check that Hermes remembers context in a two-turn example.";
 const schema = {
   "@context": "https://schema.org",
   "@graph": [
@@ -36,17 +36,17 @@ const schema = {
         {
           "@type": "Question",
           "name": "Should I run hermes setup or hermes model first?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Run hermes setup for the guided setup. If you already know your provider and model, run hermes model and then verify one normal chat." }
+          "acceptedAnswer": { "@type": "Answer", "text": "If your profile already has a working provider and model, launch Hermes directly. Otherwise, use the Setup provider section to choose between guided setup and model selection." }
         },
         {
           "@type": "Question",
           "name": "When should I configure gateway or messaging?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Only after a plain CLI chat works. If the provider or model is broken, gateway setup adds noise and makes debugging slower." }
+          "acceptedAnswer": { "@type": "Answer", "text": "Wait until plain CLI chat works. Then run hermes gateway setup for messaging. If that layer fails while chat still works, check it separately with hermes gateway status." }
         },
         {
           "@type": "Question",
-          "name": "What is the quickest recovery path when Hermes does not respond?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Run hermes doctor, check the selected model with hermes model, then start hermes and test a short prompt before adding tools or automation." }
+          "name": "What if Hermes does not respond?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Make sure you sent the message in the Hermes chat, not the shell. If there is still no reply, run hermes doctor in a second terminal and follow the troubleshooting steps for your symptom." }
         }
       ]
     }
