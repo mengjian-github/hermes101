@@ -6,7 +6,7 @@ import { readFileSync } from 'node:fs';
 import path from 'node:path';
 
 const title = "Hermes Agent 安装教程 — hermes101";
-const description = "Hermes Agent 中文安装指南，覆盖 Linux、macOS、Windows WSL2、Termux 的官方安装命令、Shell 重载、Provider 配置、首次对话验证，以及 PATH、权限、Node、API Key、网络代理等常见安装失败和环境变量问题修复。";
+const description = "Hermes Agent 中文安装与配置指南，覆盖 Linux、macOS、原生 Windows、WSL2 和 Termux。安装后重开对应终端，用 Bash、Zsh 或 PowerShell 自检，再按结果返回安装、配置模型或前往 Quickstart。";
 const schema = {
   "@context": "https://schema.org",
   "@graph": [
@@ -25,3 +25,15 @@ const pageContent = readFileSync(path.resolve(process.cwd(), 'src/content', 'set
   </main>
   <Footer lang="zh-CN" />
 </Layout>
+
+<script>
+  function selectLinkedInstaller() {
+    const tab = document.getElementById(window.location.hash.slice(1));
+    if (tab?.matches('main .setup-tabs button[data-tab]') && !tab.classList.contains('border-b-2')) {
+      tab.click();
+    }
+  }
+
+  selectLinkedInstaller();
+  window.addEventListener('hashchange', selectLinkedInstaller);
+</script>

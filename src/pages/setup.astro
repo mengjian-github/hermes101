@@ -6,7 +6,7 @@ import { readFileSync } from 'node:fs';
 import path from 'node:path';
 
 const title = "Hermes Agent Setup Guide — hermes101";
-const description = "Install Hermes Agent, reload your shell, choose a provider with hermes model or hermes setup --portal, and verify that Hermes can complete a normal chat.";
+const description = "Install Hermes Agent, reopen the matching terminal, check whether Bash, Zsh, or PowerShell can find Hermes, then configure a provider or continue to Quickstart.";
 const schema = {
   "@context": "https://schema.org",
   "@graph": [
@@ -20,9 +20,9 @@ const schema = {
       "tool": [{ "@type": "HowToTool", "name": "Terminal" }],
       "step": [
         { "@type": "HowToStep", "position": 1, "name": "Install Hermes Agent", "url": "https://hermes101.dev/setup/#install-hermes-agent", "image": "https://hermes101.dev/images/setup.webp", "text": "Run curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash or iex (irm https://hermes-agent.nousresearch.com/install.ps1) on native Windows." },
-        { "@type": "HowToStep", "position": 2, "name": "Reload shell", "url": "https://hermes101.dev/setup/#reload-shell", "text": "Run source ~/.bashrc or source ~/.zshrc, then confirm the hermes command is available." },
-        { "@type": "HowToStep", "position": 3, "name": "Choose provider", "url": "https://hermes101.dev/setup/#choose-provider", "text": "Run hermes setup --portal for the guided Nous Portal path, or hermes model for manual provider selection." },
-        { "@type": "HowToStep", "position": 4, "name": "Verify first chat", "url": "https://hermes101.dev/setup/#verify-first-chat", "text": "Run hermes and ask a normal question before enabling gateway, cron, skills, or routing." }
+        { "@type": "HowToStep", "position": 2, "name": "Reopen the matching terminal and check Hermes", "url": "https://hermes101.dev/setup/#terminal-self-check", "text": "Reopen the terminal for the environment where you installed Hermes. Run command -v hermes in Bash or Zsh, or Get-Command hermes in native Windows PowerShell. If the command is missing, return to the matching installation step." },
+        { "@type": "HowToStep", "position": 3, "name": "Configure a provider if needed", "url": "https://hermes101.dev/setup/#choose-a-provider", "text": "If the command is found but the current Hermes profile is not configured, follow the provider configuration section." },
+        { "@type": "HowToStep", "position": 4, "name": "Continue to Quickstart", "url": "https://hermes101.dev/setup/#verify-your-first-chat", "text": "If the provider and model are configured, go to Quickstart to verify your first chat." }
       ]
     },
     {
@@ -30,7 +30,7 @@ const schema = {
       "mainEntity": [
         { "@type": "Question", "name": "Which setup command should beginners use?", "acceptedAnswer": { "@type": "Answer", "text": "Use hermes setup for the general guided setup. Use hermes setup --portal when you want the fastest Nous Portal path." } },
         { "@type": "Question", "name": "What should I verify before adding Telegram or Discord?", "acceptedAnswer": { "@type": "Answer", "text": "Verify that the hermes command starts and returns a useful answer in a plain CLI chat." } },
-        { "@type": "Question", "name": "What is the fastest Hermes Agent tutorial path?", "acceptedAnswer": { "@type": "Answer", "text": "Install Hermes Agent, run hermes model or hermes setup --portal, then run hermes and confirm a normal chat returns a useful answer. Only after that works should you add Telegram, Discord, Slack, tools, memory, skills, cron, or MCP." } }
+        { "@type": "Question", "name": "What is the fastest Hermes Agent tutorial path?", "acceptedAnswer": { "@type": "Answer", "text": "Install Hermes Agent, reopen the matching terminal, and check that it can find Hermes. Configure a provider and model if needed, then follow Quickstart to verify a plain chat before adding messaging or advanced tools." } }
       ]
     },
     {
@@ -53,3 +53,15 @@ const pageContent = readFileSync(path.resolve(process.cwd(), 'src/content', 'set
   </main>
   <Footer lang="en" />
 </Layout>
+
+<script>
+  function selectLinkedInstaller() {
+    const tab = document.getElementById(window.location.hash.slice(1));
+    if (tab?.matches('main .setup-tabs button[data-tab]') && !tab.classList.contains('border-b-2')) {
+      tab.click();
+    }
+  }
+
+  selectLinkedInstaller();
+  window.addEventListener('hashchange', selectLinkedInstaller);
+</script>
