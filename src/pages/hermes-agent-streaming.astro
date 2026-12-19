@@ -1,0 +1,94 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+
+const headline = 'Hermes Agent streaming: verify incremental replies';
+const title = `${headline} — hermes101`;
+const description = 'Use a plain Hermes Agent chat to tell incremental answer text from a buffered reply or no reply, then isolate the client, proxy, or provider.';
+const canonicalPath = '/hermes-agent-streaming/';
+const cliDocs = 'https://hermes-agent.nousresearch.com/docs/reference/cli-commands/';
+const quickstartDocs = 'https://hermes-agent.nousresearch.com/docs/getting-started/quickstart';
+const releases = 'https://github.com/NousResearch/hermes-agent/releases';
+const linkClass = 'text-[#51FFB4] underline underline-offset-4';
+const prompt = 'Without using tools or taking any actions, write 20 numbered, one-sentence observations about an imaginary garden. Start at 1 and end at 20. Output only the list.';
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline,
+  description,
+  inLanguage: 'en',
+  mainEntityOfPage: new URL(canonicalPath, Astro.site).href,
+  citation: [quickstartDocs, cliDocs, releases],
+};
+---
+
+<Layout lang="en" canonicalPath={canonicalPath} title={title} description={description} schema={schema}>
+  <Nav lang="en" />
+  <main class="min-h-screen px-6 pt-28 pb-24">
+    <article class="mx-auto max-w-[800px] space-y-10 text-[var(--text-secondary)]">
+      <header>
+        <p class="badge mb-4">English · Independent diagnostic guide</p>
+        <h1 class="mb-4 text-4xl font-extrabold tracking-tight text-white md:text-5xl">{headline}</h1>
+        <p class="text-lg">A reply is visibly streaming when some of the <strong>answer text</strong> appears before the turn ends and more text follows. A spinner, typing indicator, reasoning panel, or tool status update does not count. A complete answer appearing all at once confirms delivery, but it does not tell you where the output was held.</p>
+      </header>
+
+      <section>
+        <h2 class="mb-3 text-2xl font-bold text-white">Run a text-only terminal sample</h2>
+        <p class="mb-4"><strong>Prerequisites:</strong> Use an installed Hermes Agent in a disposable local account or VM with a working local model or a dedicated non-production provider. Do not mount your usual home directory, copy your regular configuration or credentials, or connect a messaging gateway. Keep tools unavailable in the test environment; asking the model not to use tools is not an isolation boundary. A hosted test provider may charge for the request.</p>
+        <ol class="list-decimal space-y-3 pl-5">
+          <li>In a real terminal, record the output of <code>hermes version</code> and note the provider, model, and interface. Start an interactive session with <code>hermes</code>. Do not pipe the command or run it through a wrapper that captures output.</li>
+          <li>Send <code>Reply with only: ready</code>. If no answer arrives, use the <a href="/quickstart/" class={linkClass} data-track-event="start_quickstart_click">English Quickstart</a> to recover plain chat first. This short reply checks connectivity, not streaming.</li>
+          <li>In a fresh interactive session with the same provider and model, paste the following as a chat message, not as a shell command:</li>
+        </ol>
+        <div class="code-block my-4"><pre><code>{prompt}</code></pre></div>
+        <p>Note when you send the prompt, when the first garden sentence becomes visible, whether more answer text appears before completion, and when the turn completes or fails. Repeat once if the answer arrives too quickly to tell. The 20 lines give you more to watch for; they do not guarantee a particular chunk size or delay.</p>
+        <p class="mt-4 text-sm">The cases below are expected observations, not a test transcript. This sample has not been run for a confirmed Hermes release. It checks what the interactive terminal displays, not how a web client, bot, or API delivers replies.</p>
+      </section>
+
+      <section>
+        <h2 class="mb-4 text-2xl font-bold text-white">Read the result</h2>
+        <div class="grid gap-4">
+          <div class="card">
+            <h3 class="mb-1 font-bold text-white">Incremental reply</h3>
+            <p>The first few garden sentences appear while the turn is active, then more arrive. That confirms incremental display on this path. If a second client shows the whole list at once, compare its delivery path before changing providers.</p>
+          </div>
+          <div class="card">
+            <h3 class="mb-1 font-bold text-white">Complete reply, delivered all at once</h3>
+            <p>No answer text is visible until the whole list appears. This could be normal for that interface or request mode, a fast response, or buffering. Repeat the longer sample directly in the terminal, then compare the affected client. Do not infer a proxy fault from timing alone.</p>
+          </div>
+          <div class="card">
+            <h3 class="mb-1 font-bold text-white">No reply</h3>
+            <p>No answer text arrives before an error, disconnect, or the time limit you set for the test. Record the actual outcome rather than calling a still-pending request a confirmed failure. If partial answer text arrived before an error, record it as an interrupted reply instead.</p>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="mb-3 text-2xl font-bold text-white">Find where the text stops arriving</h2>
+        <p class="mb-4">Keep the prompt, model, and test configuration the same where possible. Change one hop at a time. The terminal is a baseline for plain chat, not proof that another interface supports the same streaming behavior.</p>
+        <ol class="list-decimal space-y-4 pl-5">
+          <li><strong class="text-white">Client rendering:</strong> If the affected interface documents a streaming mode for your release, confirm that the client actually uses it. For an HTTP client you control, compare when answer-bearing chunks reach its response reader with when answer text becomes visible. If chunks arrive early but the UI updates only at the end, render from each decoded text update instead of waiting for the full response. Headers, heartbeats, and progress events do not count as answer text.</li>
+          <li><strong class="text-white">Intermediary buffering:</strong> In a private test environment, use the same streaming request and client against the test service directly and through the proxy. If answer chunks arrive incrementally only on the direct path, inspect response buffering or compression at each intermediary. Apply the intermediary’s documented remedy for that route, then repeat the comparison. Do not expose a private backend or bypass production access controls to run this test.</li>
+          <li><strong class="text-white">Provider or connection:</strong> If even the short terminal control fails, start with the first error in the test client or server logs. Check test credentials and model access for authorization errors, quota or rate limits for a 429, and endpoint reachability or connection timeouts for transport errors. If plain chat works but the direct streaming request fails, check whether that provider and endpoint support the requested streaming mode before changing the UI. Share only redacted errors and timings, never credentials or full request headers.</li>
+        </ol>
+      </section>
+
+      <section>
+        <h2 class="mb-3 text-2xl font-bold text-white">Match the source to your interface and version</h2>
+        <ul class="list-disc space-y-2 pl-5">
+          <li><a href={quickstartDocs} class={linkClass} data-track-event="official_docs_click">Nous Research Quickstart</a> — starting a normal Hermes chat.</li>
+          <li><a href={cliDocs} class={linkClass} data-track-event="official_docs_click">Nous Research CLI command reference</a> — interactive launch and version commands.</li>
+          <li><a href={releases} class={linkClass} data-track-event="official_docs_click">Official Hermes Agent releases</a> — find your installed tag and compare the release notes and tagged source for the exact interface you are testing.</li>
+        </ul>
+        <p class="mt-4">This guide does not assume a minimum streaming version, a default streaming mode, or a setting shared across the CLI, web, messaging gateways, and API. Check the docs or tagged source for your interface before changing a setting.</p>
+      </section>
+
+      <div class="flex flex-col gap-3 border-t border-white/10 pt-6 sm:flex-row">
+        <a href="/" class="cta-ghost" data-track-event="doc_nav_click">Hermes Agent home</a>
+        <a href="/quickstart/" class="cta-ghost" data-track-event="start_quickstart_click">English Quickstart</a>
+      </div>
+    </article>
+  </main>
+  <Footer lang="en" />
+</Layout>
