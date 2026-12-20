@@ -1,0 +1,166 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import CodeBlock from '../components/CodeBlock.astro';
+import Accordion from '../components/Accordion.astro';
+import CheckItem from '../components/CheckItem.astro';
+
+const title = "Hermes Agent Streaming: Enable and Verify Incremental Replies — hermes101";
+const description = "Enable Hermes Agent streaming output, verify replies display incrementally in terminal and chat, and fix buffered output with practical troubleshooting steps.";
+const schema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "HowTo",
+      "name": "Enable and Verify Hermes Agent Streaming",
+      "description": description,
+      "dateModified": "2026-12-20",
+      "totalTime": "PT5M",
+      "tool": [{ "@type": "HowToTool", "name": "Terminal" }],
+      "step": [
+        { "@type": "HowToStep", "position": 1, "name": "Enable streaming", "text": "Run hermes config set streaming true or add streaming = true in the Hermes config file, then restart the agent." },
+        { "@type": "HowToStep", "position": 2, "name": "Verify incremental replies", "text": "Start hermes, send a long prompt, and confirm tokens appear progressively instead of one final block." },
+        { "@type": "HowToStep", "position": 3, "name": "Fix buffered output", "text": "Disable piping or non-TTY modes, check provider streaming support, and confirm the config value with hermes config get streaming." }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Hermes Agent Tutorial", "item": "https://hermes101.dev/" },
+        { "@type": "ListItem", "position": 2, "name": "Agent Streaming Guide", "item": "https://hermes101.dev/agent-streaming/" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Why does Hermes Agent print the whole reply at once instead of streaming?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Output is usually buffered because the agent runs non-interactively (piped output, gateway mode, or a provider/model without streaming support). Verify streaming is enabled with hermes config get streaming and run Hermes in a normal terminal to test." }
+        },
+        {
+          "@type": "Question",
+          "name": "Does streaming work through messaging gateways?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Most messaging gateways send one finished message per reply, so streaming is mainly visible in the terminal or chat UI. Verify streaming in a plain CLI chat first." }
+        }
+      ]
+    }
+  ]
+};
+---
+
+<Layout lang="en" canonicalPath="/agent-streaming/" title={title} description={description} schema={schema}>
+  <Nav lang="en" />
+  <main class="pt-28 pb-24 min-h-screen">
+    <div class="max-w-3xl mx-auto px-6">
+      <nav class="text-[13px] mb-10" style="color: var(--text-muted);" aria-label="Breadcrumb">
+        <a href="/" class="hover:text-[#51FFB4] transition-colors">Hermes Agent Tutorial</a>
+        <span class="mx-2">/</span>
+        <span style="color: var(--text-secondary);">Agent Streaming</span>
+      </nav>
+
+      <header class="mb-14">
+        <h1 class="text-4xl md:text-[42px] font-black leading-tight tracking-[-0.02em] text-white mb-6">
+          Hermes Agent Streaming: Enable and Verify Incremental Replies
+        </h1>
+        <p class="text-[17px] leading-relaxed mb-4" style="color: var(--text-secondary);">
+          Streaming makes Hermes Agent print its reply token by token as it generates, instead of waiting for the whole answer before showing anything. This guide walks you through enabling streaming, verifying that replies really arrive incrementally, and fixing the most common cause: buffered output.
+        </p>
+        <p class="text-sm" style="color: var(--text-muted);">Last updated: 2026-12-20 · 5 minute setup · Official CLI reference style</p>
+      </header>
+
+      <section class="mb-16">
+        <h2 class="text-2xl font-bold text-white mb-6">What streaming does</h2>
+        <p class="text-[15px] leading-relaxed mb-5" style="color: var(--text-secondary);">
+          With streaming enabled, the model's answer appears progressively in your terminal or chat window — you see sentences form in real time and can stop early if the answer is heading the wrong way. With streaming disabled, Hermes waits for the full completion and prints it as one block, which feels slow on long answers.
+        </p>
+        <p class="text-[15px] leading-relaxed" style="color: var(--text-secondary);">
+          Streaming only changes how output is displayed. It does not change the model, the tools, or the final content of the reply.
+        </p>
+      </section>
+
+      <section class="mb-16">
+        <h2 class="text-2xl font-bold text-white mb-6">Quick steps to enable streaming</h2>
+        <ol class="list-decimal pl-6 space-y-4 mb-8 text-[15px] leading-relaxed" style="color: var(--text-secondary);">
+          <li>Check the current setting with <code class="px-1.5 py-0.5 rounded text-[13px]" style="background: var(--code-bg); color: var(--brand-bright); font-family: var(--font-mono);">hermes config get streaming</code>.</li>
+          <li>Turn streaming on with the CLI config command.</li>
+          <li>Restart Hermes so the new setting takes effect.</li>
+        </ol>
+        <div class="mb-8">
+          <CodeBlock code={`$ hermes config get streaming
+false
+$ hermes config set streaming true
+✓ streaming = true
+$ hermes`} />
+        </div>
+        <p class="text-[15px] leading-relaxed mb-5" style="color: var(--text-secondary);">
+          If you prefer editing the config file directly, set <code class="px-1.5 py-0.5 rounded text-[13px]" style="background: var(--code-bg); color: var(--brand-bright); font-family: var(--font-mono);">streaming = true</code> in your Hermes config, then restart the agent. Some providers or models do not support streaming — if the flag refuses to stick, switch provider or model first with <code class="px-1.5 py-0.5 rounded text-[13px]" style="background: var(--code-bg); color: var(--brand-bright); font-family: var(--font-mono);">hermes model</code>.
+        </p>
+        <div class="warning-box text-[14px] leading-relaxed" style="color: var(--text-secondary);">
+          Run Hermes in a normal interactive terminal when testing. Piped or redirected output (for example <code style="font-family: var(--font-mono);">hermes &lt; prompt.txt &gt; out.txt</code>) is buffered by the shell, not by Hermes.
+        </div>
+      </section>
+
+      <section class="mb-16">
+        <h2 class="text-2xl font-bold text-white mb-6">How to verify incremental replies</h2>
+        <p class="text-[15px] leading-relaxed mb-8" style="color: var(--text-secondary);">
+          Start a plain CLI chat and send a prompt that produces a long answer. A working streaming setup shows the reply growing line by line instead of appearing after a pause.
+        </p>
+        <div class="mb-8">
+          <CodeBlock code={`$ hermes
+> Explain step by step how HTTP streaming works
+Streaming reply: text appears progressively as it generates...`} />
+        </div>
+        <div class="space-y-3 mb-8">
+          <CheckItem id="agent-streaming-tty" text="In a normal terminal, reply text appears progressively, not as one final block" />
+          <CheckItem id="agent-streaming-config" text="hermes config get streaming returns true after restart" />
+          <CheckItem id="agent-streaming-chat" text="In a chat UI, partial replies render as they arrive instead of a single message" />
+        </div>
+        <p class="text-[15px] leading-relaxed" style="color: var(--text-secondary);">
+          If each reply still arrives as one block, continue to troubleshooting below.
+        </p>
+      </section>
+
+      <section class="mb-16">
+        <h2 class="text-2xl font-bold text-white mb-6">Troubleshooting buffered output</h2>
+        <div class="space-y-3">
+          <Accordion title="Output appears all at once even with streaming = true">
+            <p>You are probably in a non-TTY context: output piped to a file, wrapped in a script, or running through a gateway. Test in a plain interactive terminal first — <code>hermes config get streaming</code> should return <code>true</code> and the reply should build up live.</p>
+          </Accordion>
+          <Accordion title="Streaming works in terminal but not in chat">
+            <p>Some chat UIs and messaging gateways collect the full reply before sending one message. That is a display limitation of the surface, not a Hermes streaming failure. Verify streaming at the terminal layer, then check the chat surface's own streaming support.</p>
+          </Accordion>
+          <Accordion title="Streaming flag will not enable">
+            <p>The selected provider or model may not support streaming. Run <code>hermes model</code> to switch to a streaming-capable model, restart, and try again. Also confirm you edited the correct config file for the profile you run.</p>
+          </Accordion>
+          <Accordion title="Reply freezes mid-stream">
+            <p>Mid-stream freezes are usually network or provider issues rather than a streaming setting problem. Press <code>Ctrl+C</code>, run <code>hermes doctor</code>, and retry with a shorter prompt before changing configuration.</p>
+          </Accordion>
+        </div>
+      </section>
+
+      <section class="mb-10">
+        <h2 class="text-2xl font-bold text-white mb-6">Next steps</h2>
+        <p class="text-[15px] leading-relaxed mb-6" style="color: var(--text-secondary);">
+          Streaming is one small polish on top of a working setup. If anything above failed, start from the hub guide and the sibling paths:
+        </p>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <a href="/setup/" class="card block no-underline group">
+            <span class="text-[15px] font-semibold text-white group-hover:text-[#51FFB4] transition-colors">Setup Guide</span>
+            <p class="text-[13px] mt-2" style="color: var(--text-muted);">Install Hermes Agent and verify your first chat — the hub for every other guide.</p>
+          </a>
+          <a href="/quickstart/" class="card block no-underline group">
+            <span class="text-[15px] font-semibold text-white group-hover:text-[#51FFB4] transition-colors">Quickstart</span>
+            <p class="text-[13px] mt-2" style="color: var(--text-muted);">Fastest path from install to a working provider and first chat.</p>
+          </a>
+          <a href="/7-days/" class="card block no-underline group">
+            <span class="text-[15px] font-semibold text-white group-hover:text-[#51FFB4] transition-colors">7-Day Guide</span>
+            <p class="text-[13px] mt-2" style="color: var(--text-muted);">A day-by-day learning path from first chat to gateway and automation.</p>
+          </a>
+        </div>
+      </section>
+    </div>
+  </main>
+  <Footer lang="en" />
+</Layout>
