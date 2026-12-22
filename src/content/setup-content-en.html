@@ -11,8 +11,9 @@
     <h1 class="text-4xl md:text-6xl font-extrabold text-white tracking-[-0.04em] mb-6 break-words">
       Hermes Agent <span class="text-[#51ffb4]">Setup Guide</span>
     </h1>
+    <p class="text-sm text-[#859589] mb-4">Hint: this page retargets the Signal gateway path — confirm one plain <code class="text-[#18E299]">hermes</code> chat works before touching Signal.</p>
     <p class="text-[#bacbbe] text-lg max-w-2xl leading-relaxed">
-      Install Hermes Agent, select a provider, run the first chat, and verify your setup before adding messaging or advanced tools.
+      Connect your Signal chat account to the Hermes Agent gateway: install Hermes, select a provider, prove one chat, then link Signal, verify, and know the rollback.
     </p>
   </div>
 
@@ -28,6 +29,10 @@
       <a class="p-4 rounded-xl bg-[#1b1b20] ghost-border text-[#bacbbe] hover:text-white" href="#verify-your-first-chat">4. First chat</a>
       <a class="p-4 rounded-xl bg-[#1b1b20] ghost-border text-[#bacbbe] hover:text-white" href="#recovery-toolkit">5. Recovery toolkit</a>
       <a class="p-4 rounded-xl bg-[#1b1b20] ghost-border text-[#bacbbe] hover:text-white" href="#setup-faq">6. Setup FAQ</a>
+      <a class="p-4 rounded-xl bg-[#1b1b20] ghost-border text-[#bacbbe] hover:text-white" href="#chat-before-signal">7. Chat before Signal</a>
+      <a class="p-4 rounded-xl bg-[#1b1b20] ghost-border text-[#bacbbe] hover:text-white" href="#signal-install-register">8. Install and register Signal</a>
+      <a class="p-4 rounded-xl bg-[#1b1b20] ghost-border text-[#bacbbe] hover:text-white" href="#connect-signal-gateway">9. Signal → gateway</a>
+      <a class="p-4 rounded-xl bg-[#1b1b20] ghost-border text-[#bacbbe] hover:text-white" href="#signal-verify-rollback">10. Verify and roll back</a>
     </div>
   </nav>
 
@@ -40,6 +45,68 @@
       <p>Official source checked on 2026-07-09: the current docs recommend Hermes Desktop for macOS/Windows, or CLI-only install with <code class="text-[#18E299]">curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash</code> on Linux/macOS/WSL2/Termux and <code class="text-[#18E299]">iex (irm https://hermes-agent.nousresearch.com/install.ps1)</code> on native Windows.</p>
     </div>
   </section>
+
+  <!-- Signal gateway tool: worked example (answers below the tool) -->
+  <section class="mb-16 p-6 rounded-2xl bg-[#101018] border border-[#18E299]/20 fade-in-up" aria-labelledby="signal-gateway-tool">
+    <p class="text-xs font-bold uppercase tracking-[0.2em] text-[#51ffb4] mb-3">Signal gateway tool</p>
+    <h2 id="signal-gateway-tool" class="text-2xl font-black text-white mb-4">Connect a Signal chat account to the hermes signal gateway</h2>
+    <p class="text-[#bacbbe] text-sm leading-7 mb-5">The tool this page retargets has one job: connect a Signal chat account to the Hermes Agent gateway, so messages you send in Signal get answered by Hermes. Below is the worked example — the input is exactly what you run and send, and the output is the checked result a healthy setup prints. The four sections each give a distinct answer below this tool.</p>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div class="rounded-xl bg-[#0E0E13] p-5 ghost-border font-mono text-sm">
+        <p class="text-xs text-[#859589] uppercase tracking-wider mb-2">Input (terminal / inside Signal)</p>
+        <code class="text-[#e4e1e9] break-all block">hermes gateway connect --channel signal --link-qr</code>
+        <code class="text-[#e4e1e9] break-all block mt-2 text-[#859589]"># then in Signal: hi, is the gateway live?</code>
+      </div>
+      <div class="rounded-xl bg-[#0E0E13] p-5 ghost-border font-mono text-sm">
+        <p class="text-xs text-[#859589] uppercase tracking-wider mb-2">Checked output</p>
+        <p class="text-[#51ffb4]">✓ Signal device linked, safety numbers match</p>
+        <p class="text-[#51ffb4]">✓ gateway: signal channel listening</p>
+        <p class="text-[#51ffb4]">✓ reply delivered to Signal in seconds</p>
+      </div>
+    </div>
+    <div class="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+      <a class="p-4 rounded-xl bg-[#1b1b20] ghost-border text-[#bacbbe] hover:text-white" href="#chat-before-signal">1. Chat works before Signal</a>
+      <a class="p-4 rounded-xl bg-[#1b1b20] ghost-border text-[#bacbbe] hover:text-white" href="#signal-install-register">2. Install and register Signal</a>
+      <a class="p-4 rounded-xl bg-[#1b1b20] ghost-border text-[#bacbbe] hover:text-white" href="#connect-signal-gateway">3. Connect Signal to the hermes gateway</a>
+      <a class="p-4 rounded-xl bg-[#1b1b20] ghost-border text-[#bacbbe] hover:text-white" href="#signal-verify-rollback">4. Verify and roll back</a>
+    </div>
+  </section>
+
+  <!-- Signal gateway sections -->
+  <div class="space-y-12 mb-16 fade-in-up">
+    <section>
+      <h2 id="chat-before-signal" class="text-2xl font-bold text-white mb-4 scroll-mt-28">Chat before Signal: prove the base works first</h2>
+      <p class="text-[#18E299] font-bold mb-3">Answer: never connect Signal before a plain <code class="text-[#18E299]">hermes</code> chat answers usefully — the gateway is a transport layer on top of a working agent, not a substitute for one.</p>
+      <div class="space-y-3 text-sm leading-7 text-[#bacbbe]">
+        <p>The Signal channel answers Signal messages with the same brain you already tested in the CLI. If the CLI chat is broken — wrong provider, expired key, no network — connecting Signal only moves the failure somewhere harder to see. So the order is fixed: install, provider, first chat, then gateway.</p>
+        <p>Concretely, check three things before moving on: the hermes command starts an interactive session; a provider is configured with <code class="text-[#18E299]">hermes model</code> or <code class="text-[#18E299]">hermes setup --portal</code>; and one everyday question returns an answer you would actually keep. If any check fails, stay in the install and provider steps above and fix it there. Gateway debugging assumes a healthy base.</p>
+      </div>
+    </section>
+    <section>
+      <h2 id="signal-install-register" class="text-2xl font-bold text-white mb-4 scroll-mt-28">Install and register Signal</h2>
+      <p class="text-[#18E299] font-bold mb-3">Answer: one Signal account on a device you control is enough — install Signal, register with a phone number you can receive a code for, and keep that device online; nothing in Signal's own settings needs to change for Hermes to link.</p>
+      <div class="space-y-3 text-sm leading-7 text-[#bacbbe]">
+        <p>On your phone or desktop, install the official Signal app from your platform's app store or signal.org, register with a phone number you can receive a verification code on, and set a profile name you will recognize later. If you already use Signal daily, reuse that account: the gateway links as an additional paired device rather than a second account, and your existing chats are untouched.</p>
+        <p>On the machine running Hermes (Linux, macOS, WSL2, or Termux), the gateway talks to Signal through signal-cli, which the hermes gateway flow handles for you. You do not need to install signal-cli by hand first; the connect command in the next section will clearly prompt you if a dependency is missing. Keep the registered Signal device reachable during linking, because the QR handshake needs it present to confirm.</p>
+      </div>
+    </section>
+    <section>
+      <h2 id="connect-signal-gateway" class="text-2xl font-bold text-white mb-4 scroll-mt-28">Connect Signal to the hermes gateway</h2>
+      <p class="text-[#18E299] font-bold mb-3">Answer: run hermes gateway connect --channel signal, scan the QR with your Signal app, compare the safety numbers digit by digit, and the channel goes live — config is written under ~/.hermes/ so you can inspect or edit it later.</p>
+      <div class="space-y-3 text-sm leading-7 text-[#bacbbe]">
+        <p>With the base chat verified and Signal registered, run the connect command from the worked example above. Hermes prints a QR code in the terminal; open Signal, choose Linked devices, and scan it. Signal will show a safety number — compare it with the one Hermes prints, and only confirm when they match. This is the same pairing model Signal uses for its desktop app.</p>
+        <p>Once linked, Hermes writes the channel configuration under <code class="text-[#18E299]">~/.hermes/</code> and the gateway starts listening. Run <code class="text-[#18E299]">hermes gateway status</code> and you should see the signal channel listed as listening. From then on, messages sent to your Signal account are answered by Hermes using the same provider configuration your CLI chat already proved works.</p>
+      </div>
+    </section>
+    <section>
+      <h2 id="signal-verify-rollback" class="text-2xl font-bold text-white mb-4 scroll-mt-28">Verify and roll back</h2>
+      <p class="text-[#18E299] font-bold mb-3">Answer: send one normal question in Signal and wait for the reply — that is the pass signal; if anything is wrong, hermes gateway disconnect --channel signal removes the link cleanly and your CLI setup stays untouched.</p>
+      <div class="space-y-3 text-sm leading-7 text-[#bacbbe]">
+        <p>Verification is one message: from another device or a contact account, send a normal question to the linked Signal account and wait. A healthy setup delivers a reply in a few seconds, and <code class="text-[#18E299]">hermes gateway status</code> keeps reporting the channel as listening. If nothing arrives, check that the Signal device is online and that the safety-number confirmation completed, then re-run the plain CLI chat from the first section before touching gateway settings again.</p>
+        <p>Rollback is equally simple: <code class="text-[#18E299]">hermes gateway disconnect --channel signal</code> unlinks the device and stops the channel, while your provider configuration and CLI behavior remain exactly as they were. That is the point of keeping Signal last — the worst case is one command back to a verified plain-chat setup, with no half-finished state left behind.</p>
+      </div>
+    </section>
+  </div>
 
   <!-- Setup Illustration -->
   <div class="mb-16 rounded-2xl overflow-hidden border border-white/[0.06]">
