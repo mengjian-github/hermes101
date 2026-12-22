@@ -5,12 +5,12 @@ import Footer from '../../components/Footer.astro';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 
-const title = "Hermes Agent 安装教程 — hermes101";
-const description = "Hermes Agent 中文安装指南，覆盖 Linux、macOS、Windows WSL2、Termux 的官方安装命令、Shell 重载、Provider 配置、首次对话验证，以及 PATH、权限、Node、API Key、网络代理等常见安装失败和环境变量问题修复。";
+const title = "Hermes Signal gateway 接入教程 — hermes101";
+const description = "把 Signal 聊天账号接到 Hermes Agent 的 gateway：先验证纯 CLI 聊天可用，再完成 Signal 安装与注册、hermes gateway 连接，以及接通后的验证与回滚。";
 const schema = {
   "@context": "https://schema.org",
   "@graph": [
-    {"@type": "HowTo", "name": "Hermes Agent 安装教程 — hermes101", "description": "60 秒完成 Hermes Agent 安装。支持 Linux / macOS / Windows WSL2 / Termux，官方一键脚本。", "dateModified": "2026-07-09"},
+    {"@type": "HowTo", "name": "Hermes Signal gateway 接入教程 — hermes101", "description": "把 Signal 聊天账号接到 Hermes Agent 的 gateway：先验证 CLI 聊天，再安装注册 Signal，连接 gateway 并验证回滚。", "dateModified": "2026-07-09", "tool": [{"@type": "HowToTool", "name": "把 Signal 聊天账号接到 Hermes Agent 的 gateway"}], "step": [{"@type": "HowToStep", "position": 1, "name": "接入之前先能聊天", "url": "https://hermes101.dev/zh/setup/#chat-before-signal"}, {"@type": "HowToStep", "position": 2, "name": "Signal 安装与注册", "url": "https://hermes101.dev/zh/setup/#signal-install-register"}, {"@type": "HowToStep", "position": 3, "name": "把 Signal 接到 hermes gateway", "url": "https://hermes101.dev/zh/setup/#connect-signal-gateway"}, {"@type": "HowToStep", "position": 4, "name": "接通后的验证与回滚", "url": "https://hermes101.dev/zh/setup/#signal-verify-rollback"}]},
     {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Hermes Agent 教程", "item": "https://hermes101.dev/zh/"}, {"@type": "ListItem", "position": 2, "name": "安装教程", "item": "https://hermes101.dev/zh/setup/"}]}
   ]
 };
