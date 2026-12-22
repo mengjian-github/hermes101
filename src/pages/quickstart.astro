@@ -54,6 +54,10 @@ const schema = {
 };
 
 const pageContent = readFileSync(path.resolve(process.cwd(), 'src/content', 'quickstart-content-en.html'), 'utf-8');
+const setupVsQuickstart = `<div class="mb-16 p-6 rounded-2xl bg-[#101018] border border-[#18E299]/15 fade-in-up" aria-labelledby="setup-vs-quickstart">
+  <h2 id="setup-vs-quickstart" class="text-2xl font-black text-white mb-3">Setup vs quickstart: which page to follow</h2>
+  <p class="text-sm leading-7 text-[#bacbbe]">Follow <a href="/setup/" class="text-[#51FFB4] underline" data-track-event="start_install_click">the setup tool page</a> when you want the guided install path: platform commands, shell reload, provider selection, first-chat verification, uninstall steps, and where the official docs live. Follow this quickstart when install already works and you want the shortest verification loop &mdash; one clean chat before adding gateway, tools, skills, or cron. Setup answers "how do I get Hermes running?"; quickstart answers "what do I do after it runs?"</p>
+</div>`;
 ---
 
 <Layout lang="en" canonicalPath="/quickstart/" title={title} description={description} schema={schema}>
