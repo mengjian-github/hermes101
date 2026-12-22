@@ -5,12 +5,12 @@ import Footer from '../../components/Footer.astro';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 
-const title = "Hermes Signal gateway 接入教程 — hermes101";
-const description = "把 Signal 聊天账号接到 Hermes Agent 的 gateway：先验证纯 CLI 聊天可用，再完成 Signal 安装与注册、hermes gateway 连接，以及接通后的验证与回滚。";
+const title = "Hermes Agent 安装与 provider 配置教程 — hermes101";
+const description = "安装 Hermes Agent 并完成 provider 配置与首聊验证：覆盖 Mac、Linux、WSL2、Termux 与 Windows 原生安装命令、装后立即验证、provider 选择速查与常见失败修复。";
 const schema = {
   "@context": "https://schema.org",
   "@graph": [
-    {"@type": "HowTo", "name": "Hermes Signal gateway 接入教程 — hermes101", "description": "把 Signal 聊天账号接到 Hermes Agent 的 gateway：先验证 CLI 聊天，再安装注册 Signal，连接 gateway 并验证回滚。", "dateModified": "2026-07-09", "tool": [{"@type": "HowToTool", "name": "把 Signal 聊天账号接到 Hermes Agent 的 gateway"}], "step": [{"@type": "HowToStep", "position": 1, "name": "接入之前先能聊天", "url": "https://hermes101.dev/zh/setup/#chat-before-signal"}, {"@type": "HowToStep", "position": 2, "name": "Signal 安装与注册", "url": "https://hermes101.dev/zh/setup/#signal-install-register"}, {"@type": "HowToStep", "position": 3, "name": "把 Signal 接到 hermes gateway", "url": "https://hermes101.dev/zh/setup/#connect-signal-gateway"}, {"@type": "HowToStep", "position": 4, "name": "接通后的验证与回滚", "url": "https://hermes101.dev/zh/setup/#signal-verify-rollback"}]},
+    {"@type": "HowTo", "name": "Hermes Agent 安装与 provider 配置教程 — hermes101", "description": "安装 Hermes Agent 并完成 provider 配置与首聊验证：四种平台安装命令、装后立即验证、provider 速查与常见失败修复。", "dateModified": "2026-07-09", "tool": [{"@type": "HowToTool", "name": "安装 Hermes Agent 并完成 provider 配置与首聊验证"}], "step": [{"@type": "HowToStep", "position": 1, "name": "四种平台的安装命令", "url": "https://hermes101.dev/zh/setup/#install-commands"}, {"@type": "HowToStep", "position": 2, "name": "安装后立即验证", "url": "https://hermes101.dev/zh/setup/#post-install-verify"}, {"@type": "HowToStep", "position": 3, "name": "provider 选择速查", "url": "https://hermes101.dev/zh/setup/#provider-cheatsheet"}, {"@type": "HowToStep", "position": 4, "name": "常见失败与修复", "url": "https://hermes101.dev/zh/setup/#failures-fixes"}]},
     {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Hermes Agent 教程", "item": "https://hermes101.dev/zh/"}, {"@type": "ListItem", "position": 2, "name": "安装教程", "item": "https://hermes101.dev/zh/setup/"}]}
   ]
 };

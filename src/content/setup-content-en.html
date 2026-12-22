@@ -11,9 +11,9 @@
     <h1 class="text-4xl md:text-6xl font-extrabold text-white tracking-[-0.04em] mb-6 break-words">
       Hermes Agent <span class="text-[#51ffb4]">Setup Guide</span>
     </h1>
-    <p class="text-sm text-[#859589] mb-4">Hint: this page retargets the Signal gateway path — confirm one plain <code class="text-[#18E299]">hermes</code> chat works before touching Signal.</p>
+    <p class="text-sm text-[#859589] mb-4">Hint: this page is the full hermes agent setup — four platform install commands, immediate post-install verification, provider selection, and failure fixes; quickstart is the 60-second shortcut.</p>
     <p class="text-[#bacbbe] text-lg max-w-2xl leading-relaxed">
-      Connect your Signal chat account to the Hermes Agent gateway: install Hermes, select a provider, prove one chat, then link Signal, verify, and know the rollback.
+      Install Hermes Agent on macOS, Linux, WSL2, Termux or native Windows, finish provider setup, verify your first chat, and know exactly what to fix when a step fails.
     </p>
   </div>
 
@@ -21,18 +21,14 @@
   <!-- Setup TOC -->
   <nav class="mb-16 p-6 rounded-2xl bg-[#101018] border border-[#18E299]/15 fade-in-up" aria-label="Setup table of contents">
     <p class="text-xs font-bold uppercase tracking-[0.2em] text-[#51ffb4]">Beginner setup sequence</p>
-    <h2 class="text-2xl font-black text-white mt-2 mb-5">Install, choose a provider, then prove one chat works</h2>
+    <h2 class="text-2xl font-black text-white mt-2 mb-5">Install Hermes Agent, configure a provider, verify the first chat</h2>
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
-      <a class="p-4 rounded-xl bg-[#1b1b20] ghost-border text-[#bacbbe] hover:text-white" href="#setup-prerequisites">1. Prerequisites</a>
-      <a class="p-4 rounded-xl bg-[#1b1b20] ghost-border text-[#bacbbe] hover:text-white" href="#install-hermes-agent">2. Install command</a>
-      <a class="p-4 rounded-xl bg-[#1b1b20] ghost-border text-[#bacbbe] hover:text-white" href="#choose-a-provider">3. Provider/model</a>
-      <a class="p-4 rounded-xl bg-[#1b1b20] ghost-border text-[#bacbbe] hover:text-white" href="#verify-your-first-chat">4. First chat</a>
-      <a class="p-4 rounded-xl bg-[#1b1b20] ghost-border text-[#bacbbe] hover:text-white" href="#recovery-toolkit">5. Recovery toolkit</a>
+      <a class="p-4 rounded-xl bg-[#1b1b20] ghost-border text-[#bacbbe] hover:text-white" href="#install-commands">1. Install commands for the four platforms</a>
+      <a class="p-4 rounded-xl bg-[#1b1b20] ghost-border text-[#bacbbe] hover:text-white" href="#post-install-verify">2. Verify immediately after install</a>
+      <a class="p-4 rounded-xl bg-[#1b1b20] ghost-border text-[#bacbbe] hover:text-white" href="#provider-cheatsheet">3. Provider quick reference</a>
+      <a class="p-4 rounded-xl bg-[#1b1b20] ghost-border text-[#bacbbe] hover:text-white" href="#failures-fixes">4. Common failures and fixes</a>
+      <a class="p-4 rounded-xl bg-[#1b1b20] ghost-border text-[#bacbbe] hover:text-white" href="#setup-prerequisites">5. Prerequisites</a>
       <a class="p-4 rounded-xl bg-[#1b1b20] ghost-border text-[#bacbbe] hover:text-white" href="#setup-faq">6. Setup FAQ</a>
-      <a class="p-4 rounded-xl bg-[#1b1b20] ghost-border text-[#bacbbe] hover:text-white" href="#chat-before-signal">7. Chat before Signal</a>
-      <a class="p-4 rounded-xl bg-[#1b1b20] ghost-border text-[#bacbbe] hover:text-white" href="#signal-install-register">8. Install and register Signal</a>
-      <a class="p-4 rounded-xl bg-[#1b1b20] ghost-border text-[#bacbbe] hover:text-white" href="#connect-signal-gateway">9. Signal → gateway</a>
-      <a class="p-4 rounded-xl bg-[#1b1b20] ghost-border text-[#bacbbe] hover:text-white" href="#signal-verify-rollback">10. Verify and roll back</a>
     </div>
   </nav>
 
@@ -41,69 +37,70 @@
     <p class="text-xs font-bold uppercase tracking-[0.2em] text-[#51ffb4] mb-3">Hermes Agent tutorial answer</p>
     <h2 id="hermes-agent-tutorial-answer" class="text-2xl font-black text-white mb-4">The safe setup order is install → provider → first chat → then tools</h2>
     <div class="space-y-3 text-sm leading-7 text-[#bacbbe]">
-      <p>If you searched for a Hermes Agent tutorial, start here: run the official installer, reload your shell, choose one provider with <code class="text-[#18E299]">hermes setup --portal</code> or <code class="text-[#18E299]">hermes model</code>, then run one plain <code class="text-[#18E299]">hermes</code> chat. Do not add Telegram, cron, MCP, memory, skills, or fallback routing until that chat returns a useful answer.</p>
+      <p>If you searched how to setup hermes agent, start here: run the official installer, reload your shell, choose one provider with <code class="text-[#18E299]">hermes setup --portal</code> or <code class="text-[#18E299]">hermes model</code>, then run one plain <code class="text-[#18E299]">hermes</code> chat. Do not add Telegram, cron, MCP, memory, skills, or fallback routing until that chat returns a useful answer.</p>
       <p>Official source checked on 2026-07-09: the current docs recommend Hermes Desktop for macOS/Windows, or CLI-only install with <code class="text-[#18E299]">curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash</code> on Linux/macOS/WSL2/Termux and <code class="text-[#18E299]">iex (irm https://hermes-agent.nousresearch.com/install.ps1)</code> on native Windows.</p>
     </div>
   </section>
 
-  <!-- Signal gateway tool: worked example (answers below the tool) -->
-  <section class="mb-16 p-6 rounded-2xl bg-[#101018] border border-[#18E299]/20 fade-in-up" aria-labelledby="signal-gateway-tool">
-    <p class="text-xs font-bold uppercase tracking-[0.2em] text-[#51ffb4] mb-3">Signal gateway tool</p>
-    <h2 id="signal-gateway-tool" class="text-2xl font-black text-white mb-4">Connect a Signal chat account to the hermes signal gateway</h2>
-    <p class="text-[#bacbbe] text-sm leading-7 mb-5">The tool this page retargets has one job: connect a Signal chat account to the Hermes Agent gateway, so messages you send in Signal get answered by Hermes. Below is the worked example — the input is exactly what you run and send, and the output is the checked result a healthy setup prints. The four sections each give a distinct answer below this tool.</p>
+  <!-- Hermes agent setup tool: worked example (answers below the tool) -->
+  <section class="mb-16 p-6 rounded-2xl bg-[#101018] border border-[#18E299]/20 fade-in-up" aria-labelledby="setup-tool-example">
+    <p class="text-xs font-bold uppercase tracking-[0.2em] text-[#51ffb4] mb-3">Hermes agent setup tool</p>
+    <h2 id="setup-tool-example" class="text-2xl font-black text-white mb-4">Install Hermes Agent and complete provider setup with a verified first chat</h2>
+    <p class="text-[#bacbbe] text-sm leading-7 mb-5">The tool this page retargets has one job: install Hermes Agent and complete provider configuration plus a first-chat verification. Below is the worked example — the input is exactly what you run in the terminal, and the output is the checked result a healthy setup prints. The four sections each give a distinct answer below this tool.</p>
     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
       <div class="rounded-xl bg-[#0E0E13] p-5 ghost-border font-mono text-sm">
-        <p class="text-xs text-[#859589] uppercase tracking-wider mb-2">Input (terminal / inside Signal)</p>
-        <code class="text-[#e4e1e9] break-all block">hermes gateway connect --channel signal --link-qr</code>
-        <code class="text-[#e4e1e9] break-all block mt-2 text-[#859589]"># then in Signal: hi, is the gateway live?</code>
+        <p class="text-xs text-[#859589] uppercase tracking-wider mb-2">Input (terminal)</p>
+        <code class="text-[#e4e1e9] break-all block">curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash</code>
+        <code class="text-[#e4e1e9] break-all block mt-2 text-[#859589]">hermes setup --portal</code>
+        <code class="text-[#e4e1e9] break-all block mt-2 text-[#859589]"># then run hermes and ask: what can you help me with?</code>
       </div>
       <div class="rounded-xl bg-[#0E0E13] p-5 ghost-border font-mono text-sm">
         <p class="text-xs text-[#859589] uppercase tracking-wider mb-2">Checked output</p>
-        <p class="text-[#51ffb4]">✓ Signal device linked, safety numbers match</p>
-        <p class="text-[#51ffb4]">✓ gateway: signal channel listening</p>
-        <p class="text-[#51ffb4]">✓ reply delivered to Signal in seconds</p>
+        <p class="text-[#51ffb4]">✓ Hermes installed successfully</p>
+        <p class="text-[#51ffb4]">✓ provider saved, hermes model shows one active model</p>
+        <p class="text-[#51ffb4]">✓ first chat returns a useful answer</p>
       </div>
     </div>
     <div class="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
-      <a class="p-4 rounded-xl bg-[#1b1b20] ghost-border text-[#bacbbe] hover:text-white" href="#chat-before-signal">1. Chat works before Signal</a>
-      <a class="p-4 rounded-xl bg-[#1b1b20] ghost-border text-[#bacbbe] hover:text-white" href="#signal-install-register">2. Install and register Signal</a>
-      <a class="p-4 rounded-xl bg-[#1b1b20] ghost-border text-[#bacbbe] hover:text-white" href="#connect-signal-gateway">3. Connect Signal to the hermes gateway</a>
-      <a class="p-4 rounded-xl bg-[#1b1b20] ghost-border text-[#bacbbe] hover:text-white" href="#signal-verify-rollback">4. Verify and roll back</a>
+      <a class="p-4 rounded-xl bg-[#1b1b20] ghost-border text-[#bacbbe] hover:text-white" href="#install-commands">1. Install commands for the four platforms</a>
+      <a class="p-4 rounded-xl bg-[#1b1b20] ghost-border text-[#bacbbe] hover:text-white" href="#post-install-verify">2. Verify immediately after install</a>
+      <a class="p-4 rounded-xl bg-[#1b1b20] ghost-border text-[#bacbbe] hover:text-white" href="#provider-cheatsheet">3. Provider quick reference</a>
+      <a class="p-4 rounded-xl bg-[#1b1b20] ghost-border text-[#bacbbe] hover:text-white" href="#failures-fixes">4. Common failures and fixes</a>
     </div>
   </section>
 
-  <!-- Signal gateway sections -->
+  <!-- Hermes agent setup sections -->
   <div class="space-y-12 mb-16 fade-in-up">
     <section>
-      <h2 id="chat-before-signal" class="text-2xl font-bold text-white mb-4 scroll-mt-28">Chat before Signal: prove the base works first</h2>
-      <p class="text-[#18E299] font-bold mb-3">Answer: never connect Signal before a plain <code class="text-[#18E299]">hermes</code> chat answers usefully — the gateway is a transport layer on top of a working agent, not a substitute for one.</p>
+      <h2 id="install-commands" class="text-2xl font-bold text-white mb-4 scroll-mt-28">Install commands for the four platforms</h2>
+      <p class="text-[#18E299] font-bold mb-3">Answer: macOS, Linux, WSL2 and Termux all use curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash; native Windows uses iex (irm https://hermes-agent.nousresearch.com/install.ps1) — there is no second download step.</p>
       <div class="space-y-3 text-sm leading-7 text-[#bacbbe]">
-        <p>The Signal channel answers Signal messages with the same brain you already tested in the CLI. If the CLI chat is broken — wrong provider, expired key, no network — connecting Signal only moves the failure somewhere harder to see. So the order is fixed: install, provider, first chat, then gateway.</p>
-        <p>Concretely, check three things before moving on: the hermes command starts an interactive session; a provider is configured with <code class="text-[#18E299]">hermes model</code> or <code class="text-[#18E299]">hermes setup --portal</code>; and one everyday question returns an answer you would actually keep. If any check fails, stay in the install and provider steps above and fix it there. Gateway debugging assumes a healthy base.</p>
+        <p>Open a terminal, paste the command, press Enter, and the script detects your environment, installs the Python dependencies, and puts the hermes command on your PATH. macOS ships with curl; if you hit permission errors, run xcode-select --install first. Linux works on Ubuntu 20.04+, Debian 11+, CentOS 8+ and Arch; minimal distributions may need sudo apt install curl first. This one line is the core of how to setup hermes agent on any Unix-like platform.</p>
+        <p>On Windows, install WSL2 first with wsl --install in an administrator PowerShell, then run the same curl command inside WSL (Ubuntu 22.04 LTS is a safe default). Native Windows cannot run the bash script — use install.ps1 instead. On Android Termux, run pkg install curl python first, and disable battery optimization for Termux so background jobs are not killed. All config and data live in the ~/.hermes/ workspace, and hermes uninstall removes the program cleanly.</p>
       </div>
     </section>
     <section>
-      <h2 id="signal-install-register" class="text-2xl font-bold text-white mb-4 scroll-mt-28">Install and register Signal</h2>
-      <p class="text-[#18E299] font-bold mb-3">Answer: one Signal account on a device you control is enough — install Signal, register with a phone number you can receive a code for, and keep that device online; nothing in Signal's own settings needs to change for Hermes to link.</p>
+      <h2 id="post-install-verify" class="text-2xl font-bold text-white mb-4 scroll-mt-28">Verify immediately after install</h2>
+      <p class="text-[#18E299] font-bold mb-3">Answer: after the installer prints success, reload your shell, confirm the hermes command exists, and run one plain chat — all three checks must pass before you tune anything else.</p>
       <div class="space-y-3 text-sm leading-7 text-[#bacbbe]">
-        <p>On your phone or desktop, install the official Signal app from your platform's app store or signal.org, register with a phone number you can receive a verification code on, and set a profile name you will recognize later. If you already use Signal daily, reuse that account: the gateway links as an additional paired device rather than a second account, and your existing chats are untouched.</p>
-        <p>On the machine running Hermes (Linux, macOS, WSL2, or Termux), the gateway talks to Signal through signal-cli, which the hermes gateway flow handles for you. You do not need to install signal-cli by hand first; the connect command in the next section will clearly prompt you if a dependency is missing. Keep the registered Signal device reachable during linking, because the QR handshake needs it present to confirm.</p>
+        <p>✓ Hermes installed successfully is only step one. Run source ~/.bashrc or source ~/.zshrc (or open a new terminal) to refresh your PATH, then confirm the command exists with hermes --version or which hermes. Most "hermes: command not found" errors are a stale session, not a broken install — reloading fixes them without reinstalling.</p>
+        <p>Then run hermes and ask one everyday question, such as "summarize this paragraph in three bullets". A specific, relevant answer proves Python ≥ 3.10, network access, and the runtime are all healthy — this is the baseline that lets you blame later failures on configuration instead of installation. Once all three checks pass, note your OS, shell, and install date; the ~/.hermes/ workspace keeps the config, so any later hermes agent documentation lookup or re-setup starts from a known-good state.</p>
       </div>
     </section>
     <section>
-      <h2 id="connect-signal-gateway" class="text-2xl font-bold text-white mb-4 scroll-mt-28">Connect Signal to the hermes gateway</h2>
-      <p class="text-[#18E299] font-bold mb-3">Answer: run hermes gateway connect --channel signal, scan the QR with your Signal app, compare the safety numbers digit by digit, and the channel goes live — config is written under ~/.hermes/ so you can inspect or edit it later.</p>
+      <h2 id="provider-cheatsheet" class="text-2xl font-bold text-white mb-4 scroll-mt-28">Provider quick reference</h2>
+      <p class="text-[#18E299] font-bold mb-3">Answer: beginners use hermes setup --portal for the guided Nous Portal path; if you already know your provider, use hermes model to switch manually — activate exactly one provider and prove it with one chat.</p>
       <div class="space-y-3 text-sm leading-7 text-[#bacbbe]">
-        <p>With the base chat verified and Signal registered, run the connect command from the worked example above. Hermes prints a QR code in the terminal; open Signal, choose Linked devices, and scan it. Signal will show a safety number — compare it with the one Hermes prints, and only confirm when they match. This is the same pairing model Signal uses for its desktop app.</p>
-        <p>Once linked, Hermes writes the channel configuration under <code class="text-[#18E299]">~/.hermes/</code> and the gateway starts listening. Run <code class="text-[#18E299]">hermes gateway status</code> and you should see the signal channel listed as listening. From then on, messages sent to your Signal account are answered by Hermes using the same provider configuration your CLI chat already proved works.</p>
+        <p>hermes setup --portal walks you through account login, model selection, and key storage in one guided flow, which is the fastest hermes agent quick start on a new machine. hermes model is the manual switcher: it moves you between Nous Portal, OpenAI, Anthropic, OpenRouter, or a custom endpoint without rerunning the whole hermes setup.</p>
+        <p>How to choose: a direct provider if you already hold its key; OpenRouter if you want one key across many models; a custom endpoint for self-hosted or corporate gateways. After switching, run <code class="text-[#18E299]">hermes</code> and ask a normal question — the provider config is written to ~/.hermes/ and takes effect immediately, no reinstall needed. When unsure, the official hermes agent documentation lists every CLI flag in its reference section.</p>
       </div>
     </section>
     <section>
-      <h2 id="signal-verify-rollback" class="text-2xl font-bold text-white mb-4 scroll-mt-28">Verify and roll back</h2>
-      <p class="text-[#18E299] font-bold mb-3">Answer: send one normal question in Signal and wait for the reply — that is the pass signal; if anything is wrong, hermes gateway disconnect --channel signal removes the link cleanly and your CLI setup stays untouched.</p>
+      <h2 id="failures-fixes" class="text-2xl font-bold text-white mb-4 scroll-mt-28">Common failures and fixes</h2>
+      <p class="text-[#18E299] font-bold mb-3">Answer: troubleshoot in the order network → Python version → PATH → API key; almost every failure is fixed in under a minute, and hermes uninstall rolls everything back to a clean state.</p>
       <div class="space-y-3 text-sm leading-7 text-[#bacbbe]">
-        <p>Verification is one message: from another device or a contact account, send a normal question to the linked Signal account and wait. A healthy setup delivers a reply in a few seconds, and <code class="text-[#18E299]">hermes gateway status</code> keeps reporting the channel as listening. If nothing arrives, check that the Signal device is online and that the safety-number confirmation completed, then re-run the plain CLI chat from the first section before touching gateway settings again.</p>
-        <p>Rollback is equally simple: <code class="text-[#18E299]">hermes gateway disconnect --channel signal</code> unlinks the device and stops the channel, while your provider configuration and CLI behavior remain exactly as they were. That is the point of keeping Signal last — the worst case is one command back to a verified plain-chat setup, with no half-finished state left behind.</p>
+        <p>Install script fails: first confirm you can reach hermes-agent.nousresearch.com and GitHub — try a different network or proxy if a firewall blocks them, or fall back to pip install hermes-agent. Python below 3.10 fails immediately; check with python3 --version and upgrade. "command not found" after a successful install means the session needs a reload, not a reinstall.</p>
+        <p>First chat returns an API error: the key is usually wrong or out of credit — rerun <code class="text-[#18E299]">hermes model</code>, paste the key again, then run hermes doctor for a full health check. If you want a completely fresh start, how to uninstall hermes-agent is one command: <code class="text-[#18E299]">hermes uninstall</code> removes the program while config and the ~/.hermes/ hermes agent workspace stay on disk for manual deletion. Change one thing at a time and re-verify after each fix, so you always know which change resolved the failure.</p>
       </div>
     </section>
   </div>
@@ -117,7 +114,7 @@
   <div class="mb-16 fade-in-up">
     <h2 id="setup-prerequisites" class="text-sm font-bold tracking-[0.2em] uppercase text-[#18E299] mb-6 flex items-center gap-3 scroll-mt-28">
       <span class="w-12 h-px bg-[var(--brand)]/30"></span>
-      Before you start
+      Before you start — full setup prerequisites
     </h2>
     <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
       <div class="p-6 rounded-2xl bg-[#1b1b20] ghost-border group hover:bg-[#1f1f25] transition-colors duration-300">
@@ -158,7 +155,7 @@
         <span class="text-[#51ffb4] font-bold">1</span>
       </div>
       <div class="flex-grow min-w-0 pt-1">
-        <h2 id="install-hermes-agent" class="text-2xl font-bold text-white mb-4 scroll-mt-28">Install Hermes Agent</h2>
+        <h2 id="install-hermes-agent" class="text-2xl font-bold text-white mb-4 scroll-mt-28">Install Hermes Agent — full setup walkthrough (quickstart is the short version)</h2>
         <p class="text-[#bacbbe] mb-6 leading-relaxed">
           Open a terminal and run the official install script. The script detects your environment and installs Hermes and its dependencies.
         </p>
@@ -217,7 +214,7 @@
         <span class="text-[#51ffb4] font-bold">2</span>
       </div>
       <div class="flex-grow min-w-0 pt-1">
-        <h2 id="choose-a-provider" class="text-2xl font-bold text-white mb-4 scroll-mt-28">Choose a provider</h2>
+        <h2 id="choose-a-provider" class="text-2xl font-bold text-white mb-4 scroll-mt-28">Choose a provider — Hermes setup edition</h2>
         <p class="text-[#bacbbe] mb-6 leading-relaxed">
           The first time you use Hermes, configure your model provider and API key. Use the interactive wizard or manual provider setup.
         </p>
@@ -261,7 +258,7 @@
         <span class="text-[#51ffb4] font-bold">3</span>
       </div>
       <div class="flex-grow min-w-0 pt-1">
-        <h2 id="verify-your-first-chat" class="text-2xl font-bold text-white mb-4 scroll-mt-28">Verify your first chat</h2>
+        <h2 id="verify-your-first-chat" class="text-2xl font-bold text-white mb-4 scroll-mt-28">Verify your first chat — setup acceptance check</h2>
         <p class="text-[#bacbbe] mb-6 leading-relaxed">
           Everything ready! Run <code class="text-[#18E299]">hermes</code> to enter the interactive CLI and start your first conversation.
         </p>
@@ -331,7 +328,7 @@
   <div class="mt-24 fade-in-up">
     <h2 id="recovery-toolkit" class="text-sm font-bold tracking-[0.2em] uppercase text-[#18E299] mb-8 flex items-center gap-3 scroll-mt-28">
       <span class="w-12 h-px bg-[var(--brand)]/30"></span>
-      Recovery toolkit
+      Recovery toolkit — setup failure repairs
     </h2>
     <p class="text-[#bacbbe] mb-6">If the plain chat is broken, run these in order. Do not debug gateway, cron, skills, voice, or fallback yet.</p>
     <div class="space-y-3">
@@ -378,7 +375,7 @@
   <div class="mt-24 fade-in-up p-6 rounded-2xl bg-[#101018] border border-[#18E299]/15">
     <h2 id="setup-verification-guardrail" class="text-sm font-bold tracking-[0.2em] uppercase text-[#18E299] mb-5 flex items-center gap-3 scroll-mt-28">
       <span class="w-12 h-px bg-[var(--brand)]/30"></span>
-      Setup verification guardrail
+      Setup verification guardrail — this page's definition of done
     </h2>
     <div class="space-y-4 text-sm leading-7 text-[#bacbbe]">
       <p>Do not treat setup as complete until the command path, provider path, and first chat are all verified. The install command proves Hermes is present. <code class="text-[#18E299]">hermes model</code> or <code class="text-[#18E299]">hermes setup --portal</code> proves Hermes knows which provider to call. A plain <code class="text-[#18E299]">hermes</code> chat proves the selected provider can actually answer.</p>
@@ -392,7 +389,7 @@
   <div class="mt-24 fade-in-up">
     <h2 id="setup-faq" class="text-sm font-bold tracking-[0.2em] uppercase text-[#18E299] mb-8 flex items-center gap-3 scroll-mt-28">
       <span class="w-12 h-px bg-[var(--brand)]/30"></span>
-      Common questions
+      Common questions — hermes agent setup
     </h2>
     <div class="space-y-4">
       <details class="group p-6 rounded-2xl bg-[#1b1b20] ghost-border cursor-pointer">
@@ -429,7 +426,7 @@
   <div class="mt-24 fade-in-up">
     <h2 id="setup-decision-checklist" class="text-sm font-bold tracking-[0.2em] uppercase text-[#18E299] mb-8 flex items-center gap-3 scroll-mt-28">
       <span class="w-12 h-px bg-[var(--brand)]/30"></span>
-      Setup decision checklist
+      Setup decision checklist — full setup vs. quickstart
     </h2>
     <div class="p-6 rounded-2xl bg-[#101018] border border-[#18E299]/15">
       <p class="text-[#bacbbe] mb-5">Use this as a pre-gateway checklist. If any row fails, stay on the setup page and fix the base CLI first.</p>
