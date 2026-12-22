@@ -1,23 +1,357 @@
-<div class="max-w-[800px] mx-auto px-6"> <!-- Hero --> <div class="mb-16 text-center md:text-left fade-in-up"> <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#1b1b20] ghost-border mb-6"> <span class="relative flex h-2 w-2"> <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#51ffb4] opacity-75"></span> <span class="relative inline-flex rounded-full h-2 w-2 bg-[#51ffb4]"></span> </span> <span class="text-[10px] font-bold uppercase tracking-widest text-[#51ffb4]">60 秒完成安装</span> </div> <h1 class="text-4xl md:text-6xl font-extrabold text-white tracking-[-0.04em] mb-6 break-words">
-安装 <span class="text-[#51ffb4]">Hermes Agent</span> </h1> <p class="text-[#bacbbe] text-lg max-w-2xl leading-relaxed">
+<div class="max-w-[800px] mx-auto px-6">
+<!-- Hero -->
+<div class="mb-16 text-center md:text-left fade-in-up">
+<div class="inline-flex max-w-full flex-wrap items-center justify-center md:justify-start gap-2 px-3 py-1 rounded-full bg-[#1b1b20] ghost-border mb-6">
+<span class="relative flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#51ffb4] opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-[#51ffb4]"></span>
+</span>
+<span class="min-w-0 break-words text-[10px] font-bold uppercase tracking-[0.14em] md:tracking-widest text-[#51ffb4]">60 秒完成安装</span>
+</div>
+<h1 class="text-4xl md:text-6xl font-extrabold text-white tracking-[-0.04em] mb-6 break-words">
+安装 <span class="text-[#51ffb4]">Hermes Agent</span>
+</h1>
+<p class="text-[#18E299] text-base font-bold mb-3">本站的 Hermes Agent 安装与配置指南：安装、选 provider、首聊验证、卸载与文档指引。</p>
+<p class="text-[#859589] text-sm mb-6">下方工具即安装入口；安装之后的 provider 配置、首次对话验证、官方文档、卸载和工作区说明都在工具下方依次展开。</p>
+<p class="text-[#bacbbe] text-lg max-w-2xl leading-relaxed">
 一键脚本安装，支持 Linux、macOS、WSL2 和 Android Termux。安装后立即可以开始对话。
-</p> </div> <!-- Setup Illustration --> <div class="mb-16 rounded-2xl overflow-hidden border border-white/[0.06]"> <img src="/images/setup.webp" alt="安装过程示意图" class="w-full object-cover max-h-[280px]" loading="lazy"> </div> <!-- Pre-check --> <div class="mb-16 fade-in-up"> <h3 id="setup-prerequisites" class="text-sm font-bold tracking-[0.2em] uppercase text-[#18E299] mb-6 flex items-center gap-3 scroll-mt-28"> <span class="w-12 h-px bg-[var(--brand)]/30"></span>
-前置条件
-</h3> <div class="grid grid-cols-1 md:grid-cols-3 gap-6"> <div class="p-6 rounded-2xl bg-[#1b1b20] ghost-border group hover:bg-[#1f1f25] transition-colors duration-300"> <div class="mb-4"> <span class="material-symbols-outlined text-[#51ffb4]" style="font-variation-settings: 'FILL' 1;">terminal</span> </div> <h3 class="text-white font-bold mb-2">Python ≥ 3.10</h3> <p class="text-sm text-[#bacbbe]">Hermes 是 Python 项目。运行 python3 --version 检查版本。</p> </div> <div class="p-6 rounded-2xl bg-[#1b1b20] ghost-border group hover:bg-[#1f1f25] transition-colors duration-300"> <div class="mb-4"> <span class="material-symbols-outlined text-[#51ffb4]" style="font-variation-settings: 'FILL' 1;">wifi</span> </div> <h3 class="text-white font-bold mb-2">网络连接</h3> <p class="text-sm text-[#bacbbe]">安装脚本从 GitHub 下载。国内用户可能需要代理。</p> </div> <div class="p-6 rounded-2xl bg-[#1b1b20] ghost-border group hover:bg-[#1f1f25] transition-colors duration-300"> <div class="mb-4"> <span class="material-symbols-outlined text-[#51ffb4]" style="font-variation-settings: 'FILL' 1;">computer</span> </div> <h3 class="text-white font-bold mb-2">支持的平台</h3> <p class="text-sm text-[#bacbbe]">Linux、macOS、WSL2和 Android Termux。Windows 原生 PowerShell 也可用 install.ps1，推荐 WSL2。</p> </div> </div> </div> <!-- OS Tab --> <div class="setup-tabs mb-12 border-b border-[#3b4a41]/15 flex flex-wrap items-center gap-x-6 md:gap-x-8 gap-y-1 fade-in-up"> <button class="pb-4 text-[#51ffb4] font-bold border-b-2 border-[#51ffb4] transition-all whitespace-nowrap" data-tab="mac" onclick="switchTab('mac')">Mac</button> <button class="pb-4 text-[#bacbbe] font-medium hover:text-white transition-all whitespace-nowrap" data-tab="linux" onclick="switchTab('linux')">Linux</button> <button class="pb-4 text-[#bacbbe] font-medium hover:text-white transition-all whitespace-nowrap" data-tab="wsl" onclick="switchTab('wsl')">Windows WSL2</button> <button class="pb-4 text-[#bacbbe] font-medium hover:text-white transition-all whitespace-nowrap" data-tab="termux" onclick="switchTab('termux')">Termux</button> </div> <!-- Timeline Steps --> <div class="space-y-16 relative fade-in-up"> <!-- Connector Line --> <div class="absolute left-6 top-8 bottom-0 w-[2px] bg-gradient-to-b from-[#51ffb4]/30 via-[#3b4a41]/10 to-transparent"></div> <!-- Step 1 - with OS-specific panels --> <div class="relative flex gap-4 md:gap-10"> <div class="z-10 flex items-center justify-center w-12 h-12 rounded-full bg-[#35343a] border border-[#51ffb4]/50 shrink-0"> <span class="text-[#51ffb4] font-bold">1</span> </div> <div class="flex-grow min-w-0 pt-1"> <h4 id="install-hermes-agent" class="text-2xl font-bold text-white mb-4 scroll-mt-28">执行一键安装脚本</h4> <p class="text-[#bacbbe] mb-6 leading-relaxed">
-打开终端，执行官方安装脚本。脚本会自动检测系统环境，安装 Hermes 运行时及其依赖。
-</p> <!-- Mac --> <div data-panel="mac"> <div class="rounded-xl bg-[#0E0E13] p-6 ghost-border font-mono text-sm group relative overflow-hidden"> <div class="absolute top-4 right-4 opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity"> <button type="button" class="p-2 rounded-lg bg-[#2a292f] hover:bg-[#39383e] transition-colors text-[#51ffb4] copy-btn" data-copy="curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash" aria-label="Copy command" title="Copy to clipboard"> <span class="material-symbols-outlined text-sm">content_copy</span> </button> </div> <div class="flex gap-1.5 mb-3 border-b border-[#3b4a41]/10 pb-3"> <div class="w-3 h-3 rounded-full bg-red-500/30"></div> <div class="w-3 h-3 rounded-full bg-yellow-500/30"></div> <div class="w-3 h-3 rounded-full bg-green-500/30"></div> </div> <code class="text-[#e4e1e9] break-all"> <span class="text-[#18E299]">curl</span> -fsSL https://hermes-agent.nousresearch.com/install.sh | <span class="text-[#18E299]">bash</span> </code> </div> <div class="mt-3 text-xs text-[#859589]">macOS 自带 curl，直接粘贴执行即可。如遇权限问题，先运行 xcode-select --install。</div> <div class="mt-4 rounded-xl bg-[#0E0E13] p-4 ghost-border font-mono text-sm"> <p class="text-[#51ffb4]">✓ Hermes installed successfully</p> <p class="text-[#888]">Run `hermes` to start chatting</p> </div> </div> <!-- Linux --> <div data-panel="linux" class="hidden"> <div class="rounded-xl bg-[#0E0E13] p-6 ghost-border font-mono text-sm group relative overflow-hidden"> <div class="absolute top-4 right-4 opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity"> <button type="button" class="p-2 rounded-lg bg-[#2a292f] hover:bg-[#39383e] transition-colors text-[#51ffb4] copy-btn" data-copy="curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash" aria-label="Copy command" title="Copy to clipboard"> <span class="material-symbols-outlined text-sm">content_copy</span> </button> </div> <div class="flex gap-1.5 mb-3 border-b border-[#3b4a41]/10 pb-3"> <div class="w-3 h-3 rounded-full bg-red-500/30"></div> <div class="w-3 h-3 rounded-full bg-yellow-500/30"></div> <div class="w-3 h-3 rounded-full bg-green-500/30"></div> </div> <code class="text-[#e4e1e9] break-all"> <span class="text-[#18E299]">curl</span> -fsSL https://hermes-agent.nousresearch.com/install.sh | <span class="text-[#18E299]">bash</span> </code> </div> <div class="mt-3 text-xs text-[#859589]">支持 Ubuntu 20.04+、Debian 11+、CentOS 8+、Arch 等。部分发行版需先 sudo apt install curl。</div> <div class="mt-4 rounded-xl bg-[#0E0E13] p-4 ghost-border font-mono text-sm"> <p class="text-[#51ffb4]">✓ Hermes installed successfully</p> <p class="text-[#888]">Run `hermes` to start chatting</p> </div> </div> <!-- WSL --> <div data-panel="wsl" class="hidden"> <div class="rounded-xl bg-[#0E0E13] p-6 ghost-border font-mono text-sm group relative overflow-hidden mb-3"> <div class="absolute top-4 right-4 opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity"> <button type="button" class="p-2 rounded-lg bg-[#2a292f] hover:bg-[#39383e] transition-colors text-[#51ffb4] copy-btn" data-copy="wsl --install" aria-label="Copy command" title="Copy to clipboard"> <span class="material-symbols-outlined text-sm">content_copy</span> </button> </div> <div class="flex gap-1.5 mb-3 border-b border-[#3b4a41]/10 pb-3"> <div class="w-3 h-3 rounded-full bg-red-500/30"></div> <div class="w-3 h-3 rounded-full bg-yellow-500/30"></div> <div class="w-3 h-3 rounded-full bg-green-500/30"></div> </div> <code class="text-[#e4e1e9]"> <span class="text-[#888]"># 先确保 WSL2 已安装（PowerShell 管理员模式）</span><br> <span class="text-[#18E299]">wsl</span> --install </code> </div> <div class="rounded-xl bg-[#0E0E13] p-6 ghost-border font-mono text-sm group relative overflow-hidden"> <div class="absolute top-4 right-4 opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity"> <button type="button" class="p-2 rounded-lg bg-[#2a292f] hover:bg-[#39383e] transition-colors text-[#51ffb4] copy-btn" data-copy="curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash" aria-label="Copy command" title="Copy to clipboard"> <span class="material-symbols-outlined text-sm">content_copy</span> </button> </div> <div class="flex gap-1.5 mb-3 border-b border-[#3b4a41]/10 pb-3"> <div class="w-3 h-3 rounded-full bg-red-500/30"></div> <div class="w-3 h-3 rounded-full bg-yellow-500/30"></div> <div class="w-3 h-3 rounded-full bg-green-500/30"></div> </div> <code class="text-[#e4e1e9] break-all"> <span class="text-[#888]"># 进入 WSL 后执行安装</span><br> <span class="text-[#18E299]">curl</span> -fsSL https://hermes-agent.nousresearch.com/install.sh | <span class="text-[#18E299]">bash</span> </code> </div> <div class="mt-3 text-xs text-[#859589]">Windows 原生不支持，必须在 WSL2 环境中运行。推荐 Ubuntu 22.04 LTS。</div> <div class="mt-4 rounded-xl bg-[#0E0E13] p-4 ghost-border font-mono text-sm"> <p class="text-[#51ffb4]">✓ Hermes installed successfully</p> <p class="text-[#888]">Run `hermes` to start chatting</p> </div> </div> <!-- Termux --> <div data-panel="termux" class="hidden"> <div class="rounded-xl bg-[#0E0E13] p-6 ghost-border font-mono text-sm group relative overflow-hidden mb-3"> <div class="absolute top-4 right-4 opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity"> <button type="button" class="p-2 rounded-lg bg-[#2a292f] hover:bg-[#39383e] transition-colors text-[#51ffb4] copy-btn" data-copy="pkg install curl python" aria-label="Copy command" title="Copy to clipboard"> <span class="material-symbols-outlined text-sm">content_copy</span> </button> </div> <div class="flex gap-1.5 mb-3 border-b border-[#3b4a41]/10 pb-3"> <div class="w-3 h-3 rounded-full bg-red-500/30"></div> <div class="w-3 h-3 rounded-full bg-yellow-500/30"></div> <div class="w-3 h-3 rounded-full bg-green-500/30"></div> </div> <code class="text-[#e4e1e9]"> <span class="text-[#888]"># 先安装依赖</span><br> <span class="text-[#18E299]">pkg</span> install curl python </code> </div> <div class="rounded-xl bg-[#0E0E13] p-6 ghost-border font-mono text-sm group relative overflow-hidden"> <div class="absolute top-4 right-4 opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity"> <button type="button" class="p-2 rounded-lg bg-[#2a292f] hover:bg-[#39383e] transition-colors text-[#51ffb4] copy-btn" data-copy="curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash" aria-label="Copy command" title="Copy to clipboard"> <span class="material-symbols-outlined text-sm">content_copy</span> </button> </div> <div class="flex gap-1.5 mb-3 border-b border-[#3b4a41]/10 pb-3"> <div class="w-3 h-3 rounded-full bg-red-500/30"></div> <div class="w-3 h-3 rounded-full bg-yellow-500/30"></div> <div class="w-3 h-3 rounded-full bg-green-500/30"></div> </div> <code class="text-[#e4e1e9] break-all"> <span class="text-[#18E299]">curl</span> -fsSL https://hermes-agent.nousresearch.com/install.sh | <span class="text-[#18E299]">bash</span> </code> </div> <div class="mt-3 text-xs text-[#859589]">Android Termux 需先安装 curl 和 Python。部分机型需关闭电池优化以防后台被杀。</div> <div class="mt-4 rounded-xl bg-[#0E0E13] p-4 ghost-border font-mono text-sm"> <p class="text-[#51ffb4]">✓ Hermes installed successfully</p> <p class="text-[#888]">Run `hermes` to start chatting</p> </div> </div> </div> </div> <!-- Step 2 --> <div class="relative flex gap-4 md:gap-10"> <div class="z-10 flex items-center justify-center w-12 h-12 rounded-full bg-[#35343a] border border-[#51ffb4]/50 shrink-0"> <span class="text-[#51ffb4] font-bold">2</span> </div> <div class="flex-grow min-w-0 pt-1"> <h4 id="choose-a-provider" class="text-2xl font-bold text-white mb-4 scroll-mt-28">运行配置向导</h4> <p class="text-[#bacbbe] mb-6 leading-relaxed">
-首次使用需要配置模型 provider 和 API key。运行交互式向导完成全部配置。
-</p> <div class="rounded-xl bg-[#0E0E13] p-6 ghost-border font-mono text-sm group relative overflow-hidden"> <div class="absolute top-4 right-4 opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity"> <button type="button" class="p-2 rounded-lg bg-[#2a292f] hover:bg-[#39383e] transition-colors text-[#51ffb4] copy-btn" data-copy="hermes setup" aria-label="Copy command" title="Copy to clipboard"> <span class="material-symbols-outlined text-sm">content_copy</span> </button> </div> <div class="flex gap-1.5 mb-3 border-b border-[#3b4a41]/10 pb-3"> <div class="w-3 h-3 rounded-full bg-red-500/30"></div> <div class="w-3 h-3 rounded-full bg-yellow-500/30"></div> <div class="w-3 h-3 rounded-full bg-green-500/30"></div> </div> <code class="text-[#e4e1e9]"> <span class="text-[#18E299]">hermes</span> setup
-</code> </div> </div> </div> <!-- Step 3 --> <div class="relative flex gap-4 md:gap-10"> <div class="z-10 flex items-center justify-center w-12 h-12 rounded-full bg-[#35343a] border border-[#51ffb4]/50 shrink-0"> <span class="text-[#51ffb4] font-bold">3</span> </div> <div class="flex-grow min-w-0 pt-1"> <h4 id="verify-your-first-chat" class="text-2xl font-bold text-white mb-4 scroll-mt-28">启动 Hermes</h4> <p class="text-[#bacbbe] mb-6 leading-relaxed">
-一切就绪！运行 hermes 进入交互式 CLI，开始你的第一次对话。
-</p> <div class="rounded-xl bg-[#0E0E13] p-6 ghost-border font-mono text-sm group relative overflow-hidden mb-8"> <div class="absolute top-4 right-4 opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity"> <button type="button" class="p-2 rounded-lg bg-[#2a292f] hover:bg-[#39383e] transition-colors text-[#51ffb4] copy-btn" data-copy="hermes" aria-label="Copy command" title="Copy to clipboard"> <span class="material-symbols-outlined text-sm">content_copy</span> </button> </div> <div class="flex gap-1.5 mb-3 border-b border-[#3b4a41]/10 pb-3"> <div class="w-3 h-3 rounded-full bg-red-500/30"></div> <div class="w-3 h-3 rounded-full bg-yellow-500/30"></div> <div class="w-3 h-3 rounded-full bg-green-500/30"></div> </div> <code class="text-[#e4e1e9]"> <span class="text-[#18E299]">hermes</span> </code> </div> <!-- Done CTA --> <div class="p-8 rounded-3xl bg-gradient-to-br from-[#18E299]/10 to-transparent border border-[var(--brand)]/10"> <div class="flex flex-col md:flex-row items-center justify-between gap-6"> <div> <h5 class="text-xl font-bold text-white mb-2">准备好了吗？</h5> <p class="text-[#bacbbe] text-sm">开始 7 天入门路径，从零到自动化。</p> </div> <a href="/zh/7-days/day-1/" class="cta-primary w-full md:w-auto px-10 py-4 text-center uppercase tracking-wider text-sm">
+</p>
+</div>
+<!-- Setup Illustration -->
+<div class="mb-16 rounded-2xl overflow-hidden border border-white/[0.06]">
+<img src="/images/setup.webp" alt="安装过程示意图" class="w-full object-cover max-h-[280px]" loading="lazy">
+</div>
+<!-- Pre-check -->
+<div class="mb-16 fade-in-up">
+<h2 id="setup-prerequisites" class="text-sm font-bold tracking-[0.2em] uppercase text-[#18E299] mb-6 flex items-center gap-3 scroll-mt-28">
+<span class="w-12 h-px bg-[var(--brand)]/30"></span>
+开始之前
+</h2>
+<p class="text-[#bacbbe] leading-relaxed mb-6">在运行任何命令之前，先确认三件事，能避免九成安装失败：终端可用、网络可达、平台受支持。这三项逐一通过后，再进入安装步骤。</p>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="p-6 rounded-2xl bg-[#1b1b20] ghost-border group hover:bg-[#1f1f25] transition-colors duration-300">
+<div class="mb-4">
+<span class="material-symbols-outlined text-[#51ffb4]" style="font-variation-settings: 'FILL' 1;">terminal</span>
+</div>
+<h3 class="text-white font-bold mb-2">Python ≥ 3.10</h3>
+<p class="text-sm text-[#bacbbe]">Hermes 是 Python 项目。运行 python3 --version 检查版本。</p>
+</div>
+<div class="p-6 rounded-2xl bg-[#1b1b20] ghost-border group hover:bg-[#1f1f25] transition-colors duration-300">
+<div class="mb-4">
+<span class="material-symbols-outlined text-[#51ffb4]" style="font-variation-settings: 'FILL' 1;">wifi</span>
+</div>
+<h3 class="text-white font-bold mb-2">网络连接</h3>
+<p class="text-sm text-[#bacbbe]">安装脚本从 GitHub 下载。国内用户可能需要代理。</p>
+</div>
+<div class="p-6 rounded-2xl bg-[#1b1b20] ghost-border group hover:bg-[#1f1f25] transition-colors duration-300">
+<div class="mb-4">
+<span class="material-symbols-outlined text-[#51ffb4]" style="font-variation-settings: 'FILL' 1;">computer</span>
+</div>
+<h3 class="text-white font-bold mb-2">支持的平台</h3>
+<p class="text-sm text-[#bacbbe]">Linux、macOS、WSL2 和 Android Termux。Windows 原生 PowerShell 也可用 install.ps1，推荐 WSL2。</p>
+</div>
+</div>
+</div>
+<!-- OS Tab -->
+<div class="setup-tabs mb-12 border-b border-[#3b4a41]/15 flex flex-wrap items-center gap-x-6 md:gap-x-8 gap-y-1 fade-in-up">
+<button class="pb-4 text-[#51ffb4] font-bold border-b-2 border-[#51ffb4] transition-all whitespace-nowrap" data-tab="mac" onclick="switchTab('mac')">Mac</button>
+<button class="pb-4 text-[#bacbbe] font-medium hover:text-white transition-all whitespace-nowrap" data-tab="linux" onclick="switchTab('linux')">Linux</button>
+<button class="pb-4 text-[#bacbbe] font-medium hover:text-white transition-all whitespace-nowrap" data-tab="wsl" onclick="switchTab('wsl')">Windows WSL2</button>
+<button class="pb-4 text-[#bacbbe] font-medium hover:text-white transition-all whitespace-nowrap" data-tab="termux" onclick="switchTab('termux')">Termux</button>
+</div>
+<!-- Timeline Steps -->
+<div class="space-y-16 relative fade-in-up">
+<!-- Connector Line -->
+<div class="absolute left-6 top-8 bottom-0 w-[2px] bg-gradient-to-b from-[#51ffb4]/30 via-[#3b4a41]/10 to-transparent"></div>
+<!-- Step 1 - with OS-specific panels -->
+<div class="relative flex gap-4 md:gap-10">
+<div class="z-10 flex items-center justify-center w-12 h-12 rounded-full bg-[#35343a] border border-[#51ffb4]/50 shrink-0">
+<span class="text-[#51ffb4] font-bold">1</span>
+</div>
+<div class="flex-grow min-w-0 pt-1">
+<h2 id="install-hermes-agent" class="text-2xl font-bold text-white mb-4 scroll-mt-28">安装 Hermes Agent</h2>
+<p class="text-[#bacbbe] mb-6 leading-relaxed">
+答案先说：在终端粘贴官方一键脚本并回车，脚本会自动检测系统环境，安装 Hermes 运行时及其依赖。安装完成后重载 Shell（source ~/.bashrc 或 source ~/.zshrc），hermes 命令即可使用。不需要手动配置 PATH，也不需要先装别的包管理器。
+</p>
+<!-- Mac -->
+<div data-panel="mac">
+<div class="rounded-xl bg-[#0E0E13] p-6 ghost-border font-mono text-sm group relative overflow-hidden">
+<div class="absolute top-4 right-4 opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity">
+<button type="button" class="p-2 rounded-lg bg-[#2a292f] hover:bg-[#39383e] transition-colors text-[#51ffb4] copy-btn" data-copy="curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash" aria-label="Copy command" title="Copy to clipboard">
+<span class="material-symbols-outlined text-sm">content_copy</span>
+</button>
+</div>
+<div class="flex gap-1.5 mb-3 border-b border-[#3b4a41]/10 pb-3">
+<div class="w-3 h-3 rounded-full bg-red-500/30"></div>
+<div class="w-3 h-3 rounded-full bg-yellow-500/30"></div>
+<div class="w-3 h-3 rounded-full bg-green-500/30"></div>
+</div>
+<code class="text-[#e4e1e9] break-all">
+<span class="text-[#18E299]">curl</span> -fsSL https://hermes-agent.nousresearch.com/install.sh | <span class="text-[#18E299]">bash</span>
+</code>
+</div>
+<div class="mt-3 text-xs text-[#859589]">macOS 自带 curl，直接粘贴执行即可。如遇权限问题，先运行 xcode-select --install。</div>
+<div class="mt-4 rounded-xl bg-[#0E0E13] p-4 ghost-border font-mono text-sm">
+<p class="text-[#51ffb4]">✓ Hermes installed successfully</p>
+<p class="text-[#888]">Run `hermes` to start chatting</p>
+</div>
+</div>
+<!-- Linux -->
+<div data-panel="linux" class="hidden">
+<div class="rounded-xl bg-[#0E0E13] p-6 ghost-border font-mono text-sm group relative overflow-hidden">
+<div class="absolute top-4 right-4 opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity">
+<button type="button" class="p-2 rounded-lg bg-[#2a292f] hover:bg-[#39383e] transition-colors text-[#51ffb4] copy-btn" data-copy="curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash" aria-label="Copy command" title="Copy to clipboard">
+<span class="material-symbols-outlined text-sm">content_copy</span>
+</button>
+</div>
+<div class="flex gap-1.5 mb-3 border-b border-[#3b4a41]/10 pb-3">
+<div class="w-3 h-3 rounded-full bg-red-500/30"></div>
+<div class="w-3 h-3 rounded-full bg-yellow-500/30"></div>
+<div class="w-3 h-3 rounded-full bg-green-500/30"></div>
+</div>
+<code class="text-[#e4e1e9] break-all">
+<span class="text-[#18E299]">curl</span> -fsSL https://hermes-agent.nousresearch.com/install.sh | <span class="text-[#18E299]">bash</span>
+</code>
+</div>
+<div class="mt-3 text-xs text-[#859589]">支持 Ubuntu 20.04+、Debian 11+、CentOS 8+、Arch 等。部分发行版需先 sudo apt install curl。</div>
+<div class="mt-4 rounded-xl bg-[#0E0E13] p-4 ghost-border font-mono text-sm">
+<p class="text-[#51ffb4]">✓ Hermes installed successfully</p>
+<p class="text-[#888]">Run `hermes` to start chatting</p>
+</div>
+</div>
+<!-- WSL -->
+<div data-panel="wsl" class="hidden">
+<div class="rounded-xl bg-[#0E0E13] p-6 ghost-border font-mono text-sm group relative overflow-hidden mb-3">
+<div class="absolute top-4 right-4 opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity">
+<button type="button" class="p-2 rounded-lg bg-[#2a292f] hover:bg-[#39383e] transition-colors text-[#51ffb4] copy-btn" data-copy="wsl --install" aria-label="Copy command" title="Copy to clipboard">
+<span class="material-symbols-outlined text-sm">content_copy</span>
+</button>
+</div>
+<div class="flex gap-1.5 mb-3 border-b border-[#3b4a41]/10 pb-3">
+<div class="w-3 h-3 rounded-full bg-red-500/30"></div>
+<div class="w-3 h-3 rounded-full bg-yellow-500/30"></div>
+<div class="w-3 h-3 rounded-full bg-green-500/30"></div>
+</div>
+<code class="text-[#e4e1e9]">
+<span class="text-[#888]"># 先确保 WSL2 已安装（PowerShell 管理员模式）</span><br>
+<span class="text-[#18E299]">wsl</span> --install
+</code>
+</div>
+<div class="rounded-xl bg-[#0E0E13] p-6 ghost-border font-mono text-sm group relative overflow-hidden">
+<div class="absolute top-4 right-4 opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity">
+<button type="button" class="p-2 rounded-lg bg-[#2a292f] hover:bg-[#39383e] transition-colors text-[#51ffb4] copy-btn" data-copy="curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash" aria-label="Copy command" title="Copy to clipboard">
+<span class="material-symbols-outlined text-sm">content_copy</span>
+</button>
+</div>
+<div class="flex gap-1.5 mb-3 border-b border-[#3b4a41]/10 pb-3">
+<div class="w-3 h-3 rounded-full bg-red-500/30"></div>
+<div class="w-3 h-3 rounded-full bg-yellow-500/30"></div>
+<div class="w-3 h-3 rounded-full bg-green-500/30"></div>
+</div>
+<code class="text-[#e4e1e9] break-all">
+<span class="text-[#888]"># 进入 WSL 后执行安装</span><br>
+<span class="text-[#18E299]">curl</span> -fsSL https://hermes-agent.nousresearch.com/install.sh | <span class="text-[#18E299]">bash</span>
+</code>
+</div>
+<div class="mt-3 text-xs text-[#859589]">Windows 原生不支持，必须在 WSL2 环境中运行。推荐 Ubuntu 22.04 LTS。</div>
+<div class="mt-4 rounded-xl bg-[#0E0E13] p-4 ghost-border font-mono text-sm">
+<p class="text-[#51ffb4]">✓ Hermes installed successfully</p>
+<p class="text-[#888]">Run `hermes` to start chatting</p>
+</div>
+</div>
+<!-- Termux -->
+<div data-panel="termux" class="hidden">
+<div class="rounded-xl bg-[#0E0E13] p-6 ghost-border font-mono text-sm group relative overflow-hidden mb-3">
+<div class="absolute top-4 right-4 opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity">
+<button type="button" class="p-2 rounded-lg bg-[#2a292f] hover:bg-[#39383e] transition-colors text-[#51ffb4] copy-btn" data-copy="pkg install curl python" aria-label="Copy command" title="Copy to clipboard">
+<span class="material-symbols-outlined text-sm">content_copy</span>
+</button>
+</div>
+<div class="flex gap-1.5 mb-3 border-b border-[#3b4a41]/10 pb-3">
+<div class="w-3 h-3 rounded-full bg-red-500/30"></div>
+<div class="w-3 h-3 rounded-full bg-yellow-500/30"></div>
+<div class="w-3 h-3 rounded-full bg-green-500/30"></div>
+</div>
+<code class="text-[#e4e1e9]">
+<span class="text-[#888]"># 先安装依赖</span><br>
+<span class="text-[#18E299]">pkg</span> install curl python
+</code>
+</div>
+<div class="rounded-xl bg-[#0E0E13] p-6 ghost-border font-mono text-sm group relative overflow-hidden">
+<div class="absolute top-4 right-4 opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity">
+<button type="button" class="p-2 rounded-lg bg-[#2a292f] hover:bg-[#39383e] transition-colors text-[#51ffb4] copy-btn" data-copy="curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash" aria-label="Copy command" title="Copy to clipboard">
+<span class="material-symbols-outlined text-sm">content_copy</span>
+</button>
+</div>
+<div class="flex gap-1.5 mb-3 border-b border-[#3b4a41]/10 pb-3">
+<div class="w-3 h-3 rounded-full bg-red-500/30"></div>
+<div class="w-3 h-3 rounded-full bg-yellow-500/30"></div>
+<div class="w-3 h-3 rounded-full bg-green-500/30"></div>
+</div>
+<code class="text-[#e4e1e9] break-all">
+<span class="text-[#18E299]">curl</span> -fsSL https://hermes-agent.nousresearch.com/install.sh | <span class="text-[#18E299]">bash</span>
+</code>
+</div>
+<div class="mt-3 text-xs text-[#859589]">Android Termux 需先安装 curl 和 Python。部分机型需关闭电池优化以防后台被杀。</div>
+<div class="mt-4 rounded-xl bg-[#0E0E13] p-4 ghost-border font-mono text-sm">
+<p class="text-[#51ffb4]">✓ Hermes installed successfully</p>
+<p class="text-[#888]">Run `hermes` to start chatting</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Step 2 -->
+<div class="relative flex gap-4 md:gap-10">
+<div class="z-10 flex items-center justify-center w-12 h-12 rounded-full bg-[#35343a] border border-[#51ffb4]/50 shrink-0">
+<span class="text-[#51ffb4] font-bold">2</span>
+</div>
+<div class="flex-grow min-w-0 pt-1">
+<h2 id="choose-a-provider" class="text-2xl font-bold text-white mb-4 scroll-mt-28">选择 provider</h2>
+<p class="text-[#bacbbe] mb-6 leading-relaxed">
+答案先说：provider 决定 Hermes 调用哪个模型服务。最快的路径是运行交互式向导，按提示选择一家 provider 并填入 API key。如果你已经确定用哪一家，也可以直接用 hermes model 手动指定模型。关键原则是：首聊验证通过之前，只配置一家 provider，不要同时启用多路 fallback 或网关，否则一旦失败很难判断是哪一层出了问题。
+</p>
+<div class="rounded-xl bg-[#0E0E13] p-6 ghost-border font-mono text-sm group relative overflow-hidden">
+<div class="absolute top-4 right-4 opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity">
+<button type="button" class="p-2 rounded-lg bg-[#2a292f] hover:bg-[#39383e] transition-colors text-[#51ffb4] copy-btn" data-copy="hermes setup" aria-label="Copy command" title="Copy to clipboard">
+<span class="material-symbols-outlined text-sm">content_copy</span>
+</button>
+</div>
+<div class="flex gap-1.5 mb-3 border-b border-[#3b4a41]/10 pb-3">
+<div class="w-3 h-3 rounded-full bg-red-500/30"></div>
+<div class="w-3 h-3 rounded-full bg-yellow-500/30"></div>
+<div class="w-3 h-3 rounded-full bg-green-500/30"></div>
+</div>
+<code class="text-[#e4e1e9]">
+<span class="text-[#18E299]">hermes</span> setup
+</code>
+</div>
+<p class="mt-3 text-sm text-[#859589]">向导会依次询问 provider、模型和 API key。配置写入当前 profile，之后可随时用 hermes model 切换模型。</p>
+</div>
+</div>
+<!-- Step 3 -->
+<div class="relative flex gap-4 md:gap-10">
+<div class="z-10 flex items-center justify-center w-12 h-12 rounded-full bg-[#35343a] border border-[#51ffb4]/50 shrink-0">
+<span class="text-[#51ffb4] font-bold">3</span>
+</div>
+<div class="flex-grow min-w-0 pt-1">
+<h2 id="verify-your-first-chat" class="text-2xl font-bold text-white mb-4 scroll-mt-28">验证首次对话</h2>
+<p class="text-[#bacbbe] mb-6 leading-relaxed">
+答案先说：安装和配置是否真的成功，只有一个判定标准——一条普通的 hermes 对话能返回有用的回答。跑通这一个回合，安装才算完成；在此之前不要添加 Telegram、定时任务、MCP 或技能等高级功能。
+</p>
+<div class="rounded-xl bg-[#0E0E13] p-6 ghost-border font-mono text-sm group relative overflow-hidden mb-6">
+<div class="absolute top-4 right-4 opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity">
+<button type="button" class="p-2 rounded-lg bg-[#2a292f] hover:bg-[#39383e] transition-colors text-[#51ffb4] copy-btn" data-copy="hermes" aria-label="Copy command" title="Copy to clipboard">
+<span class="material-symbols-outlined text-sm">content_copy</span>
+</button>
+</div>
+<div class="flex gap-1.5 mb-3 border-b border-[#3b4a41]/10 pb-3">
+<div class="w-3 h-3 rounded-full bg-red-500/30"></div>
+<div class="w-3 h-3 rounded-full bg-yellow-500/30"></div>
+<div class="w-3 h-3 rounded-full bg-green-500/30"></div>
+</div>
+<code class="text-[#e4e1e9]">
+<span class="text-[#18E299]">hermes</span>
+</code>
+</div>
+<!-- Worked example -->
+<div class="p-6 rounded-2xl bg-[#1b1b20] ghost-border mb-6">
+<h5 class="text-white font-bold mb-4"> worked 实例：输入 → 检查输出</h5>
+<div class="space-y-3 text-sm leading-relaxed text-[#bacbbe]">
+<p><span class="text-[#51ffb4] font-bold">输入：</span>在 hermes CLI 中发送「用一句话说明什么是环境变量」。</p>
+<p><span class="text-[#51ffb4] font-bold">检查输出：</span>如果配置正确，Hermes 会在几秒内返回一句通顺的中文解释，例如「环境变量是操作系统里保存配置信息的键值对，程序启动时读取它们来决定行为」。看到这样的回答，说明 provider 连接和 API key 都工作正常。</p>
+<p><span class="text-[#51ffb4] font-bold">失败信号：</span>如果返回 401/403，是 API key 有误；如果是连接超时，多半是网络或代理问题；如果提示未配置模型，回到上一步重跑 hermes setup。每次只改一处，再验证一次。</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Done CTA -->
+<div class="p-8 rounded-3xl bg-gradient-to-br from-[#18E299]/10 to-transparent border border-[var(--brand)]/10 mb-16">
+<div class="flex flex-col md:flex-row items-center justify-between gap-6">
+<div>
+<h5 class="text-xl font-bold text-white mb-2">准备好了吗？</h5>
+<p class="text-[#bacbbe] text-sm">开始 7 天入门路径，从零到自动化。</p>
+</div>
+<a href="/zh/7-days/day-1/" class="cta-primary w-full md:w-auto px-10 py-4 text-center uppercase tracking-wider text-sm">
 开始 7 天教程
-</a> </div> </div> </div> </div> </div> <!-- FAQ --> <div class="mt-24 fade-in-up"> <h3 id="setup-faq" class="text-sm font-bold tracking-[0.2em] uppercase text-[#18E299] mb-8 flex items-center gap-3 scroll-mt-28"> <span class="w-12 h-px bg-[var(--brand)]/30"></span>
+</a>
+</div>
+</div>
+<!-- Official docs -->
+<div class="mb-16 fade-in-up">
+<h2 id="official-docs" class="text-sm font-bold tracking-[0.2em] uppercase text-[#18E299] mb-6 flex items-center gap-3 scroll-mt-28">
+<span class="w-12 h-px bg-[var(--brand)]/30"></span>
+官方文档在哪里
+</h2>
+<div class="space-y-4 text-[#bacbbe] leading-relaxed">
+<p>答案先说：Hermes Agent 的官方文档位于 hermes-agent.nousresearch.com，其中 CLI 参考页（docs/reference/cli-commands/）列出全部子命令。本站是社区驱动的中文入门指南，命令均与官方 CLI 参考逐一核对（最近核对日期：2026-07-09），但遇到命令行为与本文不符时，一律以官方文档为准。</p>
+<p>怎么用最高效：安装和首聊阶段只看本页即可；需要查某个子命令的参数（例如 hermes sessions、hermes gateway）时直接查官方 CLI 参考；遇到本站未覆盖的报错，先搜官方文档，再回本站 FAQ 找中文排错方案。建议把官方文档链接加入书签，本站负责「从零跑通」，官方文档负责「每个命令的完整语义」，两者分工明确，不必来回切换。</p>
+</div>
+</div>
+<!-- Uninstall -->
+<div class="mb-16 fade-in-up">
+<h2 id="uninstall-hermes-agent" class="text-sm font-bold tracking-[0.2em] uppercase text-[#18E299] mb-6 flex items-center gap-3 scroll-mt-28">
+<span class="w-12 h-px bg-[var(--brand)]/30"></span>
+卸载 Hermes Agent
+</h2>
+<div class="space-y-4 text-[#bacbbe] leading-relaxed">
+<p>答案先说：执行 hermes uninstall 即可移除程序本体。它会删除安装的可执行文件和运行时，但默认保留 ~/.hermes/ 目录下的配置、会话历史和 API key，方便你日后重装时直接复用。如果想彻底清理，再手动删除该目录。</p>
+<div class="rounded-xl bg-[#0E0E13] p-4 ghost-border font-mono text-sm flex items-center justify-between">
+<code class="text-[#e4e1e9]"><span class="text-[#18E299]">hermes</span> uninstall</code>
+<button type="button" class="p-2 rounded-lg bg-[#2a292f] hover:bg-[#39383e] transition-colors text-[#51ffb4] copy-btn" data-copy="hermes uninstall" aria-label="Copy command" title="Copy to clipboard">
+<span class="material-symbols-outlined text-sm">content_copy</span>
+</button>
+</div>
+<p>两个注意点：其一，卸载不会自动撤销你在 provider 后台创建的 API key，如果不再使用，记得去 provider 控制台吊销，避免密钥残留；其二，如果你只重装、不换机器，保留 ~/.hermes/ 可以省去重新配置，重装后运行 hermes 即可沿用上次的 provider 设置。在 Termux 上卸载前如遇进程占用，先退出所有 hermes 会话再执行。</p>
+</div>
+</div>
+<!-- Workspace -->
+<div class="mb-16 fade-in-up">
+<h2 id="hermes-workspace" class="text-sm font-bold tracking-[0.2em] uppercase text-[#18E299] mb-6 flex items-center gap-3 scroll-mt-28">
+<span class="w-12 h-px bg-[var(--brand)]/30"></span>
+工作区是什么以及如何打开
+</h2>
+<div class="space-y-4 text-[#bacbbe] leading-relaxed">
+<p>答案先说：工作区（workspace）是 Hermes 存放会话、记忆和项目相关文件的目录，默认在 ~/.hermes/ 下。它和安装目录是两回事——安装目录是程序本体，工作区是你的数据。卸载重装时保留工作区，你的历史会话就不会丢。</p>
+<p>如何打开：在终端执行 ls ~/.hermes/ 即可查看内容；会话记录、配置文件和各 profile 的数据都在其中。想修改配置时，建议优先用 hermes setup 或 hermes model 这类命令，让 Hermes 自己维护文件格式，只在明确知道目的时才手动编辑。开始新项目时，可以在项目目录下启动 hermes，让会话围绕该项目的文件工作；查询当前 profile 对应的路径，用 hermes sessions list 也能帮你确认会话归属。日常只需要记住一件事：程序坏了可以卸载重装，工作区数据要自己备份。</p>
+</div>
+</div>
+<!-- Setup vs quickstart -->
+<div class="mb-16 fade-in-up">
+<h2 id="setup-vs-quickstart" class="text-sm font-bold tracking-[0.2em] uppercase text-[#18E299] mb-6 flex items-center gap-3 scroll-mt-28">
+<span class="w-12 h-px bg-[var(--brand)]/30"></span>
+Setup 与快速上手：该跟随哪个页面
+</h2>
+<div class="space-y-4 text-[#bacbbe] leading-relaxed">
+<p>答案先说：从未安装过 Hermes、或换了一台新机器，跟随本页 /zh/setup/；已经装好、只想尽快体验一次对话的最短路径，跟随 <a href="/zh/quickstart/" class="text-[#51ffb4] underline">/zh/quickstart/</a> 快速上手。两页不重复：setup 覆盖全平台安装、前置条件、卸载、工作区与排错；quickstart 假设环境已就绪，只保留最少步骤。</p>
+<p>判断方法很简单：如果 hermes 命令在你终端里还不存在，留在本页从「安装 Hermes Agent」开始；如果已经能进入 CLI、只想跑通一次对话或跳过详细讲解，直接去快速上手页。跑通之后想系统学习，进入 <a href="/zh/7-days/day-1/" class="text-[#51ffb4] underline" data-track-event="next_day_click">7 天教程第 1 天</a>。三条路径共用同一套命令，无论从哪里开始，最终状态一致：hermes 可用、provider 已配置、首聊有回答。</p>
+</div>
+</div>
+<!-- FAQ -->
+<div class="mt-24 fade-in-up">
+<h2 id="setup-faq" class="text-sm font-bold tracking-[0.2em] uppercase text-[#18E299] mb-8 flex items-center gap-3 scroll-mt-28">
+<span class="w-12 h-px bg-[var(--brand)]/30"></span>
 常见问题
-</h3> <div class="space-y-4"> <details class="group p-6 rounded-2xl bg-[#1b1b20] ghost-border cursor-pointer"> <summary class="flex items-center justify-between list-none"> <span class="font-semibold text-white">安装脚本报错怎么办？</span> <span class="material-symbols-outlined text-[#51ffb4] group-open:rotate-180 transition-transform">expand_more</span> </summary> <div class="mt-4 text-[#bacbbe] text-sm leading-relaxed">
+</h2>
+<div class="space-y-4">
+<details class="group p-6 rounded-2xl bg-[#1b1b20] ghost-border cursor-pointer">
+<summary class="flex items-center justify-between list-none">
+<span class="font-semibold text-white">安装脚本报错怎么办？</span>
+<span class="material-symbols-outlined text-[#51ffb4] group-open:rotate-180 transition-transform">expand_more</span>
+</summary>
+<div class="mt-4 text-[#bacbbe] text-sm leading-relaxed">
 检查网络是否能访问 GitHub。如不能，尝试 <code class="text-[#18E299] font-mono px-1.5 py-0.5 bg-[var(--brand)]/5 rounded">pip install hermes-agent</code> 直接安装。Python 版本需 ≥ 3.10。
-</div> </details> <details class="group p-6 rounded-2xl bg-[#1b1b20] ghost-border cursor-pointer"> <summary class="flex items-center justify-between list-none"> <span class="font-semibold text-white">如何卸载 Hermes Agent？</span> <span class="material-symbols-outlined text-[#859589] group-open:rotate-180 transition-transform">expand_more</span> </summary> <div class="mt-4 text-[#bacbbe] text-sm leading-relaxed">
-执行 <code class="text-[#18E299] font-mono px-1.5 py-0.5 bg-[var(--brand)]/5 rounded">hermes uninstall</code> 即可完整清理。配置文件保留在 ~/.hermes/，可手动删除。
-</div> </details> <details class="group p-6 rounded-2xl bg-[#1b1b20] ghost-border cursor-pointer"> <summary class="flex items-center justify-between list-none"> <span class="font-semibold text-white">支持哪些操作系统？</span> <span class="material-symbols-outlined text-[#859589] group-open:rotate-180 transition-transform">expand_more</span> </summary> <div class="mt-4 text-[#bacbbe] text-sm leading-relaxed">
+</div>
+</details>
+<details class="group p-6 rounded-2xl bg-[#1b1b20] ghost-border cursor-pointer">
+<summary class="flex items-center justify-between list-none">
+<span class="font-semibold text-white">支持哪些操作系统？</span>
+<span class="material-symbols-outlined text-[#859589] group-open:rotate-180 transition-transform">expand_more</span>
+</summary>
+<div class="mt-4 text-[#bacbbe] text-sm leading-relaxed">
 Linux、macOS、Windows WSL2、Android Termux。Windows 原生不支持。
-</div> </details> </div> </div></div>
+</div>
+</details>
+</div>
+</div>
+</div>
