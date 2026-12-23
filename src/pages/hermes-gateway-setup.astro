@@ -1,0 +1,145 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+
+const title = 'Hermes Gateway Setup: Telegram, Discord, and Slack — hermes101';
+const description = 'Connect Hermes Agent to Telegram, Discord, or Slack after verifying CLI chat, then test from your phone and troubleshoot authentication and connection errors.';
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Article',
+      headline: title,
+      description,
+      mainEntityOfPage: 'https://hermes101.dev/hermes-gateway-setup/',
+      author: { '@type': 'Organization', name: 'hermes101.dev', url: 'https://hermes101.dev' },
+      citation: 'https://hermes-agent.nousresearch.com/docs'
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Hermes Agent Tutorial', item: 'https://hermes101.dev/' },
+        { '@type': 'ListItem', position: 2, name: 'Quickstart', item: 'https://hermes101.dev/quickstart/' },
+        { '@type': 'ListItem', position: 3, name: 'Gateway Setup', item: 'https://hermes101.dev/hermes-gateway-setup/' }
+      ]
+    }
+  ]
+};
+---
+
+<Layout lang="en" canonicalPath="/hermes-gateway-setup" title={title} description={description} schema={schema}>
+  <Nav lang="en" />
+  <main class="pt-28 pb-24 min-h-screen">
+    <article class="max-w-4xl mx-auto px-5 text-[#d8e2dc]">
+      <nav class="text-sm mb-8 text-[#9fb3a8]" aria-label="Breadcrumb">
+        <a class="hover:text-[#51FFB4]" href="/quickstart">Quickstart</a> <span class="mx-2">/</span> <span>Gateway setup</span>
+      </nav>
+      <h1 class="text-3xl md:text-5xl font-black text-white leading-tight mb-5">Connect Hermes Agent to Telegram, Discord, or Slack</h1>
+      <p class="text-lg leading-relaxed text-[#bacbbe] mb-8">Use Hermes Agent from your phone through a messaging platform after its basic command-line chat already works. This guide covers the connection sequence and safe troubleshooting; it does not cover Docker deployment.</p>
+
+      <section class="rounded-2xl border border-[#51FFB4]/50 bg-[#51FFB4]/10 p-6 md:p-8 mb-12">
+        <p class="text-xs font-bold tracking-widest uppercase text-[#51FFB4] mb-3">Required before you start</p>
+        <h2 class="text-2xl font-bold text-white mb-3">Verify basic CLI chat first</h2>
+        <p class="leading-relaxed mb-4">Open a normal Hermes CLI session and get one complete, correct reply from your chosen model provider. Only then add the gateway. A broken provider key, model selection, network connection, or local install will still fail through Telegram, Discord, or Slack—and gateway logs can hide the original cause.</p>
+        <p class="leading-relaxed mb-4">If installation is incomplete, use the <a class="text-[#51FFB4] underline" href="/setup">installation guide</a>. If installation works but a first chat does not, follow the <a class="text-[#51FFB4] underline" href="/quickstart">quickstart chat and troubleshooting steps</a>. Return here only after CLI chat succeeds consistently.</p>
+        <ul class="list-disc pl-5 space-y-2 text-sm">
+          <li>CLI starts without an installation or dependency error.</li>
+          <li>A short prompt receives a complete model response.</li>
+          <li>The same provider credentials and model you intend to use in the gateway work in that CLI session.</li>
+        </ul>
+      </section>
+
+      <section class="mb-12">
+        <h2 class="text-2xl font-bold text-white mb-4">Understand the connection before creating credentials</h2>
+        <p class="leading-relaxed mb-4">A platform bot receives messages and passes them to Hermes Agent’s gateway, which sends replies back through that platform. The messaging bot is not the model provider: you still need a working model configuration, and the gateway process must remain running and reachable wherever its platform connection requires it.</p>
+        <p class="leading-relaxed mb-4">Gateway commands, configuration keys, supported transports, and pairing flows can change between Hermes Agent releases. Do not guess from an older tutorial. Use the <a class="text-[#51FFB4] underline" href="https://hermes-agent.nousresearch.com/docs" target="_blank" rel="noopener noreferrer">official Hermes Agent documentation</a> and your installed release’s gateway help for the exact configuration and start procedure. Store tokens in the documented secret mechanism or environment, never in a public repository, screenshot, or group chat.</p>
+        <p class="leading-relaxed">After saving platform and gateway settings, start or restart the gateway using the documented procedure, keep its terminal or service running, and watch the startup log. Confirm that it reports the intended platform as connected or ready before sending test messages.</p>
+      </section>
+
+      <section class="space-y-8 mb-12">
+        <div class="rounded-2xl border border-white/10 bg-white/[0.03] p-6 md:p-8">
+          <h2 class="text-2xl font-bold text-white mb-4">Telegram</h2>
+          <ol class="list-decimal pl-5 space-y-3 leading-relaxed">
+            <li><strong class="text-white">Create the bot:</strong> In Telegram, use BotFather’s bot-creation flow. Choose a clear name and username, then copy the bot token privately.</li>
+            <li><strong class="text-white">Configure Hermes:</strong> Enter that token in the Telegram section of the documented gateway configuration. Follow the current official instructions for enabling the platform and restarting the gateway.</li>
+            <li><strong class="text-white">Pair or allowlist:</strong> Open a private chat with the bot and send the message required by the documented pairing or authorization flow. If Hermes uses an allowlist of numeric user IDs, obtain your own ID with a method recommended by current documentation and add only the people you trust. Complete any pairing-code approval step shown by Hermes.</li>
+            <li><strong class="text-white">Test from your phone:</strong> Send a short, unique prompt from a private chat. Then, only if you need group use, add the bot to a test group and check BotFather privacy settings, group permissions, and the gateway’s group-mention rules. A bot that answers privately but not in a group is usually responding to privacy or group-access settings, not failing model generation.</li>
+          </ol>
+          <p class="mt-4 text-sm text-[#bacbbe]">Never forward the bot token. Revoke and replace it with BotFather if it is exposed.</p>
+        </div>
+
+        <div class="rounded-2xl border border-white/10 bg-white/[0.03] p-6 md:p-8">
+          <h2 class="text-2xl font-bold text-white mb-4">Discord</h2>
+          <ol class="list-decimal pl-5 space-y-3 leading-relaxed">
+            <li><strong class="text-white">Create the application:</strong> In the Discord Developer Portal, create an application, open its Bot section, and create or reset a bot token. Keep the token secret.</li>
+            <li><strong class="text-white">Invite with minimum permissions:</strong> Generate an installation or OAuth2 bot invite for the correct guild. Grant only the permissions needed to view relevant channels and send replies; add message-content or other privileged intents in the Developer Portal only when your Hermes configuration and documented behavior require them.</li>
+            <li><strong class="text-white">Configure and start:</strong> Put the bot token in Hermes’s Discord gateway settings, follow the documented configuration keys for intents, channels, or guild restrictions, and restart the gateway. Check the startup log for a successful Discord login.</li>
+            <li><strong class="text-white">Allowlist and test:</strong> Use the documented user or channel allowlist/pairing settings instead of opening the bot to an entire public server. On your phone, mention or message the bot in the configured channel and confirm both that Hermes received the event and that Discord accepted the reply.</li>
+          </ol>
+        </div>
+
+        <div class="rounded-2xl border border-white/10 bg-white/[0.03] p-6 md:p-8">
+          <h2 class="text-2xl font-bold text-white mb-4">Slack</h2>
+          <ol class="list-decimal pl-5 space-y-3 leading-relaxed">
+            <li><strong class="text-white">Create the Slack app:</strong> From the Slack API app console, create an app for your workspace and configure the bot user.</li>
+            <li><strong class="text-white">Scopes, events, and tokens:</strong> Add only the bot scopes required by Hermes’s current Slack documentation, commonly those needed to read and post messages and receive app mentions. Enable the documented event subscriptions or socket-mode settings required by your chosen connection mode. Install the app to the workspace and record the bot token—and the app-level token or signing secret if your configured mode requires it—in the approved Hermes secret settings.</li>
+            <li><strong class="text-white">Configure and restart:</strong> Enable Slack in the gateway configuration, supply every credential required by that mode, and start or restart the gateway. A clean startup is not enough: watch the logs while an event arrives.</li>
+            <li><strong class="text-white">Test from your phone:</strong> Add the bot to a private test channel, send a direct or mention message according to the documented behavior, and verify the reply. Invite additional users only after pairing or allowlisting works as intended.</li>
+          </ol>
+          <p class="mt-4 text-sm text-[#bacbbe]">Slack mode matters: socket mode, HTTP event requests, and their credentials or network reachability are not interchangeable. Follow the exact mode described in the official Hermes gateway reference.</p>
+        </div>
+      </section>
+
+      <section class="mb-12">
+        <h2 class="text-2xl font-bold text-white mb-4">Verify mobile use end to end</h2>
+        <p class="leading-relaxed mb-4">Test on your phone’s mobile network, not only on the same Wi-Fi as the computer running Hermes. Use a prompt with a recognizable phrase or code and check four things:</p>
+        <ol class="list-decimal pl-5 space-y-3 leading-relaxed mb-5">
+          <li>The platform delivers the message to Hermes’s event stream or gateway log.</li>
+          <li>Hermes accepts the sender through pairing or allowlisting.</li>
+          <li>A model request succeeds and returns a complete response.</li>
+          <li>The platform accepts and displays the reply in the expected chat or channel.</li>
+        </ol>
+        <p class="leading-relaxed">For continued use, run the gateway under a supervised service or another process manager supported for your environment so it restarts after a crash or reboot. Confirm that service logs, environment variables, working directory, and secret access are the same as in your successful foreground test. Do not close the only terminal hosting a foreground process and assume it will keep running. Apply security updates and rotate exposed tokens promptly.</p>
+      </section>
+
+      <section class="mb-12">
+        <h2 class="text-2xl font-bold text-white mb-5">Common connection and authentication failures</h2>
+        <div class="space-y-4">
+          <div class="rounded-xl border border-white/10 p-5">
+            <h3 class="font-bold text-white mb-2">No messages appear in gateway logs</h3>
+            <p class="text-sm leading-relaxed">Check that the bot is in the private chat, channel, or server and that the gateway is connected to the correct platform environment. On Discord, verify channel permissions and required intents; on Slack, verify event subscriptions/scopes and reinstall the app after changing permissions; on Telegram, check group privacy and mention rules.</p>
+          </div>
+          <div class="rounded-xl border border-white/10 p-5">
+            <h3 class="font-bold text-white mb-2">Unauthorized, invalid token, or login rejected</h3>
+            <p class="text-sm leading-relaxed">Make sure you copied the bot token, not an application secret, client secret, signing secret, or unrelated platform key. Check for truncation, extra whitespace, quotes, and stale environment overrides. If a token may have leaked, revoke or reset it on the platform and update Hermes rather than merely pasting the old value again.</p>
+          </div>
+          <div class="rounded-xl border border-white/10 p-5">
+            <h3 class="font-bold text-white mb-2">Hermes logs the message but does not answer</h3>
+            <p class="text-sm leading-relaxed">Look for pairing, sender allowlist, guild/channel allowlist, and mention requirements. If authorization passes, test the provider and model again in CLI chat and inspect the model error in gateway logs. Check rate limits and confirm replies are not being sent to another channel or thread.</p>
+          </div>
+          <div class="rounded-xl border border-white/10 p-5">
+            <h3 class="font-bold text-white mb-2">Works on desktop, not from mobile</h3>
+            <p class="text-sm leading-relaxed">A messaging reply does not require your phone to reach your computer directly, so focus on the gateway’s persistent connection and the platform event path. Check for sleeping laptops, suspended processes, expired sessions, and outbound network blocks. For HTTP-based Slack delivery, verify the public callback URL, TLS, and reachability required by that documented mode.</p>
+          </div>
+          <div class="rounded-xl border border-white/10 p-5">
+            <h3 class="font-bold text-white mb-2">Works briefly, then stops after a restart</h3>
+            <p class="text-sm leading-relaxed">Confirm the process supervisor starts the same user, environment, and configuration as your manual run, and that no second gateway instance is consuming the same bot events. Review restart logs and token permissions before changing model settings.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="rounded-2xl border border-white/10 p-6 md:p-8">
+        <h2 class="text-2xl font-bold text-white mb-3">Continue with the learning path</h2>
+        <p class="text-[#bacbbe] mb-5 leading-relaxed">For deeper configuration details, always check the official Hermes Agent docs for your installed version. Keep building your workflow with the quickstart, installation reference, or seven-day guide.</p>
+        <div class="flex flex-wrap gap-3 text-sm font-bold">
+          <a class="px-4 py-2.5 rounded-lg bg-[#51FFB4] text-black hover:opacity-90" href="/quickstart">Quickstart</a>
+          <a class="px-4 py-2.5 rounded-lg border border-white/20 text-white hover:border-[#51FFB4]" href="/setup">Installation guide</a>
+          <a class="px-4 py-2.5 rounded-lg border border-white/20 text-white hover:border-[#51FFB4]" href="/7-days">7-day tutorial</a>
+          <a class="px-4 py-2.5 rounded-lg border border-white/20 text-white hover:border-[#51FFB4]" href="https://hermes-agent.nousresearch.com/docs" target="_blank" rel="noopener noreferrer">Official Hermes Agent docs</a>
+        </div>
+      </section>
+    </article>
+  </main>
+  <Footer lang="en" />
+</Layout>
