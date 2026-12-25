@@ -15,7 +15,7 @@ const path = canonicalPath || Astro.url.pathname;
 const normalizedPath = path.endsWith('/') ? path : `${path}/`;
 const canonical = new URL(normalizedPath, Astro.site).toString();
 const isZh = normalizedPath === '/zh/' || normalizedPath.startsWith('/zh/');
-const pairedPath = isZh ? normalizedPath.replace(/^\/, '') || '/' : `/zh${normalizedPath}`;
+const pairedPath = isZh ? normalizedPath.replace(/^\//, '') || '/' : `/zh${normalizedPath}`;
 const localizedPaths = new Set([
   '/',
   '/setup/',
@@ -31,7 +31,7 @@ const localizedPaths = new Set([
   '/migrate/',
   '/faq/',
 ]);
-const rootPath = isZh ? (normalizedPath.replace(/^\/, '') || '/') : normalizedPath;
+const rootPath = isZh ? (normalizedPath.replace(/^\//, '') || '/') : normalizedPath;
 const hasLocalizedPair = hasAlternate || localizedPaths.has(rootPath);
 const alternates = hasLocalizedPair ? [
   { lang: 'en', href: new URL(isZh ? pairedPath : normalizedPath, Astro.site).toString() },
