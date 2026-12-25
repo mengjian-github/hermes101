@@ -1,0 +1,96 @@
+---
+import { siteConfig } from '../config/site.ts';
+
+// Build-time gate: analytics is initialized only for the production build.
+// The client never sees this component's output; it returns null.
+const isProduction = import.meta.env.PUBLIC_BUILD_ENV === 'production';
+const analyticsTags = siteConfig.analyticsTags;
+---
+
+<script
+  define:vars={{ isProduction, analyticsTags }}
+>
+  // Renders no visible output. On production only, load each configured tag once.
+  function loadAnalytics() {
+    if (!isProduction) return;
+
+    var head = document.head;
+    if (!head) return;
+
+    var w = window;
+
+    function alreadyLoaded(key) {
+      return w.__shipsiteAnalyticsLoaded && w.__shipsiteAnalyticsLoaded[key];
+    }
+    function markLoaded(key) {
+      w.__shipsiteAnalyticsLoaded = w.__shipsiteAnalyticsLoaded || {};
+      w.__shipsiteAnalyticsLoaded[key] = true;
+    }
+
+    function appendScript(src, configure) {
+      var script = document.createElement('script');
+      script.src = src;
+      script.async = true;
+      if (typeof configure === 'function') configure(script);
+      head.appendChild(script);
+    }
+
+    // GA4 — shared dataLayer + gtag bootstrap, then the gtag/js loader.
+    if (analyticsTags && analyticsTags.ga4 && !alreadyLoaded('ga4')) {
+      var ga4 = analyticsTags.ga4;
+      markLoaded('ga4');
+      w.dataLayer = w.dataLayer || [];
+      w.gtag = function () {
+        w.dataLayer.push(arguments);
+      };
+      w.gtag('js', new Date());
+      w.gtag('config', ga4);
+      appendScript('https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(ga4));
+    }
+
+    // Clarity — q-queue bootstrap, then the tag loader.
+    if (analyticsTags && analyticsTags.clarity && !alreadyLoaded('clarity')) {
+      var clarityId = analyticsTags.clarity;
+      markLoaded('clarity');
+      w.clarity = w.clarity || function () {
+        w.clarity.q = w.clarity.q || [];
+        w.clarity.q.push(arguments);
+      };
+      appendScript('https://www.clarity.ms/tag/' + encodeURIComponent(clarityId));
+    }
+
+    // Google Tag Manager — shared dataLayer push, then gtm.js?id=.
+    if (analyticsTags && analyticsTags.gtm && !alreadyLoaded('gtm')) {
+      var gtmId = analyticsTags.gtm;
+      markLoaded('gtm');
+      w.dataLayer = w.dataLayer || [];
+      w.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
+      appendScript('https://www.googletagmanager.com/gtm.js?id=' + encodeURIComponent(gtmId));
+    }
+
+    // Cloudflare Web Analytics — beacon token as data-cf-beacon.
+    if (analyticsTags && analyticsTags.cloudflare && !alreadyLoaded('cloudflare')) {
+      var cfToken = analyticsTags.cloudflare;
+      markLoaded('cloudflare');
+      appendScript('https://static.cloudflareinsights.com/beacon.min.js', function (script) {
+        script.setAttribute('data-cf-beacon', JSON.stringify({ token: cfToken }));
+      });
+    }
+
+    // Plausible — src and domain come from the config, never hardcoded.
+    if (
+      analyticsTags &&
+      analyticsTags.plausible &&
+      analyticsTags.plausible.src &&
+      analyticsTags.plausible.domain &&
+      !alreadyLoaded('plausible')
+    ) {
+      markLoaded('plausible');
+      appendScript(analyticsTags.plausible.src, function (script) {
+        script.setAttribute('data-domain', analyticsTags.plausible.domain);
+      });
+    }
+  }
+
+  loadAnalytics();
+</script>
