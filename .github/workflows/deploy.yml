@@ -21,6 +21,8 @@ jobs:
 
       - run: npm ci
       - run: npm run build
+        env:
+          NEXT_PUBLIC_BUILD_ENV: production
 
       - uses: cloudflare/wrangler-action@v3
         with:
