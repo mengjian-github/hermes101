@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import Analytics from '../components/Analytics.astro';
 export interface Props {
   title: string;
   description: string;
@@ -14,7 +15,7 @@ const path = canonicalPath || Astro.url.pathname;
 const normalizedPath = path.endsWith('/') ? path : `${path}/`;
 const canonical = new URL(normalizedPath, Astro.site).toString();
 const isZh = normalizedPath === '/zh/' || normalizedPath.startsWith('/zh/');
-const pairedPath = isZh ? normalizedPath.replace(/^\/zh/, '') || '/' : `/zh${normalizedPath}`;
+const pairedPath = isZh ? normalizedPath.replace(/^\/, '') || '/' : `/zh${normalizedPath}`;
 const localizedPaths = new Set([
   '/',
   '/setup/',
@@ -30,7 +31,7 @@ const localizedPaths = new Set([
   '/migrate/',
   '/faq/',
 ]);
-const rootPath = isZh ? (normalizedPath.replace(/^\/zh/, '') || '/') : normalizedPath;
+const rootPath = isZh ? (normalizedPath.replace(/^\/, '') || '/') : normalizedPath;
 const hasLocalizedPair = hasAlternate || localizedPaths.has(rootPath);
 const alternates = hasLocalizedPair ? [
   { lang: 'en', href: new URL(isZh ? pairedPath : normalizedPath, Astro.site).toString() },
@@ -39,13 +40,6 @@ const alternates = hasLocalizedPair ? [
 ] : [
   { lang: 'x-default', href: canonical },
 ];
-// Public analytics identifiers for the dedicated hermes101.dev properties.
-// Env overrides keep preview/staging flexible, but production deploys should not
-// silently drop analytics if Cloudflare Pages build env vars are unavailable.
-const ga4MeasurementId = import.meta.env.PUBLIC_GA4_MEASUREMENT_ID || 'G-FDGWTRC2MF';
-const clarityProjectId = import.meta.env.PUBLIC_CLARITY_PROJECT_ID || 'x1tz4iudu9';
-const plausibleDomain = import.meta.env.PUBLIC_PLAUSIBLE_DOMAIN || 'hermes101.dev';
-const plausibleHost = (import.meta.env.PUBLIC_PLAUSIBLE_HOST || 'https://plausible.shipsolo.io').replace(/\/$/, '');
 ---
 <!DOCTYPE html>
 <html lang={lang} class="dark">
@@ -73,35 +67,13 @@ const plausibleHost = (import.meta.env.PUBLIC_PLAUSIBLE_HOST || 'https://plausib
   <meta property="og:url" content={canonical} />
   <meta property="og:image" content={new URL('/og-image.png', Astro.site).toString()} />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@hermes101" />
   <meta name="twitter:title" content={title} />
   <meta name="twitter:description" content={description} />
   <meta name="twitter:image" content={new URL('/og-image.png', Astro.site).toString()} />
 
-  <!-- Paid-readiness analytics: IDs are injected at build time; no ad accounts or spend are mutated. -->
-  {ga4MeasurementId && (
-    <>
-      <script async src={`https://www.googletagmanager.com/gtag/js?id=${ga4MeasurementId}`}></script>
-      <script is:inline define:vars={{ ga4MeasurementId }}>
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        window.gtag = window.gtag || gtag;
-        gtag('js', new Date());
-        gtag('config', ga4MeasurementId, { send_page_view: true });
-      </script>
-    </>
-  )}
-  {plausibleDomain && (
-    <script defer data-domain={plausibleDomain} src={`${plausibleHost}/js/script.tagged-events.js`}></script>
-  )}
-  {clarityProjectId && (
-    <script is:inline define:vars={{ clarityProjectId }}>
-      (function(c,l,a,r,i,t,y){
-        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-      })(window, document, "clarity", "script", clarityProjectId);
-    </script>
-  )}
+  <!-- Production analytics tags: configured once in src/config/site.ts, loaded only in production builds. -->
+  <Analytics />
 
   <!-- Schema.org -->
   {schema && (
@@ -132,12 +104,11 @@ const plausibleHost = (import.meta.env.PUBLIC_PLAUSIBLE_HOST || 'https://plausib
     document.querySelectorAll('.accordion-header').forEach(function(btn) {
       btn.addEventListener('click', function() {
         var item = btn.closest('.accordion-item');
-        if (!item) return;
         var body = item.querySelector('.accordion-body');
-        var icon = btn.querySelector('.accordion-icon');
+        var icon = item.querySelector('.accordion-icon');
         var willOpen = body && body.classList.contains('hidden');
         if (body) body.classList.toggle('hidden');
-        if (icon) icon.style.transform = (body && !body.classList.contains('hidden')) ? 'rotate(180deg)' : '';
+        if (icon) icon.style.transform = willOpen ? 'rotate(180deg)' : '';
         if (willOpen && window.hermes101Analytics && typeof window.hermes101Analytics.track === 'function') {
           window.hermes101Analytics.track('faq_expand', {
             page_location: window.location.href,
@@ -166,11 +137,11 @@ const plausibleHost = (import.meta.env.PUBLIC_PLAUSIBLE_HOST || 'https://plausib
     document.querySelectorAll('.check-item').forEach(function(item) {
       item.addEventListener('click', function() {
         var box = item.querySelector('.check-box');
-        if (!box) return;
         var text = item.querySelector('.check-text');
         var checked = box.dataset.checked === 'true';
         box.dataset.checked = checked ? 'false' : 'true';
         box.classList.toggle('checked', !checked);
+        if (text) text.classList.toggle('line-through', !checked);
         if (!checked) {
           box.style.background = 'var(--brand)';
           box.style.borderColor = 'var(--brand)';
@@ -235,9 +206,7 @@ const plausibleHost = (import.meta.env.PUBLIC_PLAUSIBLE_HOST || 'https://plausib
       if (!btn.getAttribute('title')) btn.setAttribute('title', 'Copy to clipboard');
       if (!btn.dataset.originalHtml) btn.dataset.originalHtml = btn.innerHTML;
       if (!btn.dataset.originalAriaLabel) btn.dataset.originalAriaLabel = btn.getAttribute('aria-label') || 'Copy command';
-      btn.setAttribute('aria-live', 'polite');
-      btn.setAttribute('aria-atomic', 'true');
-
+      if (!btn.getAttribute('aria-live')) btn.setAttribute('aria-live', 'polite');
       btn.addEventListener('click', function(e) {
         e.preventDefault();
         e.stopPropagation();
@@ -247,37 +216,30 @@ const plausibleHost = (import.meta.env.PUBLIC_PLAUSIBLE_HOST || 'https://plausib
         if (!text) { btn._copying = false; return; }
         var isChineseLabel = /[\u3400-\u9fff]/.test(btn.dataset.originalAriaLabel || '');
 
-        function inferCopyEvent() {
+        function inferEvent() {
           if (btn.dataset.trackEvent) return btn.dataset.trackEvent;
           if (text.indexOf('install.sh') !== -1 || text.indexOf('install.ps1') !== -1) return 'install_command_copy';
           if (text.indexOf('hermes setup') === 0 || text.indexOf('hermes model') === 0) return 'setup_command_copy';
           if (text === 'hermes') return 'first_chat_command_copy';
-          if (text.indexOf('provider/model') !== -1) return 'first_chat_prompt_copy';
+          if (text.indexOf('hermes doctor') === 0) return 'setup_command_copy';
+          if (text.indexOf('hermes ') === 0) return 'command_copy';
           return 'command_copy';
         }
 
-        var copyEvent = inferCopyEvent();
+        var event = inferEvent();
 
-        function trackCopyResult(success, method) {
-          try {
-            if (window.hermes101Analytics && typeof window.hermes101Analytics.track === 'function') {
-              window.hermes101Analytics.track(success ? copyEvent : 'command_copy_failed', {
-                page_location: window.location.href,
-                page_path: window.location.pathname,
-                copied_text: text.slice(0, 200),
-                copy_surface: btn.closest('section, article, main') ? 'content' : 'unknown',
-                copy_success: success,
-                copy_method: method,
-                intended_event: copyEvent
-              });
-            }
-          } catch (err) {
-            if (window.console && console.error) console.error('copy tracking error', err);
+        function showCopyResult(iconText, label, color, success, method) {
+          if (window.hermes101Analytics && typeof window.hermes101Analytics.track === 'function') {
+            window.hermes101Analytics.track(event, {
+              page_location: window.location.href,
+              page_path: window.location.pathname,
+              copied_text: text.slice(0, 200),
+              copy_surface: btn.closest('section, article, main') ? 'content' : 'unknown',
+              copy_success: success,
+              copy_method: method,
+              intended_event: event
+            });
           }
-        }
-
-        function showResult(iconText, label, color, success, method) {
-          trackCopyResult(success, method);
           btn.innerHTML = '<span class="material-symbols-outlined text-sm" style="color:' + color + ';">' + iconText + '</span>';
           if (label) btn.setAttribute('aria-label', label);
           btn.style.opacity = '0.9';
@@ -290,35 +252,31 @@ const plausibleHost = (import.meta.env.PUBLIC_PLAUSIBLE_HOST || 'https://plausib
         }
 
         function doCopy() {
-          try {
-            if (navigator.clipboard && navigator.clipboard.writeText) {
-              navigator.clipboard.writeText(text).then(function() {
-                showResult('check', isChineseLabel ? '已复制' : 'Copied', '#51FFB4', true, 'clipboard');
-              }).catch(function() { fallbackCopy(); });
-            } else { fallbackCopy(); }
-          } catch (err) {
-            fallbackCopy();
-          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(function() {
+              showCopyResult('check', isChineseLabel ? '已复制' : 'Copied', '#51FFB4', true, 'clipboard');
+            }).catch(function() { fallbackCopy(); });
+          } else { fallbackCopy(); }
         }
 
         function fallbackCopy() {
-          var ta = document.createElement('textarea');
-          ta.value = text;
-          ta.setAttribute('aria-hidden', 'true');
-          ta.style.position = 'fixed';
-          ta.style.opacity = '0';
-          ta.style.pointerEvents = 'none';
-          document.body.appendChild(ta);
-          ta.select();
+          var textarea = document.createElement('textarea');
+          textarea.value = text;
+          textarea.setAttribute('aria-hidden', 'true');
+          textarea.style.position = 'fixed';
+          textarea.style.opacity = '0';
+          textarea.style.pointerEvents = 'none';
+          document.body.appendChild(textarea);
+          textarea.select();
           try {
             if (document.execCommand('copy')) {
-              showResult('check', isChineseLabel ? '已复制' : 'Copied', '#51FFB4', true, 'execCommand');
-            } else { throw new Error('execCommand failed'); }
+              showCopyResult('check', isChineseLabel ? '已复制' : 'Copied', '#51FFB4', true, 'execCommand');
+            } else { showCopyResult('error', isChineseLabel ? '复制失败' : 'Copy failed', '#FFB962', false, 'execCommand'); }
           } catch (err) {
-            showResult('error', isChineseLabel ? '复制失败' : 'Copy failed', '#FFB962', false, 'execCommand');
+            showCopyResult('error', isChineseLabel ? '复制失败' : 'Copy failed', '#FFB962', false, 'execCommand');
             if (window.console && console.error) console.error('Copy failed:', err);
           }
-          try { document.body.removeChild(ta); } catch (e) {}
+          try { document.body.removeChild(textarea); } catch (e) {}
         }
 
         doCopy();
@@ -329,11 +287,11 @@ const plausibleHost = (import.meta.env.PUBLIC_PLAUSIBLE_HOST || 'https://plausib
     document.querySelectorAll('.trouble-header').forEach(function(btn) {
       btn.addEventListener('click', function() {
         var item = btn.closest('.trouble-item');
-        if (!item) return;
         var body = item.querySelector('.trouble-body');
-        var arrow = btn.querySelector('.trouble-arrow');
+        var icon = item.querySelector('.trouble-arrow');
+        var willOpen = body && body.classList.contains('hidden');
         if (body) body.classList.toggle('hidden');
-        if (arrow) arrow.style.transform = (body && !body.classList.contains('hidden')) ? 'rotate(180deg)' : '';
+        if (icon) icon.style.transform = willOpen ? 'rotate(180deg)' : '';
       });
     });
 
@@ -450,7 +408,6 @@ const plausibleHost = (import.meta.env.PUBLIC_PLAUSIBLE_HOST || 'https://plausib
         }
       }
 
-
       var utms = currentUtms();
       decorateInternalLinks(utms);
       track('tutorial_page_view', Object.assign({
@@ -467,10 +424,10 @@ const plausibleHost = (import.meta.env.PUBLIC_PLAUSIBLE_HOST || 'https://plausib
       var scrollMilestones = { 50: false, 90: false };
       window.addEventListener('scroll', function() {
         var doc = document.documentElement;
-        var max = Math.max(1, doc.scrollHeight - window.innerHeight);
-        var pct = Math.round((window.scrollY / max) * 100);
+        var max = doc.scrollHeight - window.innerHeight;
+        var pct = max > 0 ? Math.round((window.scrollY / max) * 100) : 100;
         [50, 90].forEach(function(mark) {
-          if (!scrollMilestones[mark] && pct >= mark) {
+          if (pct >= mark && !scrollMilestones[mark]) {
             scrollMilestones[mark] = true;
             track('scroll_depth', {
               page_location: window.location.href,
@@ -495,9 +452,9 @@ const plausibleHost = (import.meta.env.PUBLIC_PLAUSIBLE_HOST || 'https://plausib
       var buttons = document.querySelectorAll('[data-tab]');
       buttons.forEach(function(b) {
         if (b.dataset.tab === tab) {
-          b.className = 'pb-4 text-[#51ffb4] font-bold border-b-2 border-[#51ffb4] transition-all whitespace-nowrap';
+          b.className = 'pb-4 font-bold border-b-2 text-[#51ffb4] transition-all whitespace-nowrap';
         } else {
-          b.className = 'pb-4 text-[#bacbbe] font-medium hover:text-white transition-all whitespace-nowrap';
+          b.className = 'pb-4 font-medium text-[#bacbbe] hover:text-white transition-all whitespace-nowrap';
         }
       });
       var panels = document.querySelectorAll('[data-panel]');
