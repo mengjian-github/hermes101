@@ -107,6 +107,25 @@ const plausibleHost = (import.meta.env.PUBLIC_PLAUSIBLE_HOST || 'https://plausib
   {schema && (
     <script type="application/ld+json" set:html={JSON.stringify(schema)} />
   )}
+  <script is:inline>
+  (function () {
+    try {
+      var nav = navigator;
+      if (nav.doNotTrack === '1' || nav.globalPrivacyControl) return;
+      var props = { entrance: true };
+      if (document.referrer) {
+        try {
+          var rh = new URL(document.referrer).hostname.toLowerCase();
+          if (rh && rh !== location.hostname.toLowerCase()) props.referrer = rh;
+        } catch (e) {}
+      }
+      var payload = JSON.stringify({ name: 'page_view', path: location.pathname, props: props, sid: '' });
+      var blob = new Blob([payload], { type: 'application/json' });
+      if (nav.sendBeacon && nav.sendBeacon('/api/_site/events', blob)) return;
+      fetch('/api/_site/events', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: payload, keepalive: true }).catch(function () {});
+    } catch (e) {}
+  })();
+  </script>
 </head>
 <body class="antialiased">
   <slot />
