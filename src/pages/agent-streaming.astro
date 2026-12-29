@@ -1,0 +1,158 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import CodeBlock from '../components/CodeBlock.astro';
+import CheckItem from '../components/CheckItem.astro';
+import Accordion from '../components/Accordion.astro';
+
+const title = "Hermes Agent Streaming: Enable and Verify Incremental Replies — hermes101";
+const description = "Enable Hermes Agent streaming output, verify that replies arrive incrementally token by token, and fix buffered-output issues in terminals and gateway channels.";
+const schema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "HowTo",
+      "name": "Hermes Agent Streaming Guide",
+      "description": description,
+      "dateModified": "2026-12-20",
+      "totalTime": "PT10M",
+      "tool": [{ "@type": "HowToTool", "name": "Terminal" }],
+      "step": [
+        { "@type": "HowToStep", "position": 1, "name": "Verify CLI chat works", "url": "https://hermes101.dev/agent-streaming/#prerequisites", "text": "Confirm a plain Hermes CLI chat returns a useful answer before changing streaming settings." },
+        { "@type": "HowToStep", "position": 2, "name": "Enable streaming", "url": "https://hermes101.dev/agent-streaming/#enable-streaming", "text": "Turn streaming on in Hermes config or with hermes config set streaming true." },
+        { "@type": "HowToStep", "position": 3, "name": "Verify incremental replies", "url": "https://hermes101.dev/agent-streaming/#verify-incremental-replies", "text": "Send a long prompt and confirm output appears progressively instead of one final block." },
+        { "@type": "HowToStep", "position": 4, "name": "Fix buffered output", "url": "https://hermes101.dev/agent-streaming/#buffered-output-troubleshooting", "text": "Force unbuffered stdout, check provider streaming support, and inspect gateway channel settings." }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Hermes Agent Tutorial", "item": "https://hermes101.dev/" },
+        { "@type": "ListItem", "position": 2, "name": "Setup Guide", "item": "https://hermes101.dev/setup/" },
+        { "@type": "ListItem", "position": 3, "name": "Streaming Guide", "item": "https://hermes101.dev/agent-streaming/" }
+      ]
+    }
+  ]
+};
+---
+
+<Layout lang="en" canonicalPath="/agent-streaming/" title={title} description={description} schema={schema}>
+  <Nav lang="en" />
+  <main class="pt-28 pb-24 min-h-screen">
+    <div class="max-w-3xl mx-auto px-6">
+      <!-- Intro -->
+      <header class="mb-12">
+        <p class="text-[#18E299] text-sm font-semibold tracking-wide uppercase mb-3">Streaming guide</p>
+        <h1 class="text-3xl md:text-4xl font-black text-white leading-tight mb-5">Hermes Agent Streaming</h1>
+        <p class="text-[#BACBBE] text-[16px] leading-relaxed mb-4">
+          By default some Hermes setups print the whole answer only after the model finishes. Streaming makes replies appear
+          incrementally as tokens arrive, so long answers feel immediate instead of frozen.
+        </p>
+        <p class="text-[#BACBBE] text-[16px] leading-relaxed">
+          This page shows how to enable streaming, how to verify replies really arrive incrementally, and how to fix the
+          common buffered-output cases where streaming is on but output still arrives in one block.
+        </p>
+      </header>
+
+      <!-- What you need -->
+      <section id="prerequisites" class="mb-14 scroll-mt-24">
+        <h2 class="text-2xl font-bold text-white mb-5">1. What you need before starting</h2>
+        <p class="text-[#BACBBE] text-[15px] leading-relaxed mb-5">
+          Verify the base CLI chat works first. If the provider or model is broken, streaming changes nothing and adds noise to debugging.
+        </p>
+        <div class="space-y-3 mb-6">
+          <CheckItem id="streaming-pre-1" text="A working Hermes Agent install: hermes starts and answers a normal prompt in the CLI" />
+          <CheckItem id="streaming-pre-2" text="A provider that supports streaming responses (most hosted OpenAI-compatible providers do)" />
+          <CheckItem id="streaming-pre-3" text="Terminal access on the machine where Hermes runs" />
+        </div>
+        <CodeBlock code={"$ hermes doctor\n$ hermes"} />
+        <p class="text-[#859589] text-sm leading-relaxed">
+          If <code class="text-[#51FFB4]">hermes doctor</code> reports problems or the chat fails, fix those first — see the <a href="/setup/" class="text-[#51FFB4] underline underline-offset-2">setup guide</a>.
+        </p>
+      </section>
+
+      <!-- Enable streaming -->
+      <section id="enable-streaming" class="mb-14 scroll-mt-24">
+        <h2 class="text-2xl font-bold text-white mb-5">2. Enable streaming</h2>
+        <h3 class="text-lg font-semibold text-white mb-3 mt-8">Step 1 — Turn streaming on</h3>
+        <p class="text-[#BACBBE] text-[15px] leading-relaxed mb-4">
+          The fastest path is the config command:
+        </p>
+        <CodeBlock code={"$ hermes config set streaming true"} />
+        <p class="text-[#BACBBE] text-[15px] leading-relaxed mt-4">
+          Or edit the config directly and set <code class="text-[#51FFB4]">streaming: true</code> under the provider/output section:
+        </p>
+        <CodeBlock code={"$ hermes config edit\n# output:\n#   streaming: true"} />
+        <h3 class="text-lg font-semibold text-white mb-3 mt-8">Step 2 — Restart the CLI session</h3>
+        <CodeBlock code={"$ hermes"} />
+        <p class="text-[#BACBBE] text-[15px] leading-relaxed mt-4">
+          Streaming settings apply to new sessions. Exit and restart <code class="text-[#51FFB4]">hermes</code> so the change takes effect.
+        </p>
+      </section>
+
+      <!-- Verify incremental replies -->
+      <section id="verify-incremental-replies" class="mb-14 scroll-mt-24">
+        <h2 class="text-2xl font-bold text-white mb-5">3. Verify replies arrive incrementally</h2>
+        <ol class="list-decimal list-inside space-y-4 text-[#BACBBE] text-[15px] leading-relaxed mb-6">
+          <li><span class="font-semibold text-white">Ask for a long answer.</span> Prompt something that forces several sentences, e.g. <code class="text-[#51FFB4]">write a 300-word explanation of how DNS resolution works</code>.</li>
+          <li><span class="font-semibold text-white">Watch the output.</span> With streaming enabled, text should appear progressively while the model is still generating — not all at once after a pause.</li>
+          <li><span class="font-semibold text-white">Compare with streaming off.</span> Run <code class="text-[#51FFB4]">hermes config set streaming false</code>, restart, and repeat the prompt. You should see the difference: one final block instead of incremental output. Then re-enable streaming.</li>
+          <li><span class="font-semibold text-white">Confirm no truncation.</span> The streamed answer should be complete and end normally, with no cut-off mid-sentence.</li>
+        </ol>
+        <CodeBlock code={"$ hermes config set streaming false   # comparison run\n$ hermes config set streaming true    # re-enable"} />
+      </section>
+
+      <!-- Troubleshooting -->
+      <section id="buffered-output-troubleshooting" class="mb-14 scroll-mt-24">
+        <h2 class="text-2xl font-bold text-white mb-6">4. Buffered-output troubleshooting</h2>
+        <p class="text-[#BACBBE] text-[15px] leading-relaxed mb-6">
+          If streaming is enabled but output still arrives in one block, work through these cases:
+        </p>
+        <div class="space-y-3">
+          <Accordion title="Output appears only when the answer finishes in a terminal">
+            <p>Python and many CLIs buffer stdout when it is not a TTY, but some wrappers buffer even on a TTY. Run Hermes through <code class="text-[#51FFB4]">unbuffered</code> mode or set the environment variable <code class="text-[#51FFB4]">PYTHONUNBUFFERED=1</code> before starting, and avoid piping Hermes output into another command while testing — a pipe forces full buffering.</p>
+          </Accordion>
+          <Accordion title="Streaming works in the CLI but not in a gateway channel">
+            <p>Some gateway channels (e.g. messaging bots) deliver one message per reply by design, or have their own streaming toggle. Check the channel section of <code class="text-[#51FFB4]">hermes gateway edit</code> for a streaming option, and confirm the gateway process was restarted after the config change.</p>
+          </Accordion>
+          <Accordion title="Provider or model does not support streaming">
+            <p>Not every endpoint streams. Custom or proxied OpenAI-compatible endpoints sometimes ignore <code class="text-[#51FFB4]">stream: true</code>. Verify with a plain curl-style streaming request against the endpoint, or switch to a provider known to stream. Hermes then falls back to one final block.</p>
+          </Accordion>
+          <Accordion title="Setting did not take effect">
+            <p>Confirm the active value with <code class="text-[#51FFB4]">hermes config get streaming</code> and restart the CLI session — streaming is read at session start, not mid-conversation. If you run multiple profiles, make sure you edited the config for the profile you actually launch.</p>
+          </Accordion>
+          <Accordion title="Chunks arrive but with long pauses">
+            <p>Long, bursty pauses usually mean a slow network path or a proxy in front of the provider buffering responses. Test from a different network or disable the proxy to isolate it.</p>
+          </Accordion>
+        </div>
+      </section>
+
+      <!-- Next steps -->
+      <section id="next-steps" class="scroll-mt-24">
+        <h2 class="text-2xl font-bold text-white mb-5">Next steps</h2>
+        <p class="text-[#BACBBE] text-[15px] leading-relaxed mb-6">
+          Streaming is one output detail on top of a healthy base setup. Continue with these guides:
+        </p>
+        <div class="grid gap-4 md:grid-cols-3">
+          <a href="/setup/" class="card block no-underline">
+            <p class="text-[#18E299] text-sm font-semibold mb-2">Hub</p>
+            <h3 class="text-[16px] font-semibold text-white mb-2">Setup guide</h3>
+            <p class="text-sm text-[#859589]">Install, provider, and first-chat verification — the foundation for streaming.</p>
+          </a>
+          <a href="/quickstart/" class="card block no-underline">
+            <p class="text-[#18E299] text-sm font-semibold mb-2">Sibling</p>
+            <h3 class="text-[16px] font-semibold text-white mb-2">Quickstart</h3>
+            <p class="text-sm text-[#859589]">Fastest path from install to a working first chat and error fixes.</p>
+          </a>
+          <a href="/7-days/" class="card block no-underline">
+            <p class="text-[#18E299] text-sm font-semibold mb-2">Sibling</p>
+            <h3 class="text-[16px] font-semibold text-white mb-2">7-day learning path</h3>
+            <p class="text-sm text-[#859589]">Structured curriculum from install to automation and troubleshooting.</p>
+          </a>
+        </div>
+      </section>
+    </div>
+  </main>
+  <Footer lang="en" />
+</Layout>

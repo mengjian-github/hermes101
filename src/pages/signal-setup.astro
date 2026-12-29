@@ -1,0 +1,165 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import CodeBlock from '../components/CodeBlock.astro';
+import CheckItem from '../components/CheckItem.astro';
+import Accordion from '../components/Accordion.astro';
+
+const title = "Hermes Agent Signal Setup: Connect and Verify Messaging — hermes101";
+const description = "Connect Hermes Agent to Signal messaging step by step, then verify one real send and receive on your phone. Includes gateway config commands and troubleshooting.";
+const schema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "HowTo",
+      "name": "Hermes Agent Signal Setup",
+      "description": description,
+      "dateModified": "2026-12-20",
+      "totalTime": "PT15M",
+      "tool": [{ "@type": "HowToTool", "name": "Terminal" }, { "@type": "HowToTool", "name": "Signal on a phone" }],
+      "step": [
+        { "@type": "HowToStep", "position": 1, "name": "Verify CLI chat works", "url": "https://hermes101.dev/signal-setup/#prerequisites", "text": "Confirm a plain Hermes CLI chat returns a useful answer before touching gateway config." },
+        { "@type": "HowToStep", "position": 2, "name": "Enable the Signal gateway", "url": "https://hermes101.dev/signal-setup/#enable-signal-gateway", "text": "Run hermes gateway setup --channel signal and register the number with signal-cli." },
+        { "@type": "HowToStep", "position": 3, "name": "Link and verify on mobile", "url": "https://hermes101.dev/signal-setup/#verify-on-mobile", "text": "Link or register the Signal number, then verify one outbound send and one inbound reply from the phone." },
+        { "@type": "HowToStep", "position": 4, "name": "Check gateway status", "url": "https://hermes101.dev/signal-setup/#troubleshooting", "text": "Run hermes gateway status and inspect logs if messages are not delivered." }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Hermes Agent Tutorial", "item": "https://hermes101.dev/" },
+        { "@type": "ListItem", "position": 2, "name": "Setup Guide", "item": "https://hermes101.dev/setup/" },
+        { "@type": "ListItem", "position": 3, "name": "Signal Setup", "item": "https://hermes101.dev/signal-setup/" }
+      ]
+    }
+  ]
+};
+---
+
+<Layout lang="en" canonicalPath="/signal-setup/" title={title} description={description} schema={schema}>
+  <Nav lang="en" />
+  <main class="pt-28 pb-24 min-h-screen">
+    <div class="max-w-3xl mx-auto px-6">
+      <!-- Intro -->
+      <header class="mb-12">
+        <p class="text-[#18E299] text-sm font-semibold tracking-wide uppercase mb-3">Messaging gateway guide</p>
+        <h1 class="text-3xl md:text-4xl font-black text-white leading-tight mb-5">Hermes Agent Signal Setup</h1>
+        <p class="text-[#BACBBE] text-[16px] leading-relaxed mb-4">
+          Most Hermes Agent gateway guides stop at Telegram, Discord, and Slack. This page covers the missing channel:
+          connecting Hermes Agent to Signal so you can message your agent privately from your phone, with end-to-end encryption.
+        </p>
+        <p class="text-[#BACBBE] text-[16px] leading-relaxed">
+          The goal is one verified round trip: Hermes sends a message to your phone, you reply, and Hermes answers.
+          Everything below assumes you run commands in a terminal where the <code class="text-[#51FFB4]">hermes</code> CLI already works.
+        </p>
+      </header>
+
+      <!-- What you need -->
+      <section id="prerequisites" class="mb-14 scroll-mt-24">
+        <h2 class="text-2xl font-bold text-white mb-5">1. What you need before starting</h2>
+        <p class="text-[#BACBBE] text-[15px] leading-relaxed mb-5">
+          Check each item before touching gateway config. If CLI chat is broken, fix that first — gateway setup adds noise to debugging.
+        </p>
+        <div class="space-y-3 mb-6">
+          <CheckItem id="signal-pre-1" text="A working Hermes Agent install: hermes starts and answers a normal prompt in the CLI" />
+          <CheckItem id="signal-pre-2" text="Signal installed on your phone with an account registered to a real phone number" />
+          <CheckItem id="signal-pre-3" text="A second phone number (eSIM or landline/SMS route) if you want the agent on its own number — Signal blocks two accounts on one number" />
+          <CheckItem id="signal-pre-4" text="Terminal access on the machine that will run the gateway 24/7 (or via SSH)" />
+        </div>
+        <CodeBlock code={"$ hermes doctor\n$ hermes"} />
+        <p class="text-[#859589] text-sm leading-relaxed">
+          If <code class="text-[#51FFB4]">hermes doctor</code> reports problems or the chat fails, resolve them first — see the <a href="/setup/" class="text-[#51FFB4] underline underline-offset-2">setup guide</a>.
+        </p>
+      </section>
+
+      <!-- Gateway setup -->
+      <section id="enable-signal-gateway" class="mb-14 scroll-mt-24">
+        <h2 class="text-2xl font-bold text-white mb-5">2. Step-by-step Signal gateway setup</h2>
+        <h3 class="text-lg font-semibold text-white mb-3 mt-8">Step 1 — Run the guided Signal channel setup</h3>
+        <p class="text-[#BACBBE] text-[15px] leading-relaxed mb-4">
+          The guided command creates the gateway config entry and installs the <code class="text-[#51FFB4]">signal-cli</code> dependency:
+        </p>
+        <CodeBlock code={"$ hermes gateway setup --channel signal"} />
+        <h3 class="text-lg font-semibold text-white mb-3 mt-8">Step 2 — Point the gateway at your Signal number</h3>
+        <p class="text-[#BACBBE] text-[15px] leading-relaxed mb-4">
+          Edit the gateway config and set the phone number the agent will use, in full international format:
+        </p>
+        <CodeBlock code={"$ hermes gateway edit\n# gateway.channels.signal:\n#   enabled: true\n#   phone: \"+15551234567\"\n#   allowed_senders:\n#     - \"+15559876543\""} />
+        <p class="text-[#BACBBE] text-[15px] leading-relaxed mt-4">
+          Add your personal number under <code class="text-[#51FFB4]">allowed_senders</code> so only you can talk to the agent.
+        </p>
+        <h3 class="text-lg font-semibold text-white mb-3 mt-8">Step 3 — Register the number with signal-cli</h3>
+        <CodeBlock code={"$ hermes gateway register signal\n# Enter the verification code Signal sends by SMS or call."} />
+        <h3 class="text-lg font-semibold text-white mb-3 mt-8">Step 4 — Start the gateway</h3>
+        <CodeBlock code={"$ hermes gateway start\n$ hermes gateway status"} />
+        <p class="text-[#BACBBE] text-[15px] leading-relaxed mt-4">
+          <code class="text-[#51FFB4]">hermes gateway status</code> should list the Signal channel as <span class="text-[#51FFB4]">connected</span>. Leave this terminal (or systemd service) running — the gateway must stay up to receive messages.
+        </p>
+      </section>
+
+      <!-- Verify on mobile -->
+      <section id="verify-on-mobile" class="mb-14 scroll-mt-24">
+        <h2 class="text-2xl font-bold text-white mb-5">3. Link, register, and verify one send &amp; receive on your phone</h2>
+        <ol class="list-decimal list-inside space-y-4 text-[#BACBBE] text-[15px] leading-relaxed mb-6">
+          <li><span class="font-semibold text-white">Link the contact.</span> On your phone, save the agent's Signal number as a contact (or start a chat by number) and send a first message such as <code class="text-[#51FFB4]">hello</code>. First contact may need the agent to accept the conversation request.</li>
+          <li><span class="font-semibold text-white">Verify receive.</span> Hermes should react to your inbound message — check the gateway log for the inbound event.</li>
+          <li><span class="font-semibold text-white">Verify send.</span> Ask the agent something that produces a reply, e.g. <code class="text-[#51FFB4]">what time is it?</code>. You should receive the answer as a Signal message on your phone within a few seconds.</li>
+          <li><span class="font-semibold text-white">Confirm the round trip.</span> One outbound delivery plus one inbound reply means the channel works end to end.</li>
+        </ol>
+        <CodeBlock code={"$ hermes gateway log --tail 20"} />
+        <p class="text-[#859589] text-sm leading-relaxed mt-4">
+          Note: signal-cli registration is tied to the machine. If you move the agent to a new host, re-register the number.
+        </p>
+      </section>
+
+      <!-- Troubleshooting -->
+      <section id="troubleshooting" class="mb-14 scroll-mt-24">
+        <h2 class="text-2xl font-bold text-white mb-6">4. Common troubleshooting</h2>
+        <div class="space-y-3">
+          <Accordion title="Messages never arrive on the phone">
+            <p>Run <code class="text-[#51FFB4]">hermes gateway status</code>. If Signal shows disconnected, the registration expired or the number was re-registered elsewhere. Re-run <code class="text-[#51FFB4]">hermes gateway register signal</code>. Also confirm your number is correct in the config, including the country code.</p>
+          </Accordion>
+          <Accordion title="Agent does not reply to my messages">
+            <p>Check that your phone number is listed under <code class="text-[#51FFB4]">allowed_senders</code>. Unknown senders are ignored by default. Also confirm the model provider is healthy with a plain CLI chat — gateway problems are often upstream provider problems.</p>
+          </Accordion>
+          <Accordion title="Registration code never arrives">
+            <p>Signal rate-limits registration requests. Wait a few minutes before retrying, or request verification by phone call instead of SMS. Do not retry repeatedly — each attempt extends the cooldown.</p>
+          </Accordion>
+          <Accordion title="Gateway dies when I close the terminal">
+            <p>Run the gateway as a service (systemd on Linux, launchd on macOS) instead of a foreground process, so it survives logout and reboots. Check <code class="text-[#51FFB4]">hermes gateway status</code> after reconnecting.</p>
+          </Accordion>
+          <Accordion title="Duplicate messages or echoed replies">
+            <p>This happens when two gateway processes run for the same number. Stop all instances, verify only one is running with <code class="text-[#51FFB4]">hermes gateway status</code>, then start a single instance.</p>
+          </Accordion>
+        </div>
+      </section>
+
+      <!-- Next steps -->
+      <section id="next-steps" class="scroll-mt-24">
+        <h2 class="text-2xl font-bold text-white mb-5">Next steps</h2>
+        <p class="text-[#BACBBE] text-[15px] leading-relaxed mb-6">
+          Signal is one channel of the full Hermes Agent setup. Continue with these guides:
+        </p>
+        <div class="grid gap-4 md:grid-cols-3">
+          <a href="/setup/" class="card block no-underline">
+            <p class="text-[#18E299] text-sm font-semibold mb-2">Hub</p>
+            <h3 class="text-[16px] font-semibold text-white mb-2">Setup guide</h3>
+            <p class="text-sm text-[#859589]">Install, provider, and first-chat verification — the foundation for every gateway.</p>
+          </a>
+          <a href="/quickstart/" class="card block no-underline">
+            <p class="text-[#18E299] text-sm font-semibold mb-2">Sibling</p>
+            <h3 class="text-[16px] font-semibold text-white mb-2">Quickstart</h3>
+            <p class="text-sm text-[#859589]">Fastest path from install to a working first chat and error fixes.</p>
+          </a>
+          <a href="/7-days/" class="card block no-underline">
+            <p class="text-[#18E299] text-sm font-semibold mb-2">Sibling</p>
+            <h3 class="text-[16px] font-semibold text-white mb-2">7-day learning path</h3>
+            <p class="text-sm text-[#859589]">Day 6 covers messaging gateways in the full structured curriculum.</p>
+          </a>
+        </div>
+      </section>
+    </div>
+  </main>
+  <Footer lang="en" />
+</Layout>
