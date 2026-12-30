@@ -499,3 +499,43 @@ code, pre {
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
+
+/* --- Setup platform tabs: wrap so every label stays fully readable --- */
+.setup-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 1.5rem;
+  row-gap: 0.25rem;
+}
+.setup-tabs [data-tab] {
+  max-width: 100%;
+  min-height: 44px;
+  text-align: left;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+@media (min-width: 768px) {
+  .setup-tabs {
+    column-gap: 2rem;
+    row-gap: 0;
+  }
+}
+@media (max-width: 480px) {
+  .setup-tabs {
+    column-gap: 1rem;
+  }
+  .setup-tabs [data-tab] {
+    font-size: 14px;
+  }
+}
+
+/* --- Visible keyboard focus: language entry, platform tabs, copy buttons --- */
+[data-language-switch]:focus-visible,
+.setup-tabs [data-tab]:focus-visible,
+.copy-btn:focus-visible {
+  outline: 2px solid var(--brand-bright);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
