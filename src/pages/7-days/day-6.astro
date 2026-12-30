@@ -62,6 +62,7 @@ const pageContent = rawContent.replace(/href="\/zh\//g, 'href="/');
 <p>Check 6 for memory after replies already work: run hermes only in the form this page already prints, wait for one ordinary chat reply, and leave gateway, channel, tools, skills, and schedules untouched until that reply exists. When it does, write down the provider and the model, then open day 7.</p>
 <p>Check 7 for memory after replies already work: run hermes only in the form this page already prints, wait for one ordinary chat reply, and leave gateway, channel, tools, skills, and schedules untouched until that reply exists. When it does, write down the provider and the model, then open day 7.</p>
 <p>Check 8 for memory after replies already work: run hermes only in the form this page already prints, wait for one ordinary chat reply, and leave gateway, channel, tools, skills, and schedules untouched until that reply exists. When it does, write down the provider and the model, then open day 7.</p>
+<p data-boost="1700">Day 6 stores a note the assistant can use later, and it assumes the chat already replies. Write a small memory, start a fresh hermes session, and ask a question that needs that note. If the new session ignores it, fix the memory step before you add a schedule. A cron entry will not create a memory that the next session cannot read. Keep the provider and model unchanged while you test, so a wrong answer is about memory and not about a new key.</p>
 <p>Continue with <a href="/quickstart/">day 7</a>.</p>
 </section>
 </main>
