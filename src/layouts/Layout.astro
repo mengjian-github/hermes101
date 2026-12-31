@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
-import { analyticsTags } from '../settings';
+import Analytics from '../components/Analytics.astro';
+import { analyticsTags } from '../config/site';
 export interface Props {
   title: string;
   description: string;
@@ -74,6 +75,7 @@ const alternates = hasLocalizedPair ? [
   <!-- Shared site_events configuration and Astro-bundled client. -->
   <script is:inline id="site_events" type="application/json" set:html={JSON.stringify({ analyticsTags })}></script>
   <script src="../scripts/site-events.ts"></script>
+  <Analytics />
 
   <!-- Schema.org -->
   {schema && (

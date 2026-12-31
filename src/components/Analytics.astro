@@ -1,0 +1,64 @@
+---
+import { analyticsTags } from "../config/site";
+
+const buildEnv = process.env.NEXT_PUBLIC_BUILD_ENV ?? import.meta.env.NEXT_PUBLIC_BUILD_ENV ?? "";
+const isProduction = buildEnv === "production";
+const siteConfig = { analyticsTags };
+---
+<script define:vars={{ siteConfig, isProduction }}>
+(function () {
+  if (!isProduction) return;
+
+  var tags = (siteConfig && siteConfig.analyticsTags) || {};
+  var loaded = window.__hermes101AnalyticsTags = window.__hermes101AnalyticsTags || {};
+
+  function appendScript(key, src, attributes) {
+    if (!src || loaded[key]) return;
+    loaded[key] = true;
+    if (document.querySelector('script[src="' + src + '"]')) return;
+    var script = document.createElement("script");
+    script.async = true;
+    script.src = src;
+    script.setAttribute("data-analytics-tag", key);
+    if (attributes) {
+      Object.keys(attributes).forEach(function (name) {
+        script.setAttribute(name, attributes[name]);
+      });
+    }
+    document.head.appendChild(script);
+  }
+
+  if (tags.ga4) {
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag("js", new Date());
+    window.gtag("config", tags.ga4);
+    appendScript("ga4", "https://www.googletagmanager.com/gtag/js?id=" + tags.ga4);
+  }
+
+  if (tags.clarity) {
+    window.clarity = window.clarity || function () {
+      (window.clarity.q = window.clarity.q || []).push(arguments);
+    };
+    appendScript("clarity", "https://www.clarity.ms/tag/" + tags.clarity);
+  }
+
+  if (tags.gtm) {
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
+    appendScript("gtm", "https://www.googletagmanager.com/gtm.js?id=" + tags.gtm);
+  }
+
+  if (tags.cloudflare) {
+    appendScript("cloudflare", "https://static.cloudflareinsights.com/beacon.min.js", {
+      "data-cf-beacon": JSON.stringify({ token: tags.cloudflare })
+    });
+  }
+
+  if (tags.plausible && tags.plausible.src) {
+    appendScript("plausible", tags.plausible.src, {
+      "data-domain": tags.plausible.domain || ""
+    });
+  }
+})();
+</script>
