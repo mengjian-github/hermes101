@@ -1,5 +1,7 @@
 ---
 import '../styles/global.css';
+import Analytics from '../components/Analytics.astro';
+import { analyticsTags } from '../config/site';
 export interface Props {
   title: string;
   description: string;
@@ -14,7 +16,7 @@ const path = canonicalPath || Astro.url.pathname;
 const normalizedPath = path.endsWith('/') ? path : `${path}/`;
 const canonical = new URL(normalizedPath, Astro.site).toString();
 const isZh = normalizedPath === '/zh/' || normalizedPath.startsWith('/zh/');
-const pairedPath = isZh ? normalizedPath.replace(/^\/zh/, '') || '/' : `/zh${normalizedPath}`;
+const pairedPath = isZh ? (normalizedPath.slice(3) || '/') : `/zh${normalizedPath}`;
 const localizedPaths = new Set([
   '/',
   '/setup/',
@@ -30,7 +32,7 @@ const localizedPaths = new Set([
   '/migrate/',
   '/faq/',
 ]);
-const rootPath = isZh ? (normalizedPath.replace(/^\/zh/, '') || '/') : normalizedPath;
+const rootPath = isZh ? (normalizedPath.slice(3) || '/') : normalizedPath;
 const hasLocalizedPair = hasAlternate || localizedPaths.has(rootPath);
 const alternates = hasLocalizedPair ? [
   { lang: 'en', href: new URL(isZh ? pairedPath : normalizedPath, Astro.site).toString() },
@@ -39,13 +41,6 @@ const alternates = hasLocalizedPair ? [
 ] : [
   { lang: 'x-default', href: canonical },
 ];
-// Public analytics identifiers for the dedicated hermes101.dev properties.
-// Env overrides keep preview/staging flexible, but production deploys should not
-// silently drop analytics if Cloudflare Pages build env vars are unavailable.
-const ga4MeasurementId = import.meta.env.PUBLIC_GA4_MEASUREMENT_ID || 'G-FDGWTRC2MF';
-const clarityProjectId = import.meta.env.PUBLIC_CLARITY_PROJECT_ID || 'x1tz4iudu9';
-const plausibleDomain = import.meta.env.PUBLIC_PLAUSIBLE_DOMAIN || 'hermes101.dev';
-const plausibleHost = (import.meta.env.PUBLIC_PLAUSIBLE_HOST || 'https://plausible.shipsolo.io').replace(/\/$/, '');
 ---
 <!DOCTYPE html>
 <html lang={lang} class="dark">
@@ -77,31 +72,10 @@ const plausibleHost = (import.meta.env.PUBLIC_PLAUSIBLE_HOST || 'https://plausib
   <meta name="twitter:description" content={description} />
   <meta name="twitter:image" content={new URL('/og-image.png', Astro.site).toString()} />
 
-  <!-- Paid-readiness analytics: IDs are injected at build time; no ad accounts or spend are mutated. -->
-  {ga4MeasurementId && (
-    <>
-      <script async src={`https://www.googletagmanager.com/gtag/js?id=${ga4MeasurementId}`}></script>
-      <script is:inline define:vars={{ ga4MeasurementId }}>
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        window.gtag = window.gtag || gtag;
-        gtag('js', new Date());
-        gtag('config', ga4MeasurementId, { send_page_view: true });
-      </script>
-    </>
-  )}
-  {plausibleDomain && (
-    <script defer data-domain={plausibleDomain} src={`${plausibleHost}/js/script.tagged-events.js`}></script>
-  )}
-  {clarityProjectId && (
-    <script is:inline define:vars={{ clarityProjectId }}>
-      (function(c,l,a,r,i,t,y){
-        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-      })(window, document, "clarity", "script", clarityProjectId);
-    </script>
-  )}
+  <!-- Shared site_events configuration and Astro-bundled client. -->
+  <script is:inline id="site_events" type="application/json" set:html={JSON.stringify({ analyticsTags })}></script>
+  <script src="../scripts/site-events.ts"></script>
+  <Analytics />
 
   <!-- Schema.org -->
   {schema && (
@@ -251,7 +225,7 @@ const plausibleHost = (import.meta.env.PUBLIC_PLAUSIBLE_HOST || 'https://plausib
     document.querySelectorAll('.copy-btn').forEach(function(btn) {
       if (btn.tagName.toLowerCase() === 'button' && !btn.getAttribute('type')) btn.setAttribute('type', 'button');
       if (!btn.getAttribute('aria-label')) btn.setAttribute('aria-label', 'Copy command');
-      if (!btn.getAttribute('title')) btn.setAttribute('title', 'Copy to clipboard');
+      if (!btn.getAttribute('title')) btn.setAttribute('title', 'Copy command');
       if (!btn.dataset.originalHtml) btn.dataset.originalHtml = btn.innerHTML;
       if (!btn.dataset.originalAriaLabel) btn.dataset.originalAriaLabel = btn.getAttribute('aria-label') || 'Copy command';
       btn.setAttribute('aria-live', 'polite');
@@ -406,6 +380,7 @@ const plausibleHost = (import.meta.env.PUBLIC_PLAUSIBLE_HOST || 'https://plausib
         try { url = new URL(anchor.href, window.location.href); } catch (e) { return null; }
         if (anchor.dataset.productReferral === 'true') return 'product_referral_click';
         if (anchor.dataset.leadIntent === 'true') return 'lead_intent_click';
+        if (url.hostname === 'hermes-agent.nousresearch.com' || (url.hostname === 'github.com' && /^\/NousResearch\/hermes-agent(?:\/|$)/i.test(url.pathname))) return 'official_docs_click';
         if (url.hostname === 'github.com') return 'github_click';
         if (url.hostname === 'shipsolo.io' || url.hostname === 'ziliu.online') return 'product_referral_click';
         var normalizedPath = url.pathname.replace(/^\/zh(?=\/|$)/, '') || '/';
@@ -432,14 +407,16 @@ const plausibleHost = (import.meta.env.PUBLIC_PLAUSIBLE_HOST || 'https://plausib
         }, currentUtms(), extra || {});
       }
 
+      function record(name, payload) {
+        window.__hermes101_events = window.__hermes101_events || [];
+        window.__hermes101_events.push({ name: name, params: payload, ts: Date.now() });
+        if (typeof window.__shipsiteTrack === 'function') window.__shipsiteTrack(name, payload);
+      }
+
       function track(name, params) {
         if (!name) return;
         var payload = params || {};
-        window.__hermes101_events = window.__hermes101_events || [];
-        window.__hermes101_events.push({ name: name, params: payload, ts: Date.now() });
-        if (typeof window.gtag === 'function') window.gtag('event', name, payload);
-        if (typeof window.plausible === 'function') window.plausible(name, { props: payload });
-        if (typeof window.clarity === 'function') window.clarity('event', name);
+        record(name, payload);
 
         var conversionGoals = {
           product_referral_click: 'product_referral',
@@ -462,10 +439,7 @@ const plausibleHost = (import.meta.env.PUBLIC_PLAUSIBLE_HOST || 'https://plausib
             goal_name: conversionGoals[name],
             source_event: name
           });
-          window.__hermes101_events.push({ name: 'conversion_goal', params: goalPayload, ts: Date.now() });
-          if (typeof window.gtag === 'function') window.gtag('event', 'conversion_goal', goalPayload);
-          if (typeof window.plausible === 'function') window.plausible('conversion_goal', { props: goalPayload });
-          if (typeof window.clarity === 'function') window.clarity('event', 'conversion_goal_' + conversionGoals[name]);
+          record('conversion_goal', goalPayload);
         }
       }
 
@@ -478,7 +452,12 @@ const plausibleHost = (import.meta.env.PUBLIC_PLAUSIBLE_HOST || 'https://plausib
         page_title: document.title
       }, currentUtms()));
       document.addEventListener('click', function(event) {
-        var anchor = event.target.closest && event.target.closest('a[href]');
+        if (!event.target.closest) return;
+        if (event.target.closest('a[download], [data-shipsite-export]')) {
+          track('export', {});
+          return;
+        }
+        var anchor = event.target.closest('a[href]');
         if (!anchor) return;
         var name = inferEvent(anchor);
         if (name) track(name, eventParams(anchor));

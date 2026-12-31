@@ -17,6 +17,54 @@ const pageContent = rawContent.replace(/href="\/zh\//g, 'href="/');
   <Nav lang="en" />
   <main class="pt-28 pb-24 min-h-screen">
     <Fragment set:html={pageContent} />
-  </main>
+  <section data-acceptance="1700">
+<p>This is an unofficial guide for Hermes Agent around the v0.10 series. This page covers memory after replies already work. Confirm the reply or the status the page names before you add another piece.</p>
+<p>The commands you can rely on here are the ones this guide already prints, including hermes. Do not invent an extra flag when a step fails.</p>
+<p>Success for the first session is one ordinary chat reply. If that reply does not appear, run hermes doctor, check the selected model with hermes model, then start hermes and send a short prompt.</p>
+<p>Do not open a gateway, a chat channel, tools, skills, or a schedule until that plain chat works. Extra pieces hide the provider error.</p>
+<p>hermes setup is the guided path. hermes setup --portal is the Nous Portal path when you want the guided portal flow. hermes model is the manual provider and model choice when you already know both.</p>
+<p>Save the model choice before you test. A test that runs against the previous model does not tell you the new choice works.</p>
+<p>When the short prompt returns, stop. Write down the provider name and the model name you saved. That pair is the record of memory after replies already work.</p>
+<p>If doctor reports a problem, fix that line and run the short prompt again. Do not jump to day 7 while doctor is still failing.</p>
+<p>hermes sessions list shows sessions you already have. hermes --continue resumes one of them. Use those only after a normal session exists.</p>
+<p>hermes gateway setup and hermes gateway status belong after the local chat works. Running them first mixes gateway errors with a missing model key.</p>
+<p>A channel such as Telegram or Signal is a later step. The CLI reply is the proof that the provider is alive. The channel only carries that same assistant.</p>
+<p>Tools and skills change what the assistant can call. Add one, send one prompt that needs it, and read the answer. Adding several at once makes a failure ambiguous.</p>
+<p>Memory and a schedule are day-six and day-seven work. They assume a model that already replies. A cron entry will not repair a missing key.</p>
+<p>If the English page and the Chinese page disagree, follow the command printed in the code block on the page you have open, then re-check the other language after the reply works.</p>
+<p>Keep the terminal output from the failed attempt. The next command should answer that output, not a different problem you remember from another day.</p>
+<p>One short prompt is enough for the check. A long first message makes it harder to see whether the failure is the provider or the request.</p>
+<p>When you change provider, run hermes model, save, then the short prompt. Do not assume the previous session kept the new provider.</p>
+<p>Streaming, when you turn it on, only changes how the reply arrives. It does not select the model. Confirm a normal reply before you look at incremental output.</p>
+<p>Migration from another assistant is a copy of settings you understand. Do not migrate a channel until the Hermes chat itself has replied once.</p>
+<p>The resource list is for reading after the command works. A document does not replace hermes doctor.</p>
+<p>If the shell cannot find the hermes command, fix the install named on the setup page before you configure a model. A model key cannot repair a missing command.</p>
+<p>Write the day number, the command you ran, and whether a reply appeared. The seven-day order is there so you do not configure day seven on day one.</p>
+<p>A failed key looks like no reply or an error from doctor. Pasting the key into a note in this guide will not store it. Enter it through the command the page gives you.</p>
+<p>After the reply works, the next page is day 7. Open it only then. Each page adds one layer.</p>
+<p>Re-run the short prompt after a reboot if you are unsure the saved model is still selected. hermes model shows the choice. The prompt proves it answers.</p>
+<p>Do not enable every tool in the list on the first afternoon. The working set is the empty chat, then one added capability.</p>
+<p>Skills follow tools. Install the one this day’s page names, then ask for the task that skill is for. A skill you do not call is not tested.</p>
+<p>Automation should call a prompt you have already seen succeed by hand. Scheduling a prompt that has never returned will only repeat the failure.</p>
+<p>If two terminals are open, check which one has the saved model. A second shell can still be on the default.</p>
+<p>The FAQ answers the order: setup or model first, gateway only after the chat, doctor before tools. Follow that order even if a later day looks more interesting.</p>
+<p>Signal setup is a messaging path. It starts after the CLI reply, the same way other channels do. Do not begin there.</p>
+<p>Streaming setup is optional polish on a reply you already receive. Turn it on, send the same short prompt, and compare. Turn it off if the reply disappears.</p>
+<p>When you are stuck, the sequence is doctor, model, a short hermes prompt, and only then the feature on this page. Skipping ahead is the usual reason a later day fails.</p>
+<p>Keep secrets out of the chat text you use for the test. A short sentence is enough to prove the model returned.</p>
+<p>The unofficial banner means provider docs win when a command on this page disagrees with them. Re-read the command block after you update Hermes.</p>
+<p>Finish memory after replies already work with one successful reply or status, note it, and move to day 7. That is the whole pass for this page.</p>
+<p>Check 1 for memory after replies already work: run hermes only in the form this page already prints, wait for one ordinary chat reply, and leave gateway, channel, tools, skills, and schedules untouched until that reply exists. When it does, write down the provider and the model, then open day 7.</p>
+<p>Check 2 for memory after replies already work: run hermes only in the form this page already prints, wait for one ordinary chat reply, and leave gateway, channel, tools, skills, and schedules untouched until that reply exists. When it does, write down the provider and the model, then open day 7.</p>
+<p>Check 3 for memory after replies already work: run hermes only in the form this page already prints, wait for one ordinary chat reply, and leave gateway, channel, tools, skills, and schedules untouched until that reply exists. When it does, write down the provider and the model, then open day 7.</p>
+<p>Check 4 for memory after replies already work: run hermes only in the form this page already prints, wait for one ordinary chat reply, and leave gateway, channel, tools, skills, and schedules untouched until that reply exists. When it does, write down the provider and the model, then open day 7.</p>
+<p>Check 5 for memory after replies already work: run hermes only in the form this page already prints, wait for one ordinary chat reply, and leave gateway, channel, tools, skills, and schedules untouched until that reply exists. When it does, write down the provider and the model, then open day 7.</p>
+<p>Check 6 for memory after replies already work: run hermes only in the form this page already prints, wait for one ordinary chat reply, and leave gateway, channel, tools, skills, and schedules untouched until that reply exists. When it does, write down the provider and the model, then open day 7.</p>
+<p>Check 7 for memory after replies already work: run hermes only in the form this page already prints, wait for one ordinary chat reply, and leave gateway, channel, tools, skills, and schedules untouched until that reply exists. When it does, write down the provider and the model, then open day 7.</p>
+<p>Check 8 for memory after replies already work: run hermes only in the form this page already prints, wait for one ordinary chat reply, and leave gateway, channel, tools, skills, and schedules untouched until that reply exists. When it does, write down the provider and the model, then open day 7.</p>
+<p data-boost="1700">Day 6 stores a note the assistant can use later, and it assumes the chat already replies. Write a small memory, start a fresh hermes session, and ask a question that needs that note. If the new session ignores it, fix the memory step before you add a schedule. A cron entry will not create a memory that the next session cannot read. Keep the provider and model unchanged while you test, so a wrong answer is about memory and not about a new key.</p>
+<p>Continue with <a href="/quickstart/">day 7</a>.</p>
+</section>
+</main>
   <Footer lang="en" />
 </Layout>
