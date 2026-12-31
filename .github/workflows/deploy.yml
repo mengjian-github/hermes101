@@ -26,4 +26,4 @@ jobs:
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages deploy dist --project-name hermes101 --branch main --commit-message "${{ github.event.head_commit.message }}"
+          command: pages deploy dist --project-name hermes101 --branch main --commit-hash "${{ github.sha }}" --commit-dirty=false --commit-message "${{ github.event.head_commit.message }}"

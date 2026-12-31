@@ -141,6 +141,40 @@
           </div>
           <div class="mt-3 text-xs text-[#859589]">If you prefer Linux-style tooling on Windows, use WSL2 and follow the macOS / Linux / WSL2 command above.</div>
         </div>
+        <!-- Command availability check after install -->
+        <div class="mt-6 p-6 rounded-2xl bg-[#101018] border border-[#18E299]/15">
+          <h3 id="check-hermes-command" class="text-sm font-bold uppercase tracking-[0.2em] text-[#51ffb4] mb-3 scroll-mt-28">Check that the shell can find Hermes</h3>
+          <p class="text-sm text-[#bacbbe] leading-relaxed mb-4">Once the installer finishes, reload your shell, then confirm the command is discoverable. In common Unix shells (bash, zsh, fish) run <code class="text-[#18E299]">command -v hermes</code>; in PowerShell run <code class="text-[#18E299]">Get-Command hermes</code>. Finding the command only proves the current shell can resolve it — it does not prove a Hermes service is installed, running, or authorized.</p>
+          <div class="space-y-3 text-sm">
+            <div class="rounded-xl bg-[#0E0E13] p-4 ghost-border font-mono">
+              <p class="text-[#51ffb4] mb-1">Found (Unix shells):</p>
+              <p class="text-[#e4e1e9] break-all">$ command -v hermes<br>/home/user/.local/bin/hermes</p>
+              <p class="text-[#859589] text-xs mt-1">Prints the resolved path, exit status 0.</p>
+            </div>
+            <div class="rounded-xl bg-[#0E0E13] p-4 ghost-border font-mono">
+              <p class="text-[#51ffb4] mb-1">Not found (Unix shells):</p>
+              <p class="text-[#e4e1e9] break-all">$ command -v hermes<br>$ echo $?<br>1</p>
+              <p class="text-[#859589] text-xs mt-1">No path is printed, exit status 1.</p>
+            </div>
+            <div class="rounded-xl bg-[#0E0E13] p-4 ghost-border font-mono">
+              <p class="text-[#51ffb4] mb-1">Found (PowerShell):</p>
+              <p class="text-[#e4e1e9] break-all">PS&gt; Get-Command hermes
+
+CommandType   Name
+-----------   ----
+Application   hermes.exe     C:\Users\you\AppData\Local\Microsoft\WindowsApps\hermes.exe</p>
+              <p class="text-[#859589] text-xs mt-1">Returns a CommandInfo entry.</p>
+            </div>
+            <div class="rounded-xl bg-[#0E0E13] p-4 ghost-border font-mono">
+              <p class="text-[#51ffb4] mb-1">Not found (PowerShell):</p>
+              <p class="text-[#e4e1e9] break-all">PS&gt; Get-Command hermes
+Get-Command : The term 'hermes' is not recognized as the name of a cmdlet…</p>
+              <p class="text-[#859589] text-xs mt-1">A red error message is shown instead of a path.</p>
+            </div>
+          </div>
+          <p class="text-sm text-[#bacbbe] leading-relaxed mt-4">If the command is still missing: 1) close the terminal completely and open a new one, 2) run the check again, 3) if it is still missing, inspect the install location and confirm it is on your PATH. Note that WSL and host PowerShell are separate environments — a command found inside WSL is not found in host PowerShell, and vice versa.</p>
+          <p class="text-sm text-[#bacbbe] leading-relaxed mt-3">If <code class="text-[#18E299]">hermes</code> starts but you have not configured it yet: run <code class="text-[#18E299]">hermes setup --portal</code> for the guided Nous Portal path, or <code class="text-[#18E299]">hermes model</code> if you already know your provider and API key. If your provider is already configured, skip this and continue to the first chat below.</p>
+        </div>
       </div>
     </div>
 
@@ -239,6 +273,7 @@
             </div>
           </div>
         </div>
+        <p class="text-sm text-[#bacbbe] mb-6 leading-relaxed">Continue with the <a href="/quickstart/" class="text-[#51ffb4] underline" data-track-event="start_quickstart_click">Quickstart</a> to finish your first chat. If errors keep coming back, check the <a href="/faq/#faq-1-0" class="text-[#51ffb4] underline">Troubleshooting</a> section of the FAQ.</p>
         <!-- Done CTA -->
         <div class="p-8 rounded-3xl bg-gradient-to-br from-[#18E299]/10 to-transparent border border-[var(--brand)]/10" data-success-panel>
           <div class="flex flex-col md:flex-row items-center justify-between gap-6">
