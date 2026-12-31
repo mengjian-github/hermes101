@@ -16,7 +16,7 @@ const path = canonicalPath || Astro.url.pathname;
 const normalizedPath = path.endsWith('/') ? path : `${path}/`;
 const canonical = new URL(normalizedPath, Astro.site).toString();
 const isZh = normalizedPath === '/zh/' || normalizedPath.startsWith('/zh/');
-const pairedPath = isZh ? normalizedPath.replace(/^\/zh/, '') || '/' : `/zh${normalizedPath}`;
+const pairedPath = isZh ? (normalizedPath.slice(3) || '/') : `/zh${normalizedPath}`;
 const localizedPaths = new Set([
   '/',
   '/setup/',
@@ -32,7 +32,7 @@ const localizedPaths = new Set([
   '/migrate/',
   '/faq/',
 ]);
-const rootPath = isZh ? (normalizedPath.replace(/^\/zh/, '') || '/') : normalizedPath;
+const rootPath = isZh ? (normalizedPath.slice(3) || '/') : normalizedPath;
 const hasLocalizedPair = hasAlternate || localizedPaths.has(rootPath);
 const alternates = hasLocalizedPair ? [
   { lang: 'en', href: new URL(isZh ? pairedPath : normalizedPath, Astro.site).toString() },
@@ -225,7 +225,7 @@ const alternates = hasLocalizedPair ? [
     document.querySelectorAll('.copy-btn').forEach(function(btn) {
       if (btn.tagName.toLowerCase() === 'button' && !btn.getAttribute('type')) btn.setAttribute('type', 'button');
       if (!btn.getAttribute('aria-label')) btn.setAttribute('aria-label', 'Copy command');
-      if (!btn.getAttribute('title')) btn.setAttribute('title', 'Copy to clipboard');
+      if (!btn.getAttribute('title')) btn.setAttribute('title', 'Copy command');
       if (!btn.dataset.originalHtml) btn.dataset.originalHtml = btn.innerHTML;
       if (!btn.dataset.originalAriaLabel) btn.dataset.originalAriaLabel = btn.getAttribute('aria-label') || 'Copy command';
       btn.setAttribute('aria-live', 'polite');
