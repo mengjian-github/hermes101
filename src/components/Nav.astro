@@ -53,6 +53,8 @@ const zhFallbackByPath: Record<string, string> = {
   '/setup': '/zh/setup/',
   '/7-days': '/zh/7-days/',
   '/faq': '/zh/faq/',
+  '/resources': '/zh/resources/',
+  '/migrate': '/zh/migrate/',
 };
 const enFallbackByPath: Record<string, string> = {
   '/zh/': '/',
@@ -63,7 +65,10 @@ const enFallbackByPath: Record<string, string> = {
   '/zh/resources': '/resources/',
 };
 const normalizedCurrent = normalize(currentPath);
-const switchHref = isZh
+const lesson = normalizedCurrent.match(/^\/(?:zh\/)?7-days\/(day-[1-7])$/);
+const switchHref = lesson
+  ? `${isZh ? '' : '/zh'}/7-days/${lesson[1]}/`
+  : isZh
   ? (enFallbackByPath[normalizedCurrent] || '/')
   : (zhFallbackByPath[normalizedCurrent] || '/zh/');
 const switchLabel = isZh
@@ -73,7 +78,7 @@ const switchLabel = isZh
 <header class="fixed top-0 w-full z-50 bg-[#0A0A0F]/80 backdrop-blur-xl border-b border-white/[0.05]">
   <div class="flex justify-between items-center px-6 py-4 max-w-6xl mx-auto">
     <div class="flex items-center gap-2">
-      <span class="material-symbols-outlined text-[#18E299]" style="font-variation-settings: 'FILL' 1;">terminal</span>
+      <svg class="text-[#18E299]" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m6 9 3 3-3 3m7 0h4"/></svg>
       <a href={isZh ? '/zh/' : '/'} class="text-xl md:text-2xl font-black text-white italic tracking-[-0.04em]">Hermes Agent</a>
     </div>
     <nav class="hidden md:flex items-center gap-8">
@@ -105,8 +110,8 @@ const switchLabel = isZh
          class="bg-white text-[#0A0A0F] px-4 md:px-6 py-2 rounded-full font-bold hover:bg-[#18E299] hover:text-[#003823] transition-all duration-300 text-sm min-h-[44px] flex items-center justify-center">
         {isZh ? labels.cta : 'Start'}
       </a>
-      <button id="mobile-menu-btn" class="md:hidden text-white/60 hover:text-white active:text-white active:scale-95 transition-transform min-w-[44px] min-h-[44px] flex items-center justify-center" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu" data-track-event="mobile_menu_toggle">
-        <span class="material-symbols-outlined">menu</span>
+      <button id="mobile-menu-btn" class="md:hidden text-white/60 hover:text-white active:text-white active:scale-95 transition-transform min-w-[44px] min-h-[44px] flex items-center justify-center" aria-label={isZh ? "打开菜单" : "Open menu"} aria-expanded="false" aria-controls="mobile-menu" data-track-event="mobile_menu_toggle">
+        <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="bars" d="M3 6h18M3 12h18M3 18h18"/><path class="cross" d="m5 5 14 14M5 19 19 5"/></svg>
       </button>
     </div>
   </div>
@@ -127,7 +132,7 @@ const switchLabel = isZh
       ))}
       {showLanguageSwitch && (
         <a href={switchHref} hreflang={isZh ? 'en' : 'zh-CN'} data-language-switch aria-label={switchLabel} class="font-medium text-sm py-3 px-2 min-h-[44px] min-w-[44px] flex items-center gap-2 text-white/60 hover:text-[#51FFB4]">
-          <span class="material-symbols-outlined text-base">translate</span>
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/></svg>
           {labels.switch}
         </a>
       )}
@@ -135,17 +140,70 @@ const switchLabel = isZh
   </div>
 </header>
 
+<style>
+@media (max-width: 47.999rem) {
+  header:has(> #mobile-menu) {
+    display: flex;
+    flex-direction: column;
+    max-block-size: 100vh;
+    max-block-size: 100dvh;
+  }
+  header:has(> #mobile-menu) > :first-child {
+    flex: none;
+    width: 100%;
+  }
+  #mobile-menu {
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  #mobile-menu-btn[aria-expanded="true"] .bars,
+  #mobile-menu-btn[aria-expanded="false"] .cross {
+    display: none;
+  }
+}
+@media (max-width: 27rem) {
+  header:has(> #mobile-menu) > :first-child {
+    padding-inline: 12px;
+  }
+  header:has(> #mobile-menu) > :first-child > :first-child > svg {
+    display: none;
+  }
+  header:has(> #mobile-menu) > :first-child > :last-child {
+    gap: 4px;
+  }
+  header:has(> #mobile-menu) a[href$="/setup/"]:not(#mobile-menu a) {
+    padding-inline: 10px;
+    white-space: nowrap;
+  }
+}
+</style>
+
 <script is:inline>
   try {
   (function() {
     var btn = document.getElementById('mobile-menu-btn');
     var menu = document.getElementById('mobile-menu');
     if (!btn || !menu) return;
+    var zh = document.documentElement.lang.toLowerCase().startsWith('zh');
+    function syncMenu(open) {
+      menu.classList.toggle('hidden', !open);
+      btn.setAttribute('aria-expanded', String(open));
+      btn.setAttribute('aria-label', zh ? (open ? '关闭菜单' : '打开菜单') : (open ? 'Close menu' : 'Open menu'));
+      if (!open) menu.scrollTop = 0;
+    }
+    document.addEventListener('keydown', function(event) {
+      if (event.key === 'Escape' && btn.getAttribute('aria-expanded') === 'true') {
+        syncMenu(false);
+        btn.focus();
+      }
+    });
+    window.matchMedia('(min-width: 48rem)').addEventListener('change', function(event) {
+      if (event.matches) syncMenu(false);
+    });
     btn.addEventListener('click', function() {
       var isOpen = menu.classList.contains('hidden');
-      menu.classList.toggle('hidden');
-      btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-      btn.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
+      syncMenu(isOpen);
       if (window.hermes101Analytics && typeof window.hermes101Analytics.track === 'function') {
         window.hermes101Analytics.track('mobile_menu_toggle', {
           page_location: window.location.href,

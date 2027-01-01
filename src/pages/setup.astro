@@ -92,3 +92,26 @@ const pageContent = readFileSync(path.resolve(process.cwd(), 'src/content', 'set
 </main>
   <Footer lang="en" />
 </Layout>
+
+<style is:global>
+/* Only on /setup/ */
+[data-success-panel] > .flex {
+  flex-direction: column;
+  align-items: stretch;
+}
+[data-success-panel] > .flex > .flex {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+}
+[data-success-panel] :is([data-setup-success], a) {
+  min-width: 0;
+  padding-inline: 1rem;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+[data-success-panel] [data-setup-success] { justify-content: center; }
+@media (max-width: 30rem) {
+  [data-success-panel] { padding: 1rem; }
+  [data-success-panel] :is([data-setup-success], a) { padding-inline: .5rem; }
+}
+</style>

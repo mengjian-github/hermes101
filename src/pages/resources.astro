@@ -66,3 +66,12 @@ const pageContent = readFileSync(path.resolve(process.cwd(), 'src/content', 'res
 </main>
   <Footer lang="en" />
 </Layout>
+
+<style is:global>
+/* Only in the resources route shared by /resources/ and /zh/resources/. */
+main .grid > a.group { min-width: 0; }
+main .grid > a.group h3.truncate {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+</style>
